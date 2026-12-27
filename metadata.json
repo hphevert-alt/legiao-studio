@@ -1,0 +1,6 @@
+{
+  "name": "Legião Studio",
+  "description": "Estúdio mobile-first custo zero de Hevert Pereira (Legião Oficial) para criar Shorts, Reels e vídeos longos do YouTube e Instagram passo a passo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

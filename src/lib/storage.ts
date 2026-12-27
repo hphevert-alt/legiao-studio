@@ -1,0 +1,71 @@
+import { createInitialState, getTodayISO } from '../data/seed';
+import type { AppState } from '../types';
+
+const STORAGE_KEY = 'legiao_studio_state_v1';
+
+export function loadState(): AppState {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createInitialState();
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    const fallback = createInitialState();
+
+    const today = getTodayISO();
+    const flowCredits =
+      parsed.flowCredits && parsed.flowCredits.date === today
+        ? parsed.flowCredits
+        : {
+            date: today,
+            dailyLimit: parsed.flowCredits?.dailyLimit || 50,
+            usedToday: 0,
+          };
+
+    return {
+      ideas: Array.isArray(parsed.ideas) && parsed.ideas.length > 0 ? parsed.ideas : fallback.ideas,
+      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : fallback.schedule,
+      metrics: Array.isArray(parsed.metrics) ? parsed.metrics : fallback.metrics,
+      instagramFollowers:
+        typeof parsed.instagramFollowers === 'number' ? parsed.instagramFollowers : fallback.instagramFollowers,
+      flowCredits,
+      draft: parsed.draft ? { ...fallback.draft, ...parsed.draft } : fallback.draft,
+      lastSavedAt: parsed.lastSavedAt || new Date().toISOString(),
+    };
+  } catch {
+    return createInitialState();
+  }
+}
+
+export function saveState(state: AppState): void {
+  try {
+    const payload: AppState = {
+      ...state,
+      lastSavedAt: new Date().toISOString(),
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
+
+export function resetState(): AppState {
+  const initial = createInitialState();
+  saveState(initial);
+  return initial;
+}
+
+export function formatPtNumber(value: number | null): string {
+  if (value === null || Number.isNaN(value)) return '—';
+  if (value >= 1000) {
+    const k = value / 1000;
+    return `${k.toFixed(1).replace('.', ',')} mil`;
+  }
+  return value.toLocaleString('pt-BR');
+}
+
+export function formatPtDate(isoDate: string): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  if (!y || !m || !d) return isoDate;
+  const date = new Date(y, m - 1, d);
+  const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  return `${weekdays[date.getDay()]} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+}
