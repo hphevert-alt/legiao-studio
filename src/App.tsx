@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, CalendarDays, Compass, Film, Home, RotateCcw } from 'lucide-react';
+import { BarChart3, CalendarDays, Compass, Film, Home, RotateCcw, Send, X } from 'lucide-react';
 import { AgendaView } from './components/AgendaView';
 import { HomeView } from './components/HomeView';
 import { MetricsView } from './components/MetricsView';
+import { MuseBridgeModal } from './components/MuseBridgeModal';
 import { RadarView } from './components/RadarView';
 import { WizardView } from './components/WizardView';
 import { generateDefaultCover } from './lib/generator';
@@ -28,10 +29,22 @@ export default function App() {
   const [state, setState] = useState<AppState>(() => loadState());
   const [activeTab, setActiveTab] = useState<TabId>('inicio');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [museOpen, setMuseOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
 
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  function notifyChoiceSaved(message: string) {
+    setToastMsg(message);
+  }
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const timer = window.setTimeout(() => setToastMsg(''), 7000);
+    return () => window.clearTimeout(timer);
+  }, [toastMsg]);
 
   function navigate(tab: TabId) {
     setActiveTab(tab);
@@ -69,6 +82,7 @@ export default function App() {
       },
     }));
     navigate('criar');
+    notifyChoiceSaved(`"${idea.title}" carregado no passo a passo.`);
   }
 
   function handleSelectIdeaInWizard(idea: IdeaItem) {
@@ -84,6 +98,7 @@ export default function App() {
       cover,
       publish: null,
     });
+    notifyChoiceSaved(`Tema "${idea.title}" salvo neste aparelho.`);
   }
 
   function handleToggleSceneGenerated(sceneId: string) {
@@ -162,6 +177,7 @@ export default function App() {
       ...prev,
       schedule: [...prev.schedule, { ...slot, id: `sched-${Date.now()}` }],
     }));
+    notifyChoiceSaved(`"${slot.title}" agendado para ${slot.date} às ${slot.time}.`);
   }
 
   function handleUpdateSlotStatus(id: string, status: ScheduleSlot['status']) {
@@ -261,6 +277,7 @@ export default function App() {
             onStartWizardWithIdea={handleStartWizardWithIdea}
             onContinueDraft={() => navigate('criar')}
             onNavigate={navigate}
+            onOpenMuse={() => setMuseOpen(true)}
           />
         )}
 
@@ -275,6 +292,8 @@ export default function App() {
             onResetFlowCreditsToday={handleResetFlowCreditsToday}
             onScheduleFromWizard={handleAddSlot}
             onGoToMetrics={() => navigate('metricas')}
+            onOpenMuse={() => setMuseOpen(true)}
+            onChoiceSaved={notifyChoiceSaved}
           />
         )}
 
@@ -347,6 +366,42 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Saved-choice toast with direct Enviar para o Muse bridge */}
+      {toastMsg && !museOpen && (
+        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-40 glass-card-strong rounded-2xl p-4 flex items-center justify-between gap-3 animate-fade-up">
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-sm font-bold text-[#F5F8F4] truncate">{toastMsg}</p>
+            <p className="text-xs text-[#B7C7BC] leading-snug">
+              Toque em Enviar para o Muse para ele produzir.
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setToastMsg('');
+                setMuseOpen(true);
+              }}
+              className="btn-primary-glow min-h-[40px] px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-black whitespace-nowrap cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5 shrink-0" />
+              <span>Enviar</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Dispensar aviso"
+              onClick={() => setToastMsg('')}
+              className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-xl text-[#8FA195] hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Global Muse Bridge Modal */}
+      <MuseBridgeModal open={museOpen} state={state} onClose={() => setMuseOpen(false)} />
 
       {/* Mobile fixed glass bottom navigation bar (h-16 = 64px; combined with h-14 top bar = 120px < 15% cap) */}
       <nav

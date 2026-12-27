@@ -3,6 +3,7 @@ import {
   CalendarDays,
   Cpu,
   Film,
+  Send,
   ShieldAlert,
   SlidersHorizontal,
   TrendingUp,
@@ -18,6 +19,7 @@ interface HomeViewProps {
   onStartWizardWithIdea: (idea: IdeaItem) => void;
   onContinueDraft: () => void;
   onNavigate: (tab: TabId) => void;
+  onOpenMuse: () => void;
 }
 
 export function HomeView({
@@ -25,6 +27,7 @@ export function HomeView({
   onStartWizardWithIdea,
   onContinueDraft,
   onNavigate,
+  onOpenMuse,
 }: HomeViewProps) {
   const nextIdea =
     [...state.ideas]
@@ -120,8 +123,17 @@ export function HomeView({
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-[#95A89B]">
-                Roteiro → Cenas Flow (~50 créd./dia) → Capa Tesla → SEO em 7 idiomas → Agenda e métricas 1h/24h
+              <button
+                type="button"
+                onClick={onOpenMuse}
+                className="btn-green-glow w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-2xl text-base font-bold whitespace-nowrap cursor-pointer"
+              >
+                <Send className="w-5 h-5 shrink-0" />
+                <span>Enviar para o Muse</span>
+              </button>
+
+              <p className="text-xs sm:text-sm text-[#B7C7BC] leading-relaxed">
+                Suas escolhas ficam salvas neste aparelho. Toque em <strong className="text-[#FACC15]">Enviar para o Muse</strong> para ele produzir.
               </p>
             </div>
           </div>

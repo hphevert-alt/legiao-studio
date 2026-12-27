@@ -1,0 +1,179 @@
+import { PROTECTED_DATE } from '../data/seed';
+import { formatPtDate } from './storage';
+import type { AppState, ScheduleSlot } from '../types';
+
+const STEP_NAMES: Record<number, string> = {
+  1: 'Tema',
+  2: 'Roteiro',
+  3: 'Cenas e Google Flow',
+  4: 'Capa padrão Tesla',
+  5: 'Publicar e SEO',
+  6: 'Agenda e métricas',
+};
+
+const GITHUB_REPO = 'hphevert-alt/legiao-studio';
+const MAX_URL_BODY_CHARS = 5800;
+
+function formatLabel(format: AppState['draft']['format']): string {
+  if (format === 'long') return 'Vídeo Longo horizontal 16:9';
+  if (format === 'reel') return 'Reel Instagram vertical 9:16';
+  return 'Short YouTube vertical 9:16';
+}
+
+function durationLabel(draft: AppState['draft']): string {
+  if (draft.format === 'long') return '8 a 10 minutos (em capítulos)';
+  if (draft.format === 'reel') return '60 a 90 segundos';
+  return draft.shortDuration === '3min' ? 'Até 3 minutos' : '60 segundos';
+}
+
+function audienceLabel(channel: AppState['draft']['channel']): string {
+  if (channel === 'instagram') {
+    return 'Instagram — política, bolso e família (CTA: segue e compartilhe para mais conteúdos como este)';
+  }
+  return 'YouTube — mistérios, tecnologia e inventores (CTA: inscreva-se, nunca "seguir")';
+}
+
+function findMatchingScheduleSlots(state: AppState): ScheduleSlot[] {
+  const themeLower = state.draft.theme.trim().toLowerCase();
+  const matching = themeLower
+    ? state.schedule.filter((s) => s.title.toLowerCase().includes(themeLower))
+    : [];
+  if (matching.length > 0) return matching;
+  return state.schedule
+    .filter((s) => s.status !== 'postado')
+    .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
+    .slice(0, 3);
+}
+
+export function buildMuseSummary(state: AppState): string {
+  const { draft, flowCredits } = state;
+  const stepName = STEP_NAMES[draft.currentStep] || 'Tema';
+  const remainingCredits = Math.max(0, flowCredits.dailyLimit - flowCredits.usedToday);
+  const matchingSlots = findMatchingScheduleSlots(state);
+
+  const lines: string[] = [
+    '# LEGIÃO STUDIO — ENVIAR PARA O MUSE',
+    '',
+    '## Resumo da produção atual',
+    `- **Tema escolhido:** ${draft.theme || '(não definido)'}`,
+    `- **Canal / Público:** ${audienceLabel(draft.channel)}`,
+    `- **Categoria:** ${draft.category || '—'}`,
+    `- **Formato:** ${formatLabel(draft.format)}`,
+    `- **Duração:** ${durationLabel(draft)}`,
+    `- **Passo atual:** ${draft.currentStep} de 6 (${stepName})`,
+    `- **Créditos Google Flow hoje:** ${flowCredits.usedToday}/${flowCredits.dailyLimit} usados (${remainingCredits} livres)`,
+    `- **Lembrete:** Editor de áudio/vídeo é o Muse (fora do app). IA faz ~95%; Hevert aprova e gera cenas no Flow.`,
+    '',
+  ];
+
+  // Roteiro
+  lines.push('## Roteiro');
+  if (draft.script) {
+    lines.push(`- **Gancho (0–2s):** ${draft.script.hook2s}`);
+    lines.push(`- **Direção de voz:** ${draft.script.voiceDirection}`);
+    if (draft.script.bodySections.length > 0) {
+      lines.push('');
+      for (const sec of draft.script.bodySections) {
+        lines.push(`### ${sec.title} (${sec.timecode})`);
+        lines.push(sec.narration);
+        lines.push('');
+      }
+    }
+    lines.push(`- **Cereja do bolo (final):** ${draft.script.cherryOnTop}`);
+    lines.push(`- **CTA:** ${draft.script.cta}`);
+  } else {
+    lines.push('(Roteiro ainda não gerado — gerar no Passo 2 ou pedir ao Muse.)');
+  }
+  lines.push('');
+
+  // Prompts Google Flow
+  lines.push('## Cenas e prompts Google Flow');
+  if (draft.scenes.length > 0) {
+    lines.push(`- **Âncora de continuidade:** ${draft.characterAnchor}`);
+    lines.push('');
+    for (const scene of draft.scenes) {
+      lines.push(
+        `### ${scene.label} (${scene.timecode}) — ${scene.generatedInFlow ? 'Já gerada no Flow' : 'Pendente'} · ${scene.creditsCost} créd.`
+      );
+      lines.push(`- **Fala (1.25x):** ${scene.voiceLine}`);
+      lines.push(`- **Emoção / Pausa:** ${scene.emotion} | ${scene.pauseCue}`);
+      lines.push(`- **Prompt Flow:** ${scene.flowPrompt}`);
+      lines.push('');
+    }
+  } else {
+    lines.push('(Prompts Flow ainda não gerados — gerar no Passo 3.)');
+    lines.push('');
+  }
+
+  // Capa
+  lines.push('## Capa (padrão Tesla)');
+  lines.push(`- **Orientação:** ${draft.cover.orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 9:16'}`);
+  lines.push(`- **Linha 1 (branco):** ${draft.cover.line1White || '—'}`);
+  lines.push(`- **Linha 2 (amarelo):** ${draft.cover.line2Yellow || '—'}`);
+  lines.push(`- **Subtítulo:** ${draft.cover.subtitle || '—'}`);
+  lines.push(`- **Assinatura:** ${draft.cover.signature || 'hevert_pereira'}`);
+  lines.push('');
+
+  // Publicar / SEO
+  lines.push('## Título, descrição e publicação');
+  if (draft.publish) {
+    const checkedCount = Object.values(draft.publish.checklist).filter(Boolean).length;
+    lines.push(`- **Título SEO:** ${draft.publish.seoTitle}`);
+    lines.push(`- **Hashtags:** ${draft.publish.hashtags.join(' ')}`);
+    lines.push(`- **Comentário fixado:** ${draft.publish.pinnedComment}`);
+    lines.push(`- **Checklist de Hevert:** ${checkedCount}/7 itens marcados`);
+    lines.push('');
+    lines.push('**Descrição:**');
+    lines.push(draft.publish.description);
+  } else {
+    lines.push('(Pacote de publicação e SEO ainda não gerado — gerar no Passo 5.)');
+  }
+  lines.push('');
+
+  // Agenda
+  lines.push('## Agenda escolhida');
+  if (matchingSlots.length > 0) {
+    for (const slot of matchingSlots) {
+      const protectedTag = slot.date === PROTECTED_DATE ? ' [DATA PROTEGIDA]' : '';
+      lines.push(
+        `- ${formatPtDate(slot.date)} às ${slot.time} — ${slot.title} (${slot.channel === 'youtube' ? 'YouTube' : 'Instagram'} · ${slot.status})${protectedTag}`
+      );
+    }
+  } else {
+    lines.push('(Nenhum horário agendado ainda.)');
+  }
+  lines.push(
+    '- Regra: Shorts 2–3/dia seg–sex a partir de 29/12/2026. Segunda 28/12 protegida só para estreia Brasil Tem Saída (18h, Instagram). Instagram seg/qua/sex 18h.'
+  );
+  lines.push('');
+  lines.push('---');
+  lines.push('Enviado do Legião Studio (Hevert Pereira · Legião Oficial).');
+
+  return lines.join('\n');
+}
+
+export function buildGithubIssueUrl(
+  theme: string,
+  summary: string
+): { url: string; truncated: boolean } {
+  const titleText = `[Muse] Produção: ${theme.trim() || 'Nova produção Legião Studio'}`;
+  let bodyText = summary;
+  let truncated = false;
+
+  if (bodyText.length > MAX_URL_BODY_CHARS) {
+    bodyText =
+      summary.slice(0, MAX_URL_BODY_CHARS) +
+      '\n\n---\n*(Resumo encurtado para caber na URL do GitHub. Toque em "Copiar resumo" no Legião Studio e cole o texto completo aqui se precisar.)*';
+    truncated = true;
+  }
+
+  const params = new URLSearchParams({
+    title: titleText,
+    body: bodyText,
+  });
+
+  return {
+    url: `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`,
+    truncated,
+  };
+}

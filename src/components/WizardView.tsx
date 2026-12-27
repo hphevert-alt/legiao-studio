@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight, Send } from 'lucide-react';
 import {
   generateDefaultCover,
   generateLocalPublish,
@@ -28,6 +28,8 @@ interface WizardViewProps {
   onResetFlowCreditsToday: () => void;
   onScheduleFromWizard: (slot: Omit<ScheduleSlot, 'id'>) => void;
   onGoToMetrics: () => void;
+  onOpenMuse: () => void;
+  onChoiceSaved: (message: string) => void;
 }
 
 const STEPS = [
@@ -49,6 +51,8 @@ export function WizardView({
   onResetFlowCreditsToday,
   onScheduleFromWizard,
   onGoToMetrics,
+  onOpenMuse,
+  onChoiceSaved,
 }: WizardViewProps) {
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
@@ -72,6 +76,7 @@ export function WizardView({
       draft.shortDuration
     );
     onUpdateDraft({ script });
+    onChoiceSaved('Roteiro pronto e salvo neste aparelho.');
   }
 
   function handleGenerateLocalScenes() {
@@ -85,11 +90,13 @@ export function WizardView({
       draft.creditsPerScene
     );
     onUpdateDraft({ characterAnchor: result.characterAnchor, scenes: result.scenes });
+    onChoiceSaved('Prompts Google Flow gerados e salvos.');
   }
 
   function handleApplyDefaultCover() {
     const cover = generateDefaultCover(draft.theme || 'Mistério em estudo', draft.channel, draft.format);
     onUpdateDraft({ cover });
+    onChoiceSaved('Texto da capa padrão Tesla aplicado.');
   }
 
   function handleGenerateLocalPublish() {
@@ -101,6 +108,7 @@ export function WizardView({
       draft.script
     );
     onUpdateDraft({ publish });
+    onChoiceSaved('Pacote SEO e traduções salvos.');
   }
 
   async function callServerAi(task: 'script' | 'scenes' | 'publish') {
@@ -229,21 +237,36 @@ export function WizardView({
             </p>
           </div>
 
-          {showReadingToggle && (
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            {showReadingToggle && (
+              <button
+                type="button"
+                onClick={() => setReadingMode((v) => !v)}
+                className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  readingMode
+                    ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#FACC15]'
+                    : 'border-white/14 bg-white/[0.04] text-[#C6D4CA] hover:text-white'
+                }`}
+              >
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>{readingMode ? 'Leitura ligada' : 'Modo leitura'}</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => setReadingMode((v) => !v)}
-              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 self-start sm:self-center transition-colors cursor-pointer ${
-                readingMode
-                  ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#FACC15]'
-                  : 'border-white/14 bg-white/[0.04] text-[#C6D4CA] hover:text-white'
-              }`}
+              onClick={onOpenMuse}
+              className="btn-green-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <BookOpen className="w-4 h-4 shrink-0" />
-              <span>{readingMode ? 'Leitura confortável: ligada' : 'Modo leitura'}</span>
+              <Send className="w-4 h-4 shrink-0" />
+              <span>Enviar para o Muse</span>
             </button>
-          )}
+          </div>
         </div>
+
+        <p className="text-xs sm:text-sm text-[#B7C7BC] leading-snug">
+          Suas escolhas ficam salvas neste aparelho. Toque em Enviar para o Muse para ele produzir.
+        </p>
 
         {/* Connected Numbered Stepper: Concluído / Atual / Pendente */}
         <div className="relative pt-1">
@@ -363,6 +386,21 @@ export function WizardView({
             onGoToMetrics={onGoToMetrics}
           />
         )}
+      </div>
+
+      {/* Step-level prominent Muse handoff strip */}
+      <div className="glass-card rounded-2xl border border-[#22C55E]/35 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-sm text-[#D7E4DB] leading-relaxed">
+          Suas escolhas ficam salvas neste aparelho. Toque em <strong className="text-[#FACC15]">Enviar para o Muse</strong> para ele produzir.
+        </p>
+        <button
+          type="button"
+          onClick={onOpenMuse}
+          className="btn-green-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-2xl text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <Send className="w-4 h-4 shrink-0" />
+          <span>Enviar para o Muse</span>
+        </button>
       </div>
 
       {/* Step navigation footer */}
