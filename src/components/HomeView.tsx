@@ -8,7 +8,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
-import { PROTECTED_DATE } from '../data/seed';
+import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
 import { formatPtDate, formatPtNumber } from '../lib/storage';
 import type { AppState, IdeaItem, TabId } from '../types';
 import { MiniBarChart } from './MiniBarChart';
@@ -139,7 +139,7 @@ export function HomeView({
             >
               {/* Generated cinema photograph blended underneath */}
               <img
-                src="/src/assets/images/cover_tesla_coil_1798406708841.jpg"
+                src={COVER_ASSETS.tesla.src}
                 alt="Capa de destaque Tesla parte 2"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-luminosity group-hover:scale-[1.03] transition-transform duration-500"

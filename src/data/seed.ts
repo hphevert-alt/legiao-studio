@@ -1,3 +1,7 @@
+import coverBrasilImg from '../assets/images/cover_brasil_saida_1798406709953.jpg';
+import coverTeslaImg from '../assets/images/cover_tesla_coil_1798406708841.jpg';
+import coverWarpImg from '../assets/images/cover_warp_space_1798406708824.jpg';
+import heroStudioImg from '../assets/images/hero_studio_cinema_1798406708524.jpg';
 import type { AppState, CoverBgKey, IdeaItem, MetricEntry, ScheduleSlot, WizardDraft } from '../types';
 
 export const COVER_ASSETS: Record<
@@ -6,25 +10,25 @@ export const COVER_ASSETS: Record<
 > = {
   tesla: {
     label: 'Laboratório & Bobina',
-    src: '/src/assets/images/cover_tesla_coil_1798406708841.jpg',
+    src: coverTeslaImg,
     gradient: 'linear-gradient(160deg, #0b1610 0%, #15281c 45%, #070a08 100%)',
     accent: '#facc15',
   },
   warp: {
     label: 'Dobra Espacial',
-    src: '/src/assets/images/cover_warp_space_1798406708824.jpg',
+    src: coverWarpImg,
     gradient: 'linear-gradient(165deg, #090e0b 0%, #122118 52%, #1d1a0b 100%)',
     accent: '#22c55e',
   },
   brasil: {
     label: 'Brasil Crepúsculo',
-    src: '/src/assets/images/cover_brasil_saida_1798406709953.jpg',
+    src: coverBrasilImg,
     gradient: 'linear-gradient(170deg, #0c1f14 0%, #15261a 48%, #261e07 100%)',
     accent: '#facc15',
   },
   studio: {
     label: 'Estúdio Cinema',
-    src: '/src/assets/images/hero_studio_cinema_1798406708524.jpg',
+    src: heroStudioImg,
     gradient: 'linear-gradient(145deg, #0a100c 0%, #18231b 60%, #090b09 100%)',
     accent: '#22c55e',
   },
