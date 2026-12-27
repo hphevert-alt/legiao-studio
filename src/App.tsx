@@ -9,6 +9,7 @@ import { WizardView } from './components/WizardView';
 import { generateDefaultCover } from './lib/generator';
 import { loadState, resetState, saveState } from './lib/storage';
 import type {
+  AffiliateStats,
   AppState,
   CoverChecklist,
   IdeaItem,
@@ -239,6 +240,21 @@ export default function App() {
     setState((prev) => ({ ...prev, instagramFollowers: count }));
   }
 
+  function handleUpdateAffiliateStats(patch: Partial<AffiliateStats>) {
+    setState((prev) => ({
+      ...prev,
+      affiliateStats: {
+        showcaseCount: 32,
+        clicks: 0,
+        sales: 0,
+        commission: 0,
+        lastProduct: '',
+        ...(prev.affiliateStats || {}),
+        ...patch,
+      },
+    }));
+  }
+
   function handleToggleGrowing(id: string) {
     setState((prev) => ({
       ...prev,
@@ -342,6 +358,7 @@ export default function App() {
           <AgendaView
             schedule={state.schedule}
             dailyStoriesDone={state.dailyStoriesDone || {}}
+            affiliateStats={state.affiliateStats}
             onToggleDailyStory={handleToggleDailyStory}
             onAddSlot={handleAddSlot}
             onUpdateStatus={handleUpdateSlotStatus}
@@ -353,8 +370,18 @@ export default function App() {
           <MetricsView
             metrics={state.metrics}
             instagramFollowers={state.instagramFollowers}
+            affiliateStats={
+              state.affiliateStats || {
+                showcaseCount: 32,
+                clicks: 0,
+                sales: 0,
+                commission: 0,
+                lastProduct: '',
+              }
+            }
             onAddMetric={handleAddMetric}
             onUpdateInstagramFollowers={handleUpdateInstagramFollowers}
+            onUpdateAffiliateStats={handleUpdateAffiliateStats}
             onToggleGrowing={handleToggleGrowing}
           />
         )}

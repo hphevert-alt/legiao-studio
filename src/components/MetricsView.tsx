@@ -1,22 +1,27 @@
 import { useState } from 'react';
 import { BarChart3, Lock, Plus, TrendingUp } from 'lucide-react';
 import { formatPtNumber } from '../lib/storage';
-import type { Channel, MetricEntry, VideoFormat } from '../types';
+import type { AffiliateStats, Channel, MetricEntry, VideoFormat } from '../types';
+import { AffiliatesSection } from './AffiliatesSection';
 import { MiniBarChart } from './MiniBarChart';
 
 interface MetricsViewProps {
   metrics: MetricEntry[];
   instagramFollowers: number;
+  affiliateStats: AffiliateStats;
   onAddMetric: (entry: Omit<MetricEntry, 'id' | 'recordedAt'>) => void;
   onUpdateInstagramFollowers: (count: number) => void;
+  onUpdateAffiliateStats: (patch: Partial<AffiliateStats>) => void;
   onToggleGrowing: (id: string) => void;
 }
 
 export function MetricsView({
   metrics,
   instagramFollowers,
+  affiliateStats,
   onAddMetric,
   onUpdateInstagramFollowers,
+  onUpdateAffiliateStats,
   onToggleGrowing,
 }: MetricsViewProps) {
   const [filter, setFilter] = useState<'todos' | Channel>('todos');
@@ -31,6 +36,11 @@ export function MetricsView({
   const [subs, setSubs] = useState('');
   const [notes, setNotes] = useState('');
   const [igEdit, setIgEdit] = useState(String(instagramFollowers));
+  const [affClicks, setAffClicks] = useState(String(affiliateStats.clicks));
+  const [affSales, setAffSales] = useState(String(affiliateStats.sales));
+  const [affComm, setAffComm] = useState(String(affiliateStats.commission));
+  const [affLastProd, setAffLastProd] = useState(affiliateStats.lastProduct);
+  const [affSavedMsg, setAffSavedMsg] = useState('');
 
   const visible = metrics.filter((m) => (filter === 'todos' ? true : m.channel === filter));
   const totalSubs = metrics.reduce((sum, m) => sum + (m.subscribersGained || 0), 0);
@@ -91,6 +101,79 @@ export function MetricsView({
           <Plus className="w-4 h-4 shrink-0" />
           <span>{showForm ? 'Fechar' : 'Registrar 1h / 24h'}</span>
         </button>
+      </div>
+
+      {/* Permanent Affiliates section + live tracker */}
+      <div className="space-y-4">
+        <AffiliatesSection stats={affiliateStats} compact />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onUpdateAffiliateStats({
+              clicks: Math.max(0, Number(affClicks) || 0),
+              sales: Math.max(0, Number(affSales) || 0),
+              commission: Math.max(0, Number(affComm.replace(',', '.')) || 0),
+              lastProduct: affLastProd.trim(),
+            });
+            setAffSavedMsg('Métricas de afiliados salvas neste aparelho.');
+            window.setTimeout(() => setAffSavedMsg(''), 2800);
+          }}
+          className="glass-card rounded-2xl p-5 space-y-3"
+        >
+          <p className="text-sm font-bold text-[#F5F8F4]">Atualizar métricas Shopee / Achadinhos</p>
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <label className="block space-y-1">
+              <span className="text-xs text-[#A6B8AC]">Cliques</span>
+              <input
+                type="number"
+                min="0"
+                value={affClicks}
+                onChange={(e) => setAffClicks(e.target.value)}
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-sm text-[#F5F8F4] tabular-nums"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs text-[#A6B8AC]">Vendas</span>
+              <input
+                type="number"
+                min="0"
+                value={affSales}
+                onChange={(e) => setAffSales(e.target.value)}
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-sm text-[#F5F8F4] tabular-nums"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs text-[#A6B8AC]">Comissão (R$)</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={affComm}
+                onChange={(e) => setAffComm(e.target.value)}
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-sm text-[#F5F8F4] tabular-nums"
+              />
+            </label>
+            <label className="block space-y-1 col-span-2 lg:col-span-1">
+              <span className="text-xs text-[#A6B8AC]">Último produto girado</span>
+              <input
+                type="text"
+                value={affLastProd}
+                onChange={(e) => setAffLastProd(e.target.value)}
+                placeholder="Ex.: Organizador cozinha"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-sm text-[#F5F8F4]"
+              />
+            </label>
+            <div className="flex items-end col-span-2 lg:col-span-1">
+              <button
+                type="submit"
+                className="btn-green-glow w-full min-h-[44px] px-4 rounded-xl text-sm font-bold cursor-pointer"
+              >
+                Salvar afiliados
+              </button>
+            </div>
+          </div>
+          {affSavedMsg && <p className="text-xs font-semibold text-[#86EFAC]">{affSavedMsg}</p>}
+        </form>
       </div>
 
       {/* Top KPI summary with mini bar charts */}

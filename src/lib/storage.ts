@@ -54,6 +54,29 @@ export function loadState(): AppState {
         parsed.dailyStoriesDone && typeof parsed.dailyStoriesDone === 'object'
           ? parsed.dailyStoriesDone
           : {},
+      affiliateStats:
+        parsed.affiliateStats && typeof parsed.affiliateStats === 'object'
+          ? {
+              showcaseCount:
+                typeof parsed.affiliateStats.showcaseCount === 'number'
+                  ? parsed.affiliateStats.showcaseCount
+                  : 32,
+              clicks: typeof parsed.affiliateStats.clicks === 'number' ? parsed.affiliateStats.clicks : 0,
+              sales: typeof parsed.affiliateStats.sales === 'number' ? parsed.affiliateStats.sales : 0,
+              commission:
+                typeof parsed.affiliateStats.commission === 'number' ? parsed.affiliateStats.commission : 0,
+              lastProduct:
+                typeof parsed.affiliateStats.lastProduct === 'string'
+                  ? parsed.affiliateStats.lastProduct
+                  : '',
+            }
+          : {
+              showcaseCount: 32,
+              clicks: 0,
+              sales: 0,
+              commission: 0,
+              lastProduct: '',
+            },
       lastSavedAt: parsed.lastSavedAt || new Date().toISOString(),
     };
   } catch {

@@ -154,6 +154,9 @@ export function buildMuseSummary(state: AppState): string {
   lines.push(
     '- Regra YouTube fixa: tecnologia/mistério/inventores separado; ponte entre canais só assinatura/link. Shorts 2–3/dia seg–sex a partir de 29/12/2026 (segunda 28/12 protegida).'
   );
+  lines.push(
+    '- Regra Afiliados fixa (constância > viral): Shopee/Achadinhos constantes; story de produto todo seg/qua/sex após Reel 18h (autorizado sem aprovação prévia, avisar depois); produto bolso/família 2–3x/sem nos stories sem forçar em post político; vitrine bio 32 produtos; girar sem repetir o último; preço/estoque conferido no dia; foto real fiel; aviso afiliado; CTA: TOCA NO LINK; acompanhar cliques/vendas/comissão.'
+  );
   lines.push('');
   lines.push('---');
   lines.push('Enviado do Legião Studio (Hevert Pereira · Legião Oficial).');

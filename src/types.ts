@@ -152,6 +152,14 @@ export interface FlowCreditState {
   usedToday: number;
 }
 
+export interface AffiliateStats {
+  showcaseCount: number;
+  clicks: number;
+  sales: number;
+  commission: number;
+  lastProduct: string;
+}
+
 export interface AppState {
   ideas: IdeaItem[];
   schedule: ScheduleSlot[];
@@ -160,5 +168,6 @@ export interface AppState {
   flowCredits: FlowCreditState;
   draft: WizardDraft;
   dailyStoriesDone?: Record<string, boolean>;
+  affiliateStats?: AffiliateStats;
   lastSavedAt: string;
 }

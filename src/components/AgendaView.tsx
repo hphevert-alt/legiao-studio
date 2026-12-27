@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { CalendarPlus, CheckSquare, ShieldAlert, Square, Trash2 } from 'lucide-react';
 import { PROTECTED_DATE } from '../data/seed';
 import { formatPtDate } from '../lib/storage';
-import type { Channel, ScheduleSlot, VideoFormat } from '../types';
+import type { AffiliateStats, Channel, ScheduleSlot, VideoFormat } from '../types';
+import { AffiliatesSection } from './AffiliatesSection';
 import { InstagramStrategySection } from './InstagramStrategySection';
 
 interface AgendaViewProps {
   schedule: ScheduleSlot[];
   dailyStoriesDone: Record<string, boolean>;
+  affiliateStats?: AffiliateStats;
   onToggleDailyStory: (isoDate: string) => void;
   onAddSlot: (slot: Omit<ScheduleSlot, 'id'>) => void;
   onUpdateStatus: (id: string, status: ScheduleSlot['status']) => void;
@@ -44,24 +46,25 @@ function getDailyStorySpec(iso: string): { isPostDay: boolean; text: string } {
   if (day === 1 || day === 3 || day === 5) {
     return {
       isPostDay: true,
-      text: 'Enquete/pergunta · bastidor · recorte do reel · bolso do dia · produto Shopee permitido (dia de post)',
+      text: 'Enquete/pergunta · bastidor · recorte do reel · Story produto Shopee após reel 18h (autorizado sem aprovação prévia, avisar depois) · foto real + preço/estoque do dia · aviso afiliado · CTA: TOCA NO LINK',
     };
   }
   if (day === 6 || day === 0) {
     return {
       isPostDay: false,
-      text: 'Fim de semana · enquete/pergunta · bastidor · bolso do dia (sem produto Shopee, sem Reel)',
+      text: 'Fim de semana · enquete/pergunta · bastidor · bolso do dia (produto bolso/família opcional 2–3x/sem, sem forçar em post político)',
     };
   }
   return {
     isPostDay: false,
-    text: 'Enquete/pergunta · bastidor · bolso do dia (sem produto Shopee)',
+    text: 'Enquete/pergunta · bastidor · bolso do dia (produto bolso/família opcional 2–3x/sem, sem forçar em post político)',
   };
 }
 
 export function AgendaView({
   schedule,
   dailyStoriesDone,
+  affiliateStats,
   onToggleDailyStory,
   onAddSlot,
   onUpdateStatus,
@@ -163,6 +166,9 @@ export function AgendaView({
 
       {/* Permanent Instagram + Daily Stories section */}
       <InstagramStrategySection compact />
+
+      {/* Permanent Affiliates section */}
+      <AffiliatesSection stats={affiliateStats} compact />
 
       {/* Rules banner */}
       <div className="glass-card rounded-2xl border border-[#FACC15]/35 bg-[#16190E]/70 p-5 space-y-2">
