@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   generateDefaultCover,
   generateLocalPublish,
@@ -52,9 +52,10 @@ export function WizardView({
 }: WizardViewProps) {
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
+  const [readingMode, setReadingMode] = useState(false);
 
   const step = Math.min(6, Math.max(1, draft.currentStep));
-  const progressPct = Math.round((step / 6) * 100);
+  const progressPct = Math.round(((step - 1) / 5) * 100);
 
   function goToStep(next: number) {
     setAiError('');
@@ -209,63 +210,99 @@ export function WizardView({
     }
   }
 
+  const showReadingToggle = step === 2 || step === 3 || step === 5;
+
   return (
-    <div className="space-y-6">
-      {/* Wizard header + progress bar */}
-      <section className="rounded-2xl border border-[#26332A] bg-[#121814] p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-6 animate-fade-up">
+      {/* Studio Stepper Header (Linear / YouTube Studio style) */}
+      <section className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1
-              className="text-xl sm:text-2xl font-black text-[#F3F6F1]"
+              className="text-xl sm:text-2xl lg:text-3xl font-black text-[#F5F8F4]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Criar vídeo passo a passo
             </h1>
-            <p className="text-xs sm:text-sm text-[#A6B4AA] mt-0.5 tabular-nums">
-              Passo {step} de 6 · {progressPct}% concluído · Rascunho salvo no navegador
+            <p className="text-xs sm:text-sm text-[#A6B8AC] mt-0.5 tabular-nums">
+              Passo {step} de 6 · Tema atual: <strong className="text-[#FACC15]">{draft.theme || '—'}</strong>
             </p>
           </div>
-          <span className="text-xs font-medium text-[#86EFAC]">
-            Tema: <strong className="text-[#F3F6F1]">{draft.theme || '—'}</strong>
-          </span>
+
+          {showReadingToggle && (
+            <button
+              type="button"
+              onClick={() => setReadingMode((v) => !v)}
+              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 self-start sm:self-center transition-colors cursor-pointer ${
+                readingMode
+                  ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#FACC15]'
+                  : 'border-white/14 bg-white/[0.04] text-[#C6D4CA] hover:text-white'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 shrink-0" />
+              <span>{readingMode ? 'Leitura confortável: ligada' : 'Modo leitura'}</span>
+            </button>
+          )}
         </div>
 
-        {/* Continuous progress track */}
-        <div className="w-full h-2 rounded-full bg-[#1C271F] overflow-hidden">
+        {/* Connected Numbered Stepper: Concluído / Atual / Pendente */}
+        <div className="relative pt-1">
+          {/* Background connecting track */}
           <div
-            className="h-full bg-[#FACC15] transition-all duration-200"
-            style={{ width: `${progressPct}%` }}
+            className="absolute top-[22px] left-5 right-5 h-[3px] rounded-full bg-white/10"
+            aria-hidden="true"
           />
-        </div>
+          {/* Active progress line */}
+          <div
+            className="absolute top-[22px] left-5 h-[3px] rounded-full transition-all duration-300"
+            aria-hidden="true"
+            style={{
+              width: `calc((100% - 2.5rem) * ${progressPct / 100})`,
+              background: 'linear-gradient(90deg, #16A34A 0%, #22C55E 55%, #FACC15 100%)',
+            }}
+          />
 
-        {/* Clickable step rail */}
-        <div className="grid grid-cols-6 gap-1.5">
-          {STEPS.map((st) => {
-            const active = st.num === step;
-            const done = st.num < step;
-            return (
-              <button
-                key={st.num}
-                type="button"
-                onClick={() => goToStep(st.num)}
-                className={`min-h-[44px] px-1.5 py-2 rounded-xl text-center transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[#FACC15] text-[#0A0E0B] font-bold'
-                    : done
-                      ? 'bg-[#16A34A]/20 text-[#86EFAC] font-semibold'
-                      : 'bg-[#0D130F] text-[#8FA195] hover:text-[#F3F6F1]'
-                }`}
-              >
-                <span className="block text-xs font-black tabular-nums leading-none">{st.num}</span>
-                <span className="block text-[11px] mt-1 truncate">{st.short}</span>
-              </button>
-            );
-          })}
+          <div className="relative grid grid-cols-6 gap-1">
+            {STEPS.map((st) => {
+              const isCurrent = st.num === step;
+              const isDone = st.num < step;
+              return (
+                <button
+                  key={st.num}
+                  type="button"
+                  onClick={() => goToStep(st.num)}
+                  className="flex flex-col items-center gap-1.5 min-h-[48px] focus-visible:outline-none group cursor-pointer"
+                >
+                  <span
+                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-black tabular-nums transition-all duration-200 ${
+                      isCurrent
+                        ? 'bg-[#FACC15] text-[#08100A] shadow-[0_0_0_4px_rgba(250,204,21,0.2),0_8px_18px_-4px_rgba(250,204,21,0.55)] scale-105'
+                        : isDone
+                          ? 'bg-[#16A34A] text-white shadow-[0_0_0_3px_rgba(34,197,94,0.18)]'
+                          : 'bg-[#0F1712] text-[#8EA194] border border-white/18 group-hover:border-white/40 group-hover:text-[#F5F8F4]'
+                    }`}
+                  >
+                    {isDone ? <Check className="w-4.5 h-4.5 stroke-[2.8]" /> : st.num}
+                  </span>
+                  <span
+                    className={`text-[11px] sm:text-xs font-semibold truncate max-w-full ${
+                      isCurrent ? 'text-[#FACC15]' : isDone ? 'text-[#86EFAC]' : 'text-[#8EA194]'
+                    }`}
+                  >
+                    {st.short}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Active step panel */}
-      <div className="min-h-[360px]">
+      {/* Active step panel with smooth entrance + optional Reading Mode */}
+      <div
+        key={step}
+        className={`min-h-[360px] animate-step-in ${readingMode && showReadingToggle ? 'reading-mode' : ''}`}
+      >
         {step === 1 && (
           <Step1Theme
             draft={draft}
@@ -329,12 +366,12 @@ export function WizardView({
       </div>
 
       {/* Step navigation footer */}
-      <div className="pt-4 border-t border-[#26332A] flex items-center justify-between gap-4">
+      <div className="pt-5 border-t border-white/[0.1] flex items-center justify-between gap-4">
         <button
           type="button"
           disabled={step === 1}
           onClick={() => goToStep(step - 1)}
-          className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl border border-[#26332A] bg-[#121814] text-[#F3F6F1] text-base font-semibold disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-2xl border border-white/14 bg-[#101812]/80 text-[#F5F8F4] text-base font-semibold disabled:opacity-35 hover:border-white/30 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5 shrink-0" />
           <span>Voltar</span>
@@ -344,7 +381,6 @@ export function WizardView({
           <button
             type="button"
             onClick={() => {
-              // Auto-generate friendly defaults when advancing into empty steps
               if (step === 1 && !draft.script) {
                 const script = generateLocalScript(
                   draft.theme || 'Tesla parte 2',
@@ -391,7 +427,7 @@ export function WizardView({
               }
               goToStep(step + 1);
             }}
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-base font-bold cursor-pointer"
+            className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-2xl text-base font-black cursor-pointer"
           >
             <span>Próximo: {STEPS[step]?.short}</span>
             <ChevronRight className="w-5 h-5 shrink-0" />
@@ -400,7 +436,7 @@ export function WizardView({
           <button
             type="button"
             onClick={onGoToMetrics}
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-base font-bold cursor-pointer"
+            className="btn-green-glow inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-2xl text-base font-bold cursor-pointer"
           >
             <span>Ver métricas</span>
             <ChevronRight className="w-5 h-5 shrink-0" />

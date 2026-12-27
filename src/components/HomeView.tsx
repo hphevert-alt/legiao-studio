@@ -1,7 +1,17 @@
-import { ArrowRight, CalendarDays, Film, ShieldAlert, TrendingUp, Wrench } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  Cpu,
+  Film,
+  ShieldAlert,
+  SlidersHorizontal,
+  TrendingUp,
+  Zap,
+} from 'lucide-react';
 import { PROTECTED_DATE } from '../data/seed';
 import { formatPtDate, formatPtNumber } from '../lib/storage';
 import type { AppState, IdeaItem, TabId } from '../types';
+import { MiniBarChart } from './MiniBarChart';
 
 interface HomeViewProps {
   state: AppState;
@@ -21,9 +31,16 @@ export function HomeView({
       .sort((a, b) => a.rank - b.rank)
       .find((item) => item.status !== 'postado' && item.channel === 'youtube') || state.ideas[0];
 
+  const featuredTesla =
+    state.ideas.find((i) => i.id === 'idea-tesla-2') || nextIdea;
+
   const protectedSlot = state.schedule.find((s) => s.date === PROTECTED_DATE);
   const creditsRemaining = Math.max(0, state.flowCredits.dailyLimit - state.flowCredits.usedToday);
   const creditsPct = Math.min(100, Math.round((state.flowCredits.usedToday / state.flowCredits.dailyLimit) * 100));
+
+  const ringRadius = 26;
+  const ringCirc = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCirc - (creditsPct / 100) * ringCirc;
 
   const teslaMetric = state.metrics.find((m) => m.id === 'metric-tesla');
   const grebMetric = state.metrics.find((m) => m.id === 'metric-grebennikov');
@@ -34,100 +51,225 @@ export function HomeView({
     .slice(0, 4);
 
   return (
-    <div className="space-y-8">
-      {/* Hero: Próxima Produção */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#26332A] bg-[#121814]">
-        <div className="grid lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <p className="text-sm font-medium text-[#FACC15]">
-                Próxima produção · Estúdio custo zero
-              </p>
-              <h1
-                className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black leading-[1.08] text-[#F3F6F1]"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {state.draft.theme || nextIdea?.title || 'Tesla parte 2'}
-              </h1>
-              <p className="text-base text-[#C5D1C8] leading-relaxed max-w-[60ch]">
-                Rascunho parado no passo <span className="font-semibold text-[#FACC15] tabular-nums">{state.draft.currentStep} de 6</span> ·{' '}
-                {state.draft.channel === 'youtube' ? 'YouTube' : 'Instagram'} ·{' '}
-                {state.draft.format === 'long'
-                  ? 'Vídeo Longo 16:9'
-                  : state.draft.format === 'reel'
-                    ? 'Reel 9:16'
-                    : `Short ${state.draft.shortDuration}`}
-              </p>
+    <div className="space-y-8 animate-fade-up">
+      {/* HERO: Legião Oficial Seal + Next Production + Featured Tesla parte 2 Cover */}
+      <section className="glass-card-strong relative overflow-hidden rounded-3xl">
+        {/* Subtle top Brasil green-yellow hairline */}
+        <div
+          className="h-1 w-full"
+          style={{
+            background: 'linear-gradient(90deg, #16A34A 0%, #22C55E 42%, #FACC15 72%, #EAB308 100%)',
+          }}
+        />
+
+        <div className="grid lg:grid-cols-12 items-stretch gap-6 p-6 sm:p-8 lg:p-10">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-7">
+            <div className="space-y-4">
+              {/* Official Brand Seal inside Hero (keeping Top Bar clean) */}
+              <div className="inline-flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#0E5E2B] border border-[#FACC15]/40 text-[#FACC15] shadow-md">
+                  <Zap className="w-4.5 h-4.5 fill-[#FACC15]" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-sm font-black tracking-wide text-[#FACC15]">Legião Oficial</p>
+                  <p className="text-xs text-[#A6B8AC]">Hevert Pereira · Estúdio custo zero</p>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <h1
+                  className="text-3xl sm:text-4xl lg:text-[2.95rem] font-black leading-[1.06] text-[#F5F8F4]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  {state.draft.theme || featuredTesla?.title || 'Tesla parte 2'}
+                </h1>
+                <p className="text-base sm:text-lg text-[#C6D4CA] leading-relaxed max-w-[56ch]">
+                  Produção em andamento no passo{' '}
+                  <span className="font-bold text-[#FACC15] tabular-nums">{state.draft.currentStep} de 6</span> ·{' '}
+                  {state.draft.channel === 'youtube' ? 'YouTube' : 'Instagram'} ·{' '}
+                  {state.draft.format === 'long'
+                    ? 'Vídeo Longo 16:9 (8–10 min)'
+                    : state.draft.format === 'reel'
+                      ? 'Reel vertical 9:16'
+                      : `Short vertical ${state.draft.shortDuration}`}
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={onContinueDraft}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-base font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Film className="w-5 h-5 shrink-0" />
-                <span>Continuar passo a passo</span>
-              </button>
-
-              {nextIdea && (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
-                  onClick={() => onStartWizardWithIdea(nextIdea)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl border border-[#2D3E32] bg-[#19221C] hover:border-[#22C55E] text-[#F3F6F1] text-base font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={onContinueDraft}
+                  className="btn-primary-glow inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-2xl text-base font-black whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Nova fila: {nextIdea.title}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <Film className="w-5 h-5 shrink-0" />
+                  <span>Continuar passo a passo</span>
                 </button>
-              )}
+
+                {featuredTesla && (
+                  <button
+                    type="button"
+                    onClick={() => onStartWizardWithIdea(featuredTesla)}
+                    className="inline-flex items-center justify-center gap-2 min-h-[52px] px-5 py-3 rounded-2xl border border-[#344A3C] bg-[#131D16]/80 hover:border-[#FACC15]/60 hover:bg-[#19261D] text-[#F5F8F4] text-base font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Começar {featuredTesla.title}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                )}
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#95A89B]">
+                Roteiro → Cenas Flow (~50 créd./dia) → Capa Tesla → SEO em 7 idiomas → Agenda e métricas 1h/24h
+              </p>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[210px] lg:min-h-full bg-[#0A0E0B]">
-            <img
-              src="/src/assets/images/hero_studio_cinema_1798406708524.jpg"
-              alt="Estúdio cinematográfico escuro com bobina de latão e iluminação verde e dourada"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div
-              className="absolute inset-0"
+          {/* Right Dramatic Featured Cover: Tesla parte 2 with CSS Gradients + Electric Rays */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={() => featuredTesla && onStartWizardWithIdea(featuredTesla)}
+              className="group relative w-full max-w-[340px] aspect-[4/5] sm:aspect-[9/12] lg:aspect-[4/4.6] rounded-3xl overflow-hidden border border-[#FACC15]/35 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.95)] text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] transition-transform duration-200 hover:-translate-y-0.5"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(18,24,20,0.88) 0%, rgba(18,24,20,0.18) 45%, rgba(10,14,11,0.55) 100%)',
+                  'radial-gradient(circle at 50% 28%, rgba(250, 204, 21, 0.28) 0%, rgba(22, 163, 74, 0.22) 34%, rgba(7, 14, 9, 0.96) 76%), linear-gradient(165deg, #0b1c11 0%, #09120c 48%, #040605 100%)',
               }}
-            />
-            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-[#FACC15]">Fluxo Legião Oficial</p>
-                <p className="text-sm font-semibold text-white">IA faz ~95% · Hevert aprova</p>
+            >
+              {/* Generated cinema photograph blended underneath */}
+              <img
+                src="/src/assets/images/cover_tesla_coil_1798406708841.jpg"
+                alt="Capa de destaque Tesla parte 2"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-luminosity group-hover:scale-[1.03] transition-transform duration-500"
+              />
+
+              {/* Layered dark emerald & gold scrims */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 22%, rgba(250,204,21,0.22) 0%, transparent 52%), linear-gradient(180deg, rgba(6,12,8,0.35) 0%, rgba(6,12,8,0.12) 38%, rgba(4,8,6,0.88) 76%, rgba(4,6,5,0.98) 100%)',
+                }}
+              />
+
+              {/* Custom SVG Electric Lightning Rays */}
+              <svg
+                viewBox="0 0 320 360"
+                className="absolute inset-0 w-full h-full pointer-events-none electric-arc"
+                aria-hidden="true"
+              >
+                <defs>
+                  <filter id="goldArcGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3.2" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FEF08A" />
+                    <stop offset="55%" stopColor="#FACC15" />
+                    <stop offset="100%" stopColor="#22C55E" />
+                  </linearGradient>
+                </defs>
+                {/* Left high-voltage arc */}
+                <path
+                  d="M158 92 L124 114 L138 122 L92 152 L110 156 L62 190"
+                  fill="none"
+                  stroke="url(#boltGrad)"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  filter="url(#goldArcGlow)"
+                />
+                {/* Right high-voltage arc */}
+                <path
+                  d="M164 88 L196 108 L184 118 L234 146 L216 154 L268 186"
+                  fill="none"
+                  stroke="url(#boltGrad)"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  filter="url(#goldArcGlow)"
+                />
+                {/* Secondary subtle green-gold discharge */}
+                <path
+                  d="M160 88 L148 56 L164 42 L152 14"
+                  fill="none"
+                  stroke="#FDE047"
+                  strokeWidth="1.6"
+                  strokeOpacity="0.85"
+                  filter="url(#goldArcGlow)"
+                />
+                {/* Coil center halo */}
+                <circle cx="160" cy="90" r="14" fill="rgba(250,204,21,0.32)" filter="url(#goldArcGlow)" />
+                <circle cx="160" cy="90" r="5" fill="#FEF9C3" />
+              </svg>
+
+              {/* Featured Cover Content */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-5">
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-wide text-[#FEF08A]">
+                  <span style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>DESTAQUE</span>
+                  <span style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>PARTE 2</span>
+                </div>
+
+                <div className="space-y-1">
+                  <p
+                    className="text-2xl sm:text-[1.75rem] font-black uppercase leading-[0.98] text-white tesla-stroke"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    OS ARQUIVOS
+                  </p>
+                  <p
+                    className="text-2xl sm:text-[1.85rem] font-black uppercase leading-[0.98] text-[#FACC15] tesla-stroke"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    QUE SUMIRAM
+                  </p>
+                  <p
+                    className="pt-1.5 text-xs font-semibold text-[#E8EFEA]"
+                    style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
+                  >
+                    Tesla parte 2 · Depois de 1943
+                  </p>
+                  <p
+                    className="pt-2.5 mt-2 border-t border-white/15 font-mono text-xs font-bold text-[#FACC15]"
+                    style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
+                  >
+                    hevert_pereira
+                  </p>
+                </div>
               </div>
-              <p className="text-sm font-mono font-bold text-[#86EFAC] tabular-nums">
-                {creditsRemaining}/{state.flowCredits.dailyLimit} Flow
-              </p>
-            </div>
+
+              <div
+                className="absolute bottom-0 left-0 right-0 h-1.5"
+                style={{ background: 'linear-gradient(90deg, #16A34A, #FACC15)' }}
+              />
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Protected premiere notice for Monday 28/12/2026 */}
+      {/* Protected premiere banner */}
       {protectedSlot && (
-        <section className="rounded-2xl border border-[#EAB308]/40 bg-[#171A10] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="glass-card rounded-2xl border border-[#FACC15]/35 bg-[#16190E]/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[#FACC15] font-bold text-base">
               <ShieldAlert className="w-5 h-5 shrink-0" />
               <span>Segunda 28/12/2026 protegida</span>
             </div>
-            <p className="text-sm sm:text-base text-[#E5E7DC] leading-relaxed">
-              Dia reservado exclusivamente para a estreia de <strong className="text-white">Brasil Tem Saída</strong> às{' '}
-              <span className="font-mono tabular-nums font-semibold">18:00</span> no Instagram. Shorts do YouTube começam na{' '}
-              <strong className="text-white">terça 29/12/2026</strong> (2 a 3 por dia, seg–sex).
+            <p className="text-sm sm:text-base text-[#E6ECE4] leading-relaxed">
+              Reservada só para a estreia de <strong className="text-white">Brasil Tem Saída</strong> às{' '}
+              <span className="font-mono font-bold text-[#FACC15] tabular-nums">18:00</span> no Instagram. Shorts do YouTube
+              começam na <strong className="text-white">terça 29/12/2026</strong> (2–3 por dia, seg–sex).
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('agenda')}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#FACC15]/50 text-[#FACC15] hover:bg-[#FACC15]/10 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl border border-[#FACC15]/45 bg-[#FACC15]/10 hover:bg-[#FACC15]/20 text-[#FACC15] text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <CalendarDays className="w-4 h-4 shrink-0" />
             <span>Ver agenda</span>
@@ -135,119 +277,186 @@ export function HomeView({
         </section>
       )}
 
-      {/* 4-column key strip */}
+      {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-2">
-          <p className="text-sm text-[#A6B4AA]">Tesla (YT Short)</p>
-          <p className="text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums">
-            {formatPtNumber(teslaMetric?.viewsTotal ?? 1200)}
-          </p>
-          <p className="text-xs text-[#86EFAC] tabular-nums">
-            +{teslaMetric?.subscribersGained ?? 8} inscritos · crescendo
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-2">
-          <p className="text-sm text-[#A6B4AA]">Grebennikov (YT)</p>
-          <p className="text-2xl sm:text-3xl font-black text-[#F3F6F1] tabular-nums">
-            {formatPtNumber(grebMetric?.viewsTotal ?? 1100)}
-          </p>
-          <p className="text-xs text-[#86EFAC] tabular-nums">
-            +{grebMetric?.subscribersGained ?? 7} inscritos · crescendo
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-2">
-          <p className="text-sm text-[#A6B4AA]">Dobra (1h)</p>
-          <p className="text-2xl sm:text-3xl font-black text-[#F3F6F1] tabular-nums">
-            {formatPtNumber(dobraMetric?.views1h ?? 71)}
-          </p>
-          <p className="text-xs text-[#A6B4AA]">views na 1ª hora</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-2">
-          <p className="text-sm text-[#A6B4AA]">Instagram</p>
-          <p className="text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums">
-            {state.instagramFollowers.toLocaleString('pt-BR')}
-          </p>
-          <p className="text-xs text-[#A6B4AA]">seguidores reais</p>
-        </div>
-      </section>
-
-      {/* Split: Como funciona o estúdio custo zero + Créditos Flow + Próximos slots */}
-      <section className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 rounded-2xl border border-[#26332A] bg-[#121814] p-6 space-y-5">
-          <div className="flex items-center gap-2 text-[#F3F6F1]">
-            <Wrench className="w-5 h-5 text-[#22C55E] shrink-0" />
-            <h2 className="text-xl font-bold">Operação custo zero</h2>
-          </div>
-
-          <div className="divide-y divide-[#223026]">
-            <div className="py-3 first:pt-0">
-              <p className="text-base font-semibold text-[#F3F6F1]">IA faz cerca de 95% do trabalho</p>
-              <p className="text-sm text-[#A6B4AA] mt-1 leading-relaxed">
-                Roteiro, gancho 2s, prompts prontos com continuidade, capa Tesla, título SEO e traduções em 7 idiomas.
-              </p>
-            </div>
-            <div className="py-3">
-              <p className="text-base font-semibold text-[#F3F6F1]">Hevert aprova e gera cenas no Flow</p>
-              <p className="text-sm text-[#A6B4AA] mt-1 leading-relaxed">
-                Você revisa cada passo, copia os prompts e gera os clipes nos créditos gratuitos diários do Google Flow (~50/dia).
-              </p>
-            </div>
-            <div className="py-3 last:pb-0">
-              <p className="text-base font-semibold text-[#F3F6F1]">Editor de áudio e vídeo é o Muse (fora do app)</p>
-              <p className="text-sm text-[#A6B4AA] mt-1 leading-relaxed">
-                O app organiza tudo antes e depois do Muse. Áudio, cortes finais e ritmo 1.25x ficam lá fora.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-[#26332A] space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-[#C5D1C8] font-medium">Créditos Flow hoje</span>
-              <span className="font-mono font-bold text-[#FACC15] tabular-nums">
-                {state.flowCredits.usedToday} / {state.flowCredits.dailyLimit} usados
-              </span>
-            </div>
-            <div className="w-full h-2.5 rounded-full bg-[#1C271F] overflow-hidden">
-              <div
-                className="h-full bg-[#16A34A] transition-all duration-200"
-                style={{ width: `${creditsPct}%` }}
-              />
-            </div>
-            <p className="text-xs text-[#8A998E]">
-              Restam <strong className="text-[#F3F6F1] tabular-nums">{creditsRemaining}</strong> créditos gratuitos estimados para hoje.
+        <button
+          type="button"
+          onClick={() => onNavigate('metricas')}
+          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FACC15]/40 transition-colors cursor-pointer"
+        >
+          <div className="space-y-1">
+            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Tesla (YT Short)</p>
+            <p className="text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums leading-none">
+              {formatPtNumber(teslaMetric?.viewsTotal ?? 1200)}
             </p>
           </div>
+          <div className="space-y-1.5">
+            <MiniBarChart values={[28, 44, 62, 78, 96, 100]} tone="yellow" />
+            <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
+              +{teslaMetric?.subscribersGained ?? 8} inscritos · crescendo
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('metricas')}
+          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+        >
+          <div className="space-y-1">
+            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Grebennikov (YT)</p>
+            <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
+              {formatPtNumber(grebMetric?.viewsTotal ?? 1100)}
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <MiniBarChart values={[22, 39, 55, 70, 88, 92]} tone="green" />
+            <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
+              +{grebMetric?.subscribersGained ?? 7} inscritos · crescendo
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('metricas')}
+          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+        >
+          <div className="space-y-1">
+            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Dobra (1h)</p>
+            <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
+              {formatPtNumber(dobraMetric?.views1h ?? 71)}
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <MiniBarChart values={[14, 24, 38, 52, 64, 71]} tone="yellow" />
+            <p className="text-xs text-[#A6B8AC]">views na 1ª hora</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('metricas')}
+          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+        >
+          <div className="space-y-1">
+            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Instagram</p>
+            <p className="text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums leading-none">
+              {state.instagramFollowers.toLocaleString('pt-BR')}
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <MiniBarChart values={[68, 74, 80, 86, 94, 100]} tone="green" />
+            <p className="text-xs text-[#A6B8AC]">seguidores reais</p>
+          </div>
+        </button>
+      </section>
+
+      {/* Studio Operations + Flow Credits Ring + Upcoming Agenda */}
+      <section className="grid lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <Cpu className="w-5 h-5 text-[#22C55E] shrink-0" />
+              <h2 className="text-xl font-bold text-[#F5F8F4]">Operação custo zero</h2>
+            </div>
+
+            {/* Radial Flow Credit Ring */}
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="relative w-16 h-16 flex items-center justify-center">
+                <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r={ringRadius} fill="none" stroke="rgba(176,214,187,0.14)" strokeWidth="5.5" />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#FACC15"
+                    strokeWidth="5.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCirc}
+                    strokeDashoffset={ringOffset}
+                    className="transition-all duration-300"
+                  />
+                </svg>
+                <span className="absolute text-xs font-black font-mono text-[#FACC15] tabular-nums">
+                  {creditsRemaining}
+                </span>
+              </div>
+              <div className="text-right leading-tight">
+                <p className="text-xs font-bold text-[#F5F8F4] tabular-nums">
+                  {creditsRemaining}/{state.flowCredits.dailyLimit}
+                </p>
+                <p className="text-[11px] text-[#95A89B]">Flow livre</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="divide-y divide-white/[0.08]">
+            <div className="py-3.5 first:pt-0 flex items-start gap-3.5">
+              <span className="text-sm font-black font-mono text-[#FACC15] tabular-nums pt-0.5">95%</span>
+              <div>
+                <p className="text-base font-bold text-[#F5F8F4]">IA monta o pacote quase inteiro</p>
+                <p className="text-sm text-[#A6B8AC] mt-0.5 leading-relaxed">
+                  Gancho de 2s, roteiro, prompts com continuidade, capa Tesla, SEO e 7 idiomas prontos.
+                </p>
+              </div>
+            </div>
+            <div className="py-3.5 flex items-start gap-3.5">
+              <Zap className="w-4 h-4 text-[#22C55E] shrink-0 mt-1" />
+              <div>
+                <p className="text-base font-bold text-[#F5F8F4]">Hevert aprova e gera no Google Flow</p>
+                <p className="text-sm text-[#A6B8AC] mt-0.5 leading-relaxed">
+                  Você valida cada cena e gera os clipes dentro da cota gratuita diária (~50 créditos/dia).
+                </p>
+              </div>
+            </div>
+            <div className="py-3.5 last:pb-0 flex items-start gap-3.5">
+              <SlidersHorizontal className="w-4 h-4 text-[#FACC15] shrink-0 mt-1" />
+              <div>
+                <p className="text-base font-bold text-[#F5F8F4]">Muse é o editor fora do app</p>
+                <p className="text-sm text-[#A6B8AC] mt-0.5 leading-relaxed">
+                  Áudio masculino pt-BR, ritmo 1.25x com 1 pausa e corte final acontecem lá no Muse.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="lg:col-span-6 rounded-2xl border border-[#26332A] bg-[#121814] p-6 space-y-4">
+        <div className="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-[#F3F6F1]">
+            <div className="flex items-center gap-2.5">
               <TrendingUp className="w-5 h-5 text-[#FACC15] shrink-0" />
-              <h2 className="text-xl font-bold">Próximas publicações</h2>
+              <h2 className="text-xl font-bold text-[#F5F8F4]">Próximas publicações</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('agenda')}
-              className="text-sm font-semibold text-[#FACC15] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-sm font-bold text-[#FACC15] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
               Abrir agenda
             </button>
           </div>
 
-          <div className="divide-y divide-[#223026]">
+          <div className="divide-y divide-white/[0.08]">
             {topUpcoming.map((slot) => (
-              <div key={slot.id} className="py-3.5 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-base font-semibold text-[#F3F6F1] truncate">{slot.title}</p>
-                  <p className="text-sm text-[#A6B4AA] mt-0.5 tabular-nums">
+              <div key={slot.id} className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-base font-bold text-[#F5F8F4] truncate">{slot.title}</p>
+                  <p className="text-xs sm:text-sm text-[#A6B8AC] tabular-nums">
                     {formatPtDate(slot.date)} · {slot.time} ·{' '}
                     {slot.channel === 'youtube' ? 'YouTube' : 'Instagram'}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#86EFAC] whitespace-nowrap shrink-0 pt-1">
+                <span
+                  className={`text-xs font-bold whitespace-nowrap shrink-0 ${
+                    slot.date === PROTECTED_DATE
+                      ? 'text-[#FACC15]'
+                      : slot.status === 'aprovado'
+                        ? 'text-[#86EFAC]'
+                        : 'text-[#A6B8AC]'
+                  }`}
+                >
                   {slot.date === PROTECTED_DATE
                     ? 'Protegida'
                     : slot.status === 'aprovado'

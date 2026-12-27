@@ -207,9 +207,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#0A0E0B] text-[#F3F6F1]">
-      {/* Strict 3-zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-[#0A0E0B]/95 backdrop-blur-md border-b border-[#202C23]">
+    <div className="studio-canvas min-h-[100dvh] flex flex-col text-[#F5F8F4] overflow-x-clip">
+      {/* Strict 3-zone Glass Top Bar Contract */}
+      <header className="glass-nav sticky top-0 z-30 h-14 md:h-16 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
           {/* Zone 1: Single-element wordmark */}
           <button
@@ -222,7 +222,7 @@ export default function App() {
           </button>
 
           {/* Zone 2: 5 clean single-line text nav links (desktop) */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-7">
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -230,10 +230,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigate(item.id)}
-                  className={`py-1 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                  className={`py-1.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                     active
                       ? 'text-[#FACC15] border-[#FACC15]'
-                      : 'text-[#A6B4AA] border-transparent hover:text-[#F3F6F1]'
+                      : 'text-[#A6B8AC] border-transparent hover:text-[#F5F8F4]'
                   }`}
                 >
                   {item.label}
@@ -246,15 +246,15 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigate('criar')}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            className="btn-green-glow min-h-[40px] px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer"
           >
             Novo vídeo
           </button>
         </div>
       </header>
 
-      {/* Main content area */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12">
+      {/* Main viewport */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-14">
         {activeTab === 'inicio' && (
           <HomeView
             state={state}
@@ -309,7 +309,7 @@ export default function App() {
       </main>
 
       {/* Quiet footer with exact copyright notice */}
-      <footer className="border-t border-[#1D2820] bg-[#090C0A] pb-20 md:pb-0">
+      <footer className="border-t border-white/[0.08] bg-[#060907]/85 pb-20 md:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#8FA195]">
           <p className="text-center sm:text-left">
             Copyright 2026 Hevert Pereira, todos os direitos reservados.
@@ -331,14 +331,14 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleFullReset}
-                  className="min-h-[36px] px-3 rounded-lg bg-[#FACC15] text-[#0A0E0B] font-bold cursor-pointer"
+                  className="min-h-[36px] px-3 rounded-lg bg-[#FACC15] text-[#08100A] font-bold cursor-pointer"
                 >
                   Sim
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="min-h-[36px] px-3 rounded-lg border border-[#26332A] text-[#C5D1C8] cursor-pointer"
+                  className="min-h-[36px] px-3 rounded-lg border border-white/15 text-[#C6D4CA] cursor-pointer"
                 >
                   Não
                 </button>
@@ -348,10 +348,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile fixed bottom navigation bar (h-16 = 64px; top + bottom = 120px < 15% of mobile viewport) */}
+      {/* Mobile fixed glass bottom navigation bar (h-16 = 64px; combined with h-14 top bar = 120px < 15% cap) */}
       <nav
         aria-label="Navegação principal"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-[#0D130F]/95 backdrop-blur-md border-t border-[#202C23] grid grid-cols-5 items-center"
+        className="glass-nav md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe border-t border-white/[0.1] grid grid-cols-5 items-center"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -361,11 +361,17 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => navigate(item.id)}
-              className={`h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                active ? 'text-[#FACC15]' : 'text-[#8FA195] hover:text-[#F3F6F1]'
+              className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                active ? 'text-[#FACC15]' : 'text-[#8EA194] hover:text-[#F5F8F4]'
               }`}
             >
-              <Icon className="w-5 h-5 shrink-0" strokeWidth={active ? 2.4 : 1.9} />
+              {active && (
+                <span
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-b-full bg-[#FACC15]"
+                  aria-hidden="true"
+                />
+              )}
+              <Icon className="w-5 h-5 shrink-0" strokeWidth={active ? 2.5 : 1.9} />
               <span className="text-[11px] font-semibold leading-none whitespace-nowrap">
                 {item.label}
               </span>

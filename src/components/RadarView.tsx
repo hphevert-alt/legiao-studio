@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, Film, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Compass, Film, Plus, Trash2 } from 'lucide-react';
 import type { Channel, IdeaItem, VideoFormat } from '../types';
 
 interface RadarViewProps {
@@ -46,24 +46,24 @@ export function RadarView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <h1
-            className="text-2xl sm:text-3xl font-black text-[#F3F6F1]"
+            className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#F5F8F4]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Radar de ideias
           </h1>
-          <p className="text-base text-[#A6B4AA]">
-            Fila ranqueada para YouTube e Instagram. Escolha uma ideia para abrir o passo a passo.
+          <p className="text-base text-[#A6B8AC]">
+            Fila ranqueada para YouTube e Instagram. Toque em Produzir para abrir o wizard.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer"
+          className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-2xl text-sm font-black whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4 shrink-0" />
           <span>{showForm ? 'Fechar formulário' : 'Nova ideia'}</span>
@@ -74,24 +74,24 @@ export function RadarView({
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-4"
+          className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in"
         >
-          <h2 className="text-lg font-bold text-[#F3F6F1]">Adicionar ideia à fila</h2>
+          <h2 className="text-lg font-bold text-[#F5F8F4]">Adicionar ideia à fila</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Título da ideia</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Título da ideia</span>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex.: O relógio de Orffyreus"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] placeholder:text-[#66756A] focus:outline-none focus:border-[#FACC15]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] placeholder:text-[#6B7E71] focus:outline-none focus:border-[#FACC15]"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Canal</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Canal</span>
               <select
                 value={channel}
                 onChange={(e) => {
@@ -100,7 +100,7 @@ export function RadarView({
                   setFormat(next === 'instagram' ? 'reel' : 'short');
                   setCategory(next === 'instagram' ? 'Política, Bolso & Família' : 'Mistérios & Ciência');
                 }}
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] focus:outline-none focus:border-[#FACC15]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               >
                 <option value="youtube">YouTube (mistérios, tecnologia, inventores)</option>
                 <option value="instagram">Instagram (política, bolso, família)</option>
@@ -108,21 +108,21 @@ export function RadarView({
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Categoria</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Categoria</span>
               <input
                 type="text"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] focus:outline-none focus:border-[#FACC15]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Formato padrão</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Formato padrão</span>
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as VideoFormat)}
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] focus:outline-none focus:border-[#FACC15]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               >
                 <option value="short">Short vertical (9:16)</option>
                 <option value="reel">Reel Instagram (9:16)</option>
@@ -132,13 +132,13 @@ export function RadarView({
           </div>
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-[#C5D1C8]">Ângulo / gancho inicial</span>
+            <span className="text-sm font-medium text-[#C6D4CA]">Ângulo / gancho inicial</span>
             <textarea
               rows={2}
               value={angle}
               onChange={(e) => setAngle(e.target.value)}
               placeholder="Qual detalhe curioso abre os primeiros 2 segundos?"
-              className="w-full p-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] placeholder:text-[#66756A] focus:outline-none focus:border-[#FACC15]"
+              className="w-full p-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] placeholder:text-[#6B7E71] focus:outline-none focus:border-[#FACC15]"
             />
           </label>
 
@@ -146,13 +146,13 @@ export function RadarView({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="min-h-[44px] px-5 rounded-xl border border-[#26332A] text-[#C5D1C8] text-sm font-semibold hover:bg-[#19221C] cursor-pointer"
+              className="min-h-[44px] px-5 rounded-xl border border-white/12 text-[#C6D4CA] text-sm font-semibold hover:bg-white/5 cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="min-h-[44px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold cursor-pointer"
+              className="btn-green-glow min-h-[44px] px-6 rounded-xl text-sm font-bold cursor-pointer"
             >
               Salvar na fila
             </button>
@@ -161,7 +161,7 @@ export function RadarView({
       )}
 
       {/* Interactive segmented filter */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121814] border border-[#26332A]">
+      <div className="glass-card inline-flex items-center gap-1 p-1.5 rounded-2xl">
         {(
           [
             { id: 'todos', label: 'Todos' },
@@ -173,10 +173,10 @@ export function RadarView({
             key={tab.id}
             type="button"
             onClick={() => setFilter(tab.id)}
-            className={`min-h-[40px] px-4 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[40px] px-4 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
               filter === tab.id
-                ? 'bg-[#19221C] text-[#FACC15]'
-                : 'text-[#A6B4AA] hover:text-[#F3F6F1]'
+                ? 'bg-[#FACC15] text-[#08100A]'
+                : 'text-[#A6B8AC] hover:text-[#F5F8F4]'
             }`}
           >
             {tab.label}
@@ -185,19 +185,19 @@ export function RadarView({
       </div>
 
       {/* Ranked list */}
-      <div className="rounded-2xl border border-[#26332A] bg-[#121814] divide-y divide-[#223026]">
+      <div className="glass-card rounded-3xl divide-y divide-white/[0.08] overflow-hidden">
         {visible.map((idea) => (
           <article
             key={idea.id}
-            className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#161E19] transition-colors"
+            className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.025] transition-colors"
           >
             <div className="flex items-start gap-4 min-w-0">
-              <span className="text-xl font-black text-[#FACC15] tabular-nums w-8 shrink-0 pt-0.5">
+              <span className="text-2xl font-black text-[#FACC15] tabular-nums w-9 shrink-0 pt-0.5">
                 {String(idea.rank).padStart(2, '0')}
               </span>
               <div className="min-w-0 space-y-1">
-                <h3 className="text-lg font-bold text-[#F3F6F1] leading-snug">{idea.title}</h3>
-                <p className="text-xs sm:text-sm text-[#8FA195]">
+                <h3 className="text-lg font-bold text-[#F5F8F4] leading-snug">{idea.title}</h3>
+                <p className="text-xs sm:text-sm text-[#95A89B]">
                   {idea.channel === 'youtube' ? 'YouTube' : 'Instagram'} · {idea.category} ·{' '}
                   {idea.defaultFormat === 'long'
                     ? 'Longo 16:9'
@@ -205,7 +205,7 @@ export function RadarView({
                       ? 'Reel 9:16'
                       : 'Short 9:16'}
                 </p>
-                <p className="text-sm sm:text-base text-[#C5D1C8] leading-relaxed max-w-[68ch]">
+                <p className="text-sm sm:text-base text-[#C6D4CA] leading-relaxed max-w-[66ch]">
                   {idea.angle}
                 </p>
               </div>
@@ -216,7 +216,7 @@ export function RadarView({
                 type="button"
                 aria-label="Subir prioridade"
                 onClick={() => onMoveIdea(idea.id, 'up')}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-[#26332A] text-[#A6B4AA] hover:text-[#F3F6F1] hover:border-[#3A4E40] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-[#A6B8AC] hover:text-[#F5F8F4] hover:border-[#FACC15]/40 transition-colors cursor-pointer"
               >
                 <ArrowUp className="w-4 h-4" />
               </button>
@@ -224,7 +224,7 @@ export function RadarView({
                 type="button"
                 aria-label="Descer prioridade"
                 onClick={() => onMoveIdea(idea.id, 'down')}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-[#26332A] text-[#A6B4AA] hover:text-[#F3F6F1] hover:border-[#3A4E40] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-[#A6B8AC] hover:text-[#F5F8F4] hover:border-[#FACC15]/40 transition-colors cursor-pointer"
               >
                 <ArrowDown className="w-4 h-4" />
               </button>
@@ -232,14 +232,14 @@ export function RadarView({
                 type="button"
                 aria-label="Excluir ideia"
                 onClick={() => onDeleteIdea(idea.id)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-[#26332A] text-[#A6B4AA] hover:text-red-400 hover:border-red-500/40 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/12 bg-white/[0.03] text-[#A6B8AC] hover:text-red-400 hover:border-red-500/40 transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onProduce(idea)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap cursor-pointer"
+                className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-black whitespace-nowrap cursor-pointer"
               >
                 <Film className="w-4 h-4 shrink-0" />
                 <span>Produzir</span>
@@ -249,9 +249,24 @@ export function RadarView({
         ))}
 
         {visible.length === 0 && (
-          <div className="p-8 text-center space-y-2">
-            <p className="text-base text-[#C5D1C8]">Nenhuma ideia cadastrada neste canal.</p>
-            <p className="text-sm text-[#8FA195]">Clique em "Nova ideia" acima para preencher sua fila.</p>
+          <div className="p-10 sm:p-14 text-center space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#16A34A]/15 border border-[#22C55E]/30 flex items-center justify-center text-[#86EFAC]">
+              <Compass className="w-7 h-7" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-lg font-bold text-[#F5F8F4]">Nenhuma ideia neste filtro</p>
+              <p className="text-sm text-[#A6B8AC] max-w-md mx-auto">
+                Adicione um novo tema ranqueado para manter a produção semanal sempre cheia.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="btn-primary-glow inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl text-sm font-black cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Criar primeira ideia</span>
+            </button>
           </div>
         )}
       </div>

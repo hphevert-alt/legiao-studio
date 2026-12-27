@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Lock, Plus, TrendingUp } from 'lucide-react';
+import { BarChart3, Lock, Plus, TrendingUp } from 'lucide-react';
 import { formatPtNumber } from '../lib/storage';
 import type { Channel, MetricEntry, VideoFormat } from '../types';
+import { MiniBarChart } from './MiniBarChart';
 
 interface MetricsViewProps {
   metrics: MetricEntry[];
@@ -33,6 +34,7 @@ export function MetricsView({
 
   const visible = metrics.filter((m) => (filter === 'todos' ? true : m.channel === filter));
   const totalSubs = metrics.reduce((sum, m) => sum + (m.subscribersGained || 0), 0);
+  const totalViews = metrics.reduce((sum, m) => sum + (m.viewsTotal ?? m.views24h ?? m.views1h ?? 0), 0);
   const maxViews = Math.max(
     1,
     ...visible.map((m) => m.viewsTotal ?? m.views24h ?? m.views1h ?? 0)
@@ -67,16 +69,16 @@ export function MetricsView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <h1
-            className="text-2xl sm:text-3xl font-black text-[#F3F6F1]"
+            className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#F5F8F4]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Métricas reais
           </h1>
-          <p className="text-base text-[#A6B4AA]">
+          <p className="text-base text-[#A6B8AC]">
             Acompanhamento de 1h e 24h após publicar. Nunca edite um vídeo em crescimento.
           </p>
         </div>
@@ -84,59 +86,69 @@ export function MetricsView({
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer"
+          className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-2xl text-sm font-black whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4 shrink-0" />
           <span>{showForm ? 'Fechar' : 'Registrar 1h / 24h'}</span>
         </button>
       </div>
 
-      {/* Top KPI summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-1">
-          <p className="text-sm text-[#A6B4AA]">Inscritos somados (YouTube)</p>
-          <p className="text-3xl font-black text-[#86EFAC] tabular-nums">+{totalSubs}</p>
-          <p className="text-xs text-[#8FA195]">Tesla (+8) + Grebennikov (+7) e novos</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-2">
-          <p className="text-sm text-[#A6B4AA]">Seguidores Instagram</p>
-          <div className="flex items-center gap-3">
-            <p className="text-3xl font-black text-[#FACC15] tabular-nums">
-              {instagramFollowers.toLocaleString('pt-BR')}
+      {/* Top KPI summary with mini bar charts */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <p className="text-sm text-[#A6B8AC]">Views registradas</p>
+            <p className="text-3xl font-black text-[#FACC15] tabular-nums mt-1">
+              {formatPtNumber(totalViews)}
             </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const parsed = Number(igEdit.replace(/\D/g, ''));
-                if (parsed > 0) onUpdateInstagramFollowers(parsed);
-              }}
-              className="flex items-center gap-1.5 ml-auto"
-            >
-              <input
-                type="number"
-                aria-label="Atualizar seguidores do Instagram"
-                value={igEdit}
-                onChange={(e) => setIgEdit(e.target.value)}
-                className="w-24 min-h-[40px] px-2.5 rounded-lg bg-[#0D130F] border border-[#26332A] text-sm text-[#F3F6F1] tabular-nums"
-              />
-              <button
-                type="submit"
-                className="min-h-[40px] px-3 rounded-lg bg-[#19221C] border border-[#2D3E32] text-xs font-semibold text-[#F3F6F1] hover:border-[#FACC15] cursor-pointer"
-              >
-                Atualizar
-              </button>
-            </form>
           </div>
+          <MiniBarChart values={[12, 42, 71, 110, 120]} tone="yellow" height={28} />
         </div>
 
-        <div className="rounded-2xl border border-[#16A34A]/40 bg-[#111A14] p-5 space-y-1">
+        <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <p className="text-sm text-[#A6B8AC]">Inscritos somados (YT)</p>
+            <p className="text-3xl font-black text-[#86EFAC] tabular-nums mt-1">+{totalSubs}</p>
+          </div>
+          <MiniBarChart values={[2, 4, 7, 8, Math.max(8, totalSubs)]} tone="green" height={28} />
+        </div>
+
+        <div className="glass-card rounded-2xl p-5 space-y-2">
+          <p className="text-sm text-[#A6B8AC]">Seguidores Instagram</p>
+          <p className="text-3xl font-black text-[#F5F8F4] tabular-nums">
+            {instagramFollowers.toLocaleString('pt-BR')}
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const parsed = Number(igEdit.replace(/\D/g, ''));
+              if (parsed > 0) onUpdateInstagramFollowers(parsed);
+            }}
+            className="flex items-center gap-2 pt-1"
+          >
+            <input
+              type="number"
+              aria-label="Atualizar seguidores do Instagram"
+              value={igEdit}
+              onChange={(e) => setIgEdit(e.target.value)}
+              className="w-full min-h-[40px] px-2.5 rounded-lg bg-[#0A100C]/90 border border-white/12 text-sm text-[#F5F8F4] tabular-nums"
+            />
+            <button
+              type="submit"
+              className="min-h-[40px] px-3 rounded-lg bg-[#16A34A]/20 border border-[#22C55E]/40 text-xs font-bold text-[#86EFAC] hover:bg-[#16A34A]/30 shrink-0 cursor-pointer"
+            >
+              Salvar
+            </button>
+          </form>
+        </div>
+
+        <div className="glass-card rounded-2xl border border-[#22C55E]/35 p-5 space-y-2">
           <div className="flex items-center gap-2 text-[#86EFAC] text-sm font-bold">
             <Lock className="w-4 h-4 shrink-0" />
             <span>Regra de ouro</span>
           </div>
           <p className="text-sm text-[#E2ECE5] leading-relaxed">
-            Não editar título, capa ou descrição de vídeo que esteja crescendo. Aguarde a curva estabilizar.
+            Não editar título, capa ou descrição de vídeo que esteja crescendo. Aguarde estabilizar.
           </p>
         </div>
       </div>
@@ -145,24 +157,24 @@ export function MetricsView({
       {showForm && (
         <form
           onSubmit={handleAdd}
-          className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-4"
+          className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-4 animate-step-in"
         >
-          <h2 className="text-lg font-bold text-[#F3F6F1]">Nova leitura (1h ou 24h)</h2>
+          <h2 className="text-lg font-bold text-[#F5F8F4]">Nova leitura (1h ou 24h)</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Vídeo</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Vídeo</span>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex.: Tesla parte 2"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] focus:outline-none focus:border-[#FACC15]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Canal</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Canal</span>
               <select
                 value={channel}
                 onChange={(e) => {
@@ -170,7 +182,7 @@ export function MetricsView({
                   setChannel(next);
                   setFormat(next === 'instagram' ? 'reel' : 'short');
                 }}
-                className="w-full min-h-[48px] px-3 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1]"
+                className="w-full min-h-[48px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4]"
               >
                 <option value="youtube">YouTube</option>
                 <option value="instagram">Instagram</option>
@@ -178,11 +190,11 @@ export function MetricsView({
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Momento da leitura</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Momento da leitura</span>
               <select
                 value={checkpoint}
                 onChange={(e) => setCheckpoint(e.target.value as '1h' | '24h' | 'consolidado')}
-                className="w-full min-h-[48px] px-3 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1]"
+                className="w-full min-h-[48px] px-3 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4]"
               >
                 <option value="1h">1h depois de postar</option>
                 <option value="24h">24h depois de postar</option>
@@ -191,7 +203,7 @@ export function MetricsView({
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Views</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Views</span>
               <input
                 type="number"
                 min="0"
@@ -199,54 +211,54 @@ export function MetricsView({
                 value={views}
                 onChange={(e) => setViews(e.target.value)}
                 placeholder="Ex.: 140"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] tabular-nums"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] tabular-nums"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Likes</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Likes</span>
               <input
                 type="number"
                 min="0"
                 value={likes}
                 onChange={(e) => setLikes(e.target.value)}
                 placeholder="Ex.: 19"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] tabular-nums"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] tabular-nums"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Comentários</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Comentários</span>
               <input
                 type="number"
                 min="0"
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
                 placeholder="Ex.: 4"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] tabular-nums"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] tabular-nums"
               />
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#C5D1C8]">Inscritos / Seguidores ganhos</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Inscritos / Seguidores ganhos</span>
               <input
                 type="number"
                 min="0"
                 value={subs}
                 onChange={(e) => setSubs(e.target.value)}
                 placeholder="Ex.: 3"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1] tabular-nums"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] tabular-nums"
               />
             </label>
 
             <label className="block space-y-1.5 sm:col-span-2">
-              <span className="text-sm font-medium text-[#C5D1C8]">Observação</span>
+              <span className="text-sm font-medium text-[#C6D4CA]">Observação</span>
               <input
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Ex.: Retenção forte no gancho inicial"
-                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1]"
+                className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4]"
               />
             </label>
           </div>
@@ -254,13 +266,13 @@ export function MetricsView({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="min-h-[44px] px-5 rounded-xl border border-[#26332A] text-[#C5D1C8] text-sm font-semibold cursor-pointer"
+              className="min-h-[44px] px-5 rounded-xl border border-white/12 text-[#C6D4CA] text-sm font-semibold cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="min-h-[44px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold cursor-pointer"
+              className="btn-green-glow min-h-[44px] px-6 rounded-xl text-sm font-bold cursor-pointer"
             >
               Salvar medição
             </button>
@@ -269,7 +281,7 @@ export function MetricsView({
       )}
 
       {/* Channel filter */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121814] border border-[#26332A]">
+      <div className="glass-card inline-flex items-center gap-1 p-1.5 rounded-2xl">
         {(
           [
             { id: 'todos', label: 'Todos' },
@@ -281,8 +293,8 @@ export function MetricsView({
             key={tab.id}
             type="button"
             onClick={() => setFilter(tab.id)}
-            className={`min-h-[40px] px-4 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-              filter === tab.id ? 'bg-[#19221C] text-[#FACC15]' : 'text-[#A6B4AA] hover:text-[#F3F6F1]'
+            className={`min-h-[40px] px-4 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
+              filter === tab.id ? 'bg-[#FACC15] text-[#08100A]' : 'text-[#A6B8AC] hover:text-[#F5F8F4]'
             }`}
           >
             {tab.label}
@@ -290,95 +302,122 @@ export function MetricsView({
         ))}
       </div>
 
-      {/* Lightweight visual comparison bar chart (zero external deps) */}
-      <section className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2 text-[#F3F6F1]">
-          <TrendingUp className="w-5 h-5 text-[#FACC15] shrink-0" />
-          <h2 className="text-lg font-bold">Comparativo de views</h2>
-        </div>
+      {/* Visual comparison bar chart */}
+      {visible.length > 0 && (
+        <section className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2.5 text-[#F5F8F4]">
+            <TrendingUp className="w-5 h-5 text-[#FACC15] shrink-0" />
+            <h2 className="text-lg font-bold">Comparativo de desempenho</h2>
+          </div>
 
-        <div className="space-y-4">
-          {visible.map((m) => {
-            const val = m.viewsTotal ?? m.views24h ?? m.views1h ?? 0;
-            const pct = Math.max(2, Math.round((val / maxViews) * 100));
-            return (
-              <div key={m.id} className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm sm:text-base font-semibold text-[#F3F6F1] truncate">
-                    {m.title}
-                  </span>
-                  <span className="font-mono text-sm font-bold text-[#FACC15] tabular-nums shrink-0">
-                    {formatPtNumber(val)} views
-                    {m.subscribersGained !== null ? ` · +${m.subscribersGained}` : ''}
-                  </span>
+          <div className="space-y-4">
+            {visible.map((m) => {
+              const val = m.viewsTotal ?? m.views24h ?? m.views1h ?? 0;
+              const pct = Math.max(2, Math.round((val / maxViews) * 100));
+              return (
+                <div key={m.id} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-sm sm:text-base font-bold text-[#F5F8F4] truncate">
+                      {m.title}
+                    </span>
+                    <span className="font-mono text-sm font-bold text-[#FACC15] tabular-nums shrink-0">
+                      {formatPtNumber(val)} views
+                      {m.subscribersGained !== null ? ` · +${m.subscribersGained}` : ''}
+                    </span>
+                  </div>
+                  <div className="w-full h-3 rounded-full bg-white/[0.06] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${pct}%`,
+                        background: m.growing
+                          ? 'linear-gradient(90deg, #16A34A 0%, #22C55E 65%, #FACC15 100%)'
+                          : 'rgba(148, 163, 184, 0.45)',
+                      }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full h-3 rounded-full bg-[#1C271F] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      m.growing ? 'bg-[#16A34A]' : 'bg-[#78887D]'
-                    }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Detailed entries */}
-      <div className="rounded-2xl border border-[#26332A] bg-[#121814] divide-y divide-[#223026]">
-        {visible.map((m) => {
-          const viewsDisplay = m.viewsTotal ?? m.views24h ?? m.views1h;
-          return (
-            <article key={m.id} className="p-5 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-[#F3F6F1]">{m.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#8FA195]">
-                    {m.channel === 'youtube' ? 'YouTube' : 'Instagram'} · {m.publishedLabel} · {m.recordedAt}
-                  </p>
+      <div className="glass-card rounded-3xl divide-y divide-white/[0.08] overflow-hidden">
+        {visible.length === 0 ? (
+          <div className="p-12 text-center space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#16A34A]/15 border border-[#22C55E]/30 flex items-center justify-center text-[#86EFAC]">
+              <BarChart3 className="w-7 h-7" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-lg font-bold text-[#F5F8F4]">Sem medições neste canal ainda</p>
+              <p className="text-sm text-[#A6B8AC]">
+                Registre a primeira leitura de 1h ou 24h assim que publicar.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="btn-primary-glow inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl text-sm font-black cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Registrar agora</span>
+            </button>
+          </div>
+        ) : (
+          visible.map((m) => {
+            const viewsDisplay = m.viewsTotal ?? m.views24h ?? m.views1h;
+            return (
+              <article key={m.id} className="p-5 sm:p-6 space-y-3 hover:bg-white/[0.02] transition-colors">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-bold text-[#F5F8F4]">{m.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#95A89B]">
+                      {m.channel === 'youtube' ? 'YouTube' : 'Instagram'} · {m.publishedLabel} · {m.recordedAt}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onToggleGrowing(m.id)}
+                    className={`inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-xl border text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
+                      m.growing
+                        ? 'border-[#22C55E]/45 bg-[#16A34A]/18 text-[#86EFAC]'
+                        : 'border-white/12 bg-white/[0.04] text-[#A6B8AC]'
+                    }`}
+                  >
+                    <Lock className="w-3.5 h-3.5 shrink-0" />
+                    <span>{m.growing ? 'Em crescimento — não editar' : 'Estável'}</span>
+                  </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onToggleGrowing(m.id)}
-                  className={`inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
-                    m.growing
-                      ? 'border-[#16A34A]/60 bg-[#16A34A]/15 text-[#86EFAC]'
-                      : 'border-[#26332A] bg-[#19221C] text-[#A6B4AA]'
-                  }`}
-                >
-                  <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>{m.growing ? 'Em crescimento — não editar' : 'Estável'}</span>
-                </button>
-              </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                  <div>
+                    <p className="text-xs text-[#95A89B]">Views</p>
+                    <p className="text-xl font-black text-[#FACC15] tabular-nums">{formatPtNumber(viewsDisplay)}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#95A89B]">Inscritos</p>
+                    <p className="text-xl font-black text-[#86EFAC] tabular-nums">
+                      {m.subscribersGained !== null ? `+${m.subscribersGained}` : '—'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#95A89B]">Likes</p>
+                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">{formatPtNumber(m.likes)}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#95A89B]">Comentários</p>
+                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">{formatPtNumber(m.comments)}</p>
+                  </div>
+                </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                <div>
-                  <p className="text-xs text-[#8FA195]">Views</p>
-                  <p className="text-lg font-bold text-[#FACC15] tabular-nums">{formatPtNumber(viewsDisplay)}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#8FA195]">Inscritos</p>
-                  <p className="text-lg font-bold text-[#86EFAC] tabular-nums">
-                    {m.subscribersGained !== null ? `+${m.subscribersGained}` : '—'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#8FA195]">Likes</p>
-                  <p className="text-lg font-bold text-[#F3F6F1] tabular-nums">{formatPtNumber(m.likes)}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#8FA195]">Comentários</p>
-                  <p className="text-lg font-bold text-[#F3F6F1] tabular-nums">{formatPtNumber(m.comments)}</p>
-                </div>
-              </div>
-
-              <p className="text-sm text-[#C5D1C8] leading-relaxed">{m.notes}</p>
-            </article>
-          );
-        })}
+                <p className="text-sm text-[#C6D4CA] leading-relaxed">{m.notes}</p>
+              </article>
+            );
+          })
+        )}
       </div>
     </div>
   );

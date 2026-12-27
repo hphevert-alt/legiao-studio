@@ -247,7 +247,7 @@ export function Step2Script({
           <button
             type="button"
             onClick={onGenerateLocal}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap cursor-pointer"
+            className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-black whitespace-nowrap cursor-pointer"
           >
             <Wand2 className="w-4 h-4 shrink-0" />
             <span>Gerar roteiro (grátis)</span>
@@ -272,7 +272,7 @@ export function Step2Script({
       )}
 
       {!script ? (
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-8 text-center space-y-4">
+        <div className="glass-card rounded-2xl p-8 text-center space-y-4">
           <p className="text-base text-[#C5D1C8]">
             Clique em <strong className="text-[#FACC15]">Gerar roteiro (grátis)</strong> para montar gancho de 2 segundos,{' '}
             {draft.format === 'long' ? 'capítulos de 8 a 10 min' : `blocos de ${draft.shortDuration}`}, cereja do bolo e CTA certo.
@@ -302,7 +302,7 @@ export function Step2Script({
               {draft.format === 'long' ? 'Capítulos do vídeo longo (8–10 min)' : 'Desenvolvimento'}
             </p>
             {script.bodySections.map((sec, idx) => (
-              <div key={sec.id} className="rounded-2xl border border-[#26332A] bg-[#121814] p-4 space-y-2">
+              <div key={sec.id} className="glass-card rounded-2xl p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[#F3F6F1]">{sec.title}</span>
                   <span className="text-xs font-mono text-[#86EFAC] tabular-nums">{sec.timecode}</span>
@@ -413,7 +413,7 @@ export function Step3Scenes({
           <button
             type="button"
             onClick={onGenerateLocal}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap cursor-pointer"
+            className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-black whitespace-nowrap cursor-pointer"
           >
             <Wand2 className="w-4 h-4 shrink-0" />
             <span>Gerar cenas (grátis)</span>
@@ -432,7 +432,7 @@ export function Step3Scenes({
       </div>
 
       {/* Credits meter (~50/day) */}
-      <section className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 space-y-3">
+      <section className="glass-card rounded-2xl p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-[#F3F6F1]">Conta de créditos Google Flow (~50/dia)</p>
@@ -476,7 +476,7 @@ export function Step3Scenes({
       </section>
 
       {/* Embedded rules reference */}
-      <details className="rounded-2xl border border-[#26332A] bg-[#121814] p-4" open>
+      <details className="glass-card rounded-2xl p-4" open>
         <summary className="text-sm font-bold text-[#FACC15] cursor-pointer select-none">
           7 regras embutidas automaticamente em cada prompt
         </summary>
@@ -496,7 +496,7 @@ export function Step3Scenes({
       )}
 
       {draft.scenes.length === 0 ? (
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-8 text-center text-base text-[#C5D1C8]">
+        <div className="glass-card rounded-2xl p-8 text-center text-base text-[#C5D1C8]">
           Clique em <strong className="text-[#FACC15]">Gerar cenas (grátis)</strong> para criar a sequência pronta para copiar e colar no Google Flow.
         </div>
       ) : (
@@ -525,10 +525,10 @@ export function Step3Scenes({
             return (
               <article
                 key={scene.id}
-                className={`rounded-2xl border p-5 space-y-3 ${
+                className={`rounded-2xl p-5 space-y-3 ${
                   scene.generatedInFlow
-                    ? 'border-[#16A34A]/60 bg-[#101A13]'
-                    : 'border-[#26332A] bg-[#121814]'
+                    ? 'glass-card border border-[#22C55E]/50'
+                    : 'glass-card'
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">

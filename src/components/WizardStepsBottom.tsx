@@ -72,7 +72,7 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
           </div>
         </div>
 
-        <div className="lg:col-span-7 space-y-5 rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6">
+        <div className="lg:col-span-7 space-y-5 glass-card rounded-2xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-semibold text-[#C5D1C8]">Orientação:</span>
             <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#0D130F] border border-[#26332A]">
@@ -227,7 +227,7 @@ export function Step5Publish({
           <button
             type="button"
             onClick={onGenerateLocal}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold whitespace-nowrap cursor-pointer"
+            className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-black whitespace-nowrap cursor-pointer"
           >
             <Wand2 className="w-4 h-4 shrink-0" />
             <span>Gerar pacote (grátis)</span>
@@ -251,13 +251,13 @@ export function Step5Publish({
       )}
 
       {!pub ? (
-        <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-8 text-center text-base text-[#C5D1C8]">
+        <div className="glass-card rounded-2xl p-8 text-center text-base text-[#C5D1C8]">
           Clique em <strong className="text-[#FACC15]">Gerar pacote (grátis)</strong> para montar SEO completo e traduções em 7 idiomas.
         </div>
       ) : (
         <div className="space-y-6">
           {/* SEO Title & Description */}
-          <div className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-5">
+          <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-sm font-bold text-[#FACC15]">Título SEO</label>
@@ -331,7 +331,7 @@ export function Step5Publish({
           </div>
 
           {/* 7 Languages panel */}
-          <section className="rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-4">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
             <h3 className="text-lg font-bold text-[#F3F6F1]">Traduções em 7 idiomas</h3>
             <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#0D130F] border border-[#26332A]">
               {pub.translations.map((tr) => (
@@ -468,7 +468,7 @@ export function Step6ScheduleAndMetrics({
       <div className="grid lg:grid-cols-12 gap-6">
         <form
           onSubmit={handleSaveSchedule}
-          className="lg:col-span-7 rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-5"
+          className="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5"
         >
           <h3 className="text-lg font-bold text-[#F3F6F1]">Agendar "{draft.theme}"</h3>
 
@@ -512,14 +512,14 @@ export function Step6ScheduleAndMetrics({
 
           <button
             type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-base font-bold cursor-pointer"
+            className="btn-green-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl text-base font-bold cursor-pointer"
           >
             <CalendarCheck2 className="w-5 h-5 shrink-0" />
             <span>Salvar na agenda</span>
           </button>
         </form>
 
-        <div className="lg:col-span-5 rounded-2xl border border-[#26332A] bg-[#121814] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
           <h3 className="text-lg font-bold text-[#F3F6F1]">Depois de publicar</h3>
           <ul className="space-y-3 text-sm sm:text-base text-[#D7E0D9] leading-relaxed">
             <li>1. Finalize o corte e a narração masculina pt-BR no <strong>Muse</strong> (fora do app).</li>
@@ -530,7 +530,7 @@ export function Step6ScheduleAndMetrics({
           <button
             type="button"
             onClick={onGoToMetrics}
-            className="w-full min-h-[48px] px-5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#0A0E0B] text-sm font-bold cursor-pointer"
+            className="btn-primary-glow w-full min-h-[48px] px-5 rounded-xl text-sm font-black cursor-pointer"
           >
             Ir para Métricas (1h / 24h)
           </button>
