@@ -347,15 +347,25 @@ export function createInitialDraft(): WizardDraft {
     creditsPerScene: 10,
     cover: {
       line1White: 'OS ARQUIVOS',
-      line2Yellow: 'QUE SUMIRAM',
+      line2Yellow: 'QUE SUMIRAM!',
       subtitle: 'O que aconteceu depois de 1943',
-      signature: 'hevert_pereira',
+      signature: '◎ hevert_pereira',
       bgKey: 'tesla',
       orientation: 'vertical',
-      showAccentBadge: false,
+      showAccentBadge: true,
       accentLabel: 'PARTE 2',
+      checklist: {
+        legibleOnMobile: false,
+        noSpellingErrors: false,
+        blueElectricRays: true,
+        profileNoEyeContact: true,
+        signatureVisible: true,
+        firstVideoFrame: false,
+      },
     },
     publish: null,
+    scheduledDate: '2026-12-29',
+    scheduledTime: '11:30',
     updatedAt: new Date().toISOString(),
   };
 }

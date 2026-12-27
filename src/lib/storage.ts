@@ -27,7 +27,29 @@ export function loadState(): AppState {
       instagramFollowers:
         typeof parsed.instagramFollowers === 'number' ? parsed.instagramFollowers : fallback.instagramFollowers,
       flowCredits,
-      draft: parsed.draft ? { ...fallback.draft, ...parsed.draft } : fallback.draft,
+      draft: parsed.draft
+        ? {
+            ...fallback.draft,
+            ...parsed.draft,
+            cover: {
+              ...fallback.draft.cover,
+              ...(parsed.draft.cover || {}),
+              checklist: {
+                ...(fallback.draft.cover.checklist || {
+                  legibleOnMobile: false,
+                  noSpellingErrors: false,
+                  blueElectricRays: true,
+                  profileNoEyeContact: true,
+                  signatureVisible: true,
+                  firstVideoFrame: false,
+                }),
+                ...(parsed.draft.cover?.checklist || {}),
+              },
+            },
+            scheduledDate: parsed.draft.scheduledDate || fallback.draft.scheduledDate,
+            scheduledTime: parsed.draft.scheduledTime || fallback.draft.scheduledTime,
+          }
+        : fallback.draft,
       lastSavedAt: parsed.lastSavedAt || new Date().toISOString(),
     };
   } catch {

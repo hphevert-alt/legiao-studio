@@ -106,12 +106,18 @@ export function buildMuseSummary(state: AppState): string {
   }
 
   // Capa
-  lines.push('## Capa (padrão Tesla)');
+  lines.push('## Capa (Padrão oficial de capa)');
   lines.push(`- **Orientação:** ${draft.cover.orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 9:16'}`);
-  lines.push(`- **Linha 1 (branco):** ${draft.cover.line1White || '—'}`);
-  lines.push(`- **Linha 2 (amarelo):** ${draft.cover.line2Yellow || '—'}`);
+  lines.push(`- **Linha 1 (branco-prata 3D itálico):** ${draft.cover.line1White || '—'}`);
+  lines.push(`- **Linha 2 (amarelo 3D itálico):** ${draft.cover.line2Yellow || '—'}`);
   lines.push(`- **Subtítulo:** ${draft.cover.subtitle || '—'}`);
-  lines.push(`- **Assinatura:** ${draft.cover.signature || 'hevert_pereira'}`);
+  lines.push(`- **Selo do tema:** ${draft.cover.showAccentBadge && draft.cover.accentLabel ? draft.cover.accentLabel : '(sem selo)'}`);
+  lines.push(`- **Assinatura:** ${draft.cover.signature || '◎ hevert_pereira'}`);
+  lines.push('- **Regras fixas:** Texto gigante condensado itálico 3D amarelo e branco-prata com contorno preto forte, raios AZUIS elétricos ao redor das letras (nunca amarelos/verdes), personagem de perfil sem olhar para a câmera, mudando SOMENTE imagens e título do tema.');
+  if (draft.cover.checklist) {
+    const okCount = Object.values(draft.cover.checklist).filter(Boolean).length;
+    lines.push(`- **Checklist de capa:** ${okCount}/6 itens verificados`);
+  }
   lines.push('');
 
   // Publicar / SEO

@@ -3,9 +3,16 @@ import { CalendarCheck2, CheckSquare, Download, Sparkles, Square, Wand2 } from '
 import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
 import { exportCoverAsPng } from '../lib/coverExport';
 import { checkYoutubeForbiddenSegue } from '../lib/generator';
-import type { ApprovalChecklist, CoverBgKey, ScheduleSlot, WizardDraft } from '../types';
+import type {
+  ApprovalChecklist,
+  CoverBgKey,
+  CoverChecklist,
+  ScheduleSlot,
+  WizardDraft,
+} from '../types';
 import { CopyButton } from './CopyButton';
 import { CoverPreview } from './CoverPreview';
+import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
 
 interface Step4Props {
   draft: WizardDraft;
@@ -21,10 +28,22 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
     cover.line1White.toUpperCase(),
     cover.line2Yellow.toUpperCase(),
     cover.subtitle,
-    cover.signature || 'hevert_pereira',
+    cover.showAccentBadge && cover.accentLabel ? `Selo: ${cover.accentLabel}` : '',
+    cover.signature || '◎ hevert_pereira',
   ]
     .filter(Boolean)
     .join('\n');
+
+  const coverChecklist = cover.checklist || DEFAULT_COVER_CHECKLIST;
+
+  function toggleCoverChecklist(key: keyof CoverChecklist) {
+    onUpdate({
+      cover: {
+        ...cover,
+        checklist: { ...coverChecklist, [key]: !coverChecklist[key] },
+      },
+    });
+  }
 
   async function handleDownload() {
     setDownloading(true);
@@ -39,9 +58,9 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#F3F6F1]">4. Capa no padrão Tesla</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#F3F6F1]">4. Capa no padrão oficial</h2>
           <p className="text-base text-[#A6B4AA]">
-            Texto gigante amarelo e branco com contorno preto e assinatura hevert_pereira.
+            Itálico condensado 3D amarelo e branco-prata, contorno preto forte, raios AZUIS e ◎ hevert_pereira.
           </p>
         </div>
 
@@ -51,7 +70,7 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
           className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#26332A] bg-[#19221C] hover:border-[#FACC15] text-sm font-semibold text-[#F3F6F1] whitespace-nowrap cursor-pointer"
         >
           <Wand2 className="w-4 h-4 shrink-0" />
-          <span>Sugerir texto padrão</span>
+          <span>Aplicar padrão do tema</span>
         </button>
       </div>
 
@@ -140,6 +159,54 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
             </label>
           </div>
 
+          <div className="space-y-2 pt-1 border-t border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-[#C5D1C8]">Selo do tema (opcional)</span>
+              <button
+                type="button"
+                onClick={() => onUpdate({ cover: { ...cover, showAccentBadge: !cover.showAccentBadge } })}
+                className={`min-h-[36px] px-3 rounded-lg border text-xs font-bold cursor-pointer ${
+                  cover.showAccentBadge
+                    ? 'border-[#38BDF8] bg-[#0C202C] text-[#7DD3FC]'
+                    : 'border-white/14 bg-white/[0.03] text-[#A6B4AA]'
+                }`}
+              >
+                {cover.showAccentBadge ? 'Visível na capa' : 'Oculto'}
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="text"
+                value={cover.accentLabel}
+                onChange={(e) =>
+                  onUpdate({
+                    cover: {
+                      ...cover,
+                      accentLabel: e.target.value,
+                      showAccentBadge: Boolean(e.target.value.trim()),
+                    },
+                  })
+                }
+                placeholder="Ex.: PARTE 2 ou ☢"
+                className="flex-1 min-w-[140px] min-h-[44px] px-3 rounded-xl bg-[#0D130F] border border-[#26332A] text-sm font-bold text-[#FACC15]"
+              />
+              {['PARTE 2', '☢', 'INÉDITO'].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() =>
+                    onUpdate({
+                      cover: { ...cover, accentLabel: preset, showAccentBadge: true },
+                    })
+                  }
+                  className="min-h-[44px] px-3 rounded-xl border border-[#38BDF8]/35 bg-[#08131A] text-xs font-black text-[#FACC15] hover:border-[#38BDF8] cursor-pointer"
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="space-y-2">
             <span className="text-sm font-semibold text-[#C5D1C8]">Fundo cinematográfico</span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -152,7 +219,7 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
                     onClick={() => onUpdate({ cover: { ...cover, bgKey: key } })}
                     className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#FACC15] bg-[#1D2315] text-[#FACC15]'
+                        ? 'border-[#38BDF8] bg-[#0B1E28] text-[#7DD3FC]'
                         : 'border-[#26332A] bg-[#0D130F] text-[#C5D1C8] hover:border-[#3A4F40]'
                     }`}
                   >
@@ -164,6 +231,12 @@ export function Step4Cover({ draft, onUpdate, onApplyDefaultCover }: Step4Props)
           </div>
         </div>
       </div>
+
+      {/* Permanent Official Cover Standard section inside Step 4 */}
+      <CoverStandardSection
+        checklist={coverChecklist}
+        onToggleChecklist={toggleCoverChecklist}
+      />
     </div>
   );
 }
@@ -182,7 +255,7 @@ const CHECKLIST_LABELS: { key: keyof ApprovalChecklist; label: string }[] = [
   { key: 'ctaCorrect', label: 'CTA certo (YouTube: inscreva-se / Instagram: segue e compartilhe)' },
   { key: 'museEdited', label: 'Áudio e edição final prontos no Muse (fora do app)' },
   { key: 'flowRulesChecked', label: 'Cenas Flow sem olhar para câmera e sem nome famoso' },
-  { key: 'coverTeslaReady', label: 'Capa padrão Tesla (amarelo/branco contorno preto) + hevert_pereira' },
+  { key: 'coverTeslaReady', label: 'Capa oficial (3D itálico, raios AZUIS, perfil) + ◎ hevert_pereira' },
   { key: 'seoAndPinnedReady', label: 'Título SEO, hashtags, descrição e comentário fixado revisados' },
   { key: 'hevertFinalOk', label: 'Aprovação final de Hevert Pereira antes de postar' },
 ];
@@ -412,19 +485,21 @@ export function Step5Publish({
 
 interface Step6Props {
   draft: WizardDraft;
+  onUpdateDraft: (patch: Partial<WizardDraft>) => void;
   onScheduleFromWizard: (slot: Omit<ScheduleSlot, 'id'>) => void;
   onGoToMetrics: () => void;
 }
 
 export function Step6ScheduleAndMetrics({
   draft,
+  onUpdateDraft,
   onScheduleFromWizard,
   onGoToMetrics,
 }: Step6Props) {
   const defaultDate = draft.channel === 'instagram' ? '2026-12-30' : '2026-12-29';
   const defaultTime = draft.channel === 'instagram' ? '18:00' : '11:30';
-  const [date, setDate] = useState(defaultDate);
-  const [time, setTime] = useState(defaultTime);
+  const date = draft.scheduledDate || defaultDate;
+  const time = draft.scheduledTime || defaultTime;
   const [savedMsg, setSavedMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -444,6 +519,7 @@ export function Step6ScheduleAndMetrics({
       return;
     }
 
+    onUpdateDraft({ scheduledDate: date, scheduledTime: time });
     onScheduleFromWizard({
       date,
       time,
@@ -480,7 +556,7 @@ export function Step6ScheduleAndMetrics({
                 required
                 value={date}
                 onChange={(e) => {
-                  setDate(e.target.value);
+                  onUpdateDraft({ scheduledDate: e.target.value });
                   setErrorMsg('');
                   setSavedMsg('');
                 }}
@@ -494,7 +570,10 @@ export function Step6ScheduleAndMetrics({
                 type="time"
                 required
                 value={time}
-                onChange={(e) => setTime(e.target.value)}
+                onChange={(e) => {
+                  onUpdateDraft({ scheduledTime: e.target.value });
+                  setSavedMsg('');
+                }}
                 className="w-full min-h-[48px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base text-[#F3F6F1]"
               />
             </label>

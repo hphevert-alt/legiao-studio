@@ -49,6 +49,15 @@ export interface SceneItem {
 
 export type CoverBgKey = 'tesla' | 'warp' | 'brasil' | 'studio' | 'obsidian';
 
+export interface CoverChecklist {
+  legibleOnMobile: boolean;
+  noSpellingErrors: boolean;
+  blueElectricRays: boolean;
+  profileNoEyeContact: boolean;
+  signatureVisible: boolean;
+  firstVideoFrame: boolean;
+}
+
 export interface CoverData {
   line1White: string;
   line2Yellow: string;
@@ -58,6 +67,7 @@ export interface CoverData {
   orientation: 'vertical' | 'horizontal';
   showAccentBadge: boolean;
   accentLabel: string;
+  checklist?: CoverChecklist;
 }
 
 export interface TranslationItem {
@@ -101,6 +111,8 @@ export interface WizardDraft {
   creditsPerScene: number;
   cover: CoverData;
   publish: PublishData | null;
+  scheduledDate?: string;
+  scheduledTime?: string;
   updatedAt: string;
 }
 

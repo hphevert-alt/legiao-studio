@@ -382,6 +382,7 @@ export function WizardView({
         {step === 6 && (
           <Step6ScheduleAndMetrics
             draft={draft}
+            onUpdateDraft={onUpdateDraft}
             onScheduleFromWizard={onScheduleFromWizard}
             onGoToMetrics={onGoToMetrics}
           />

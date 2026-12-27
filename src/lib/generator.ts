@@ -57,8 +57,8 @@ const BLUEPRINTS: ThemeBlueprint[] = [
     anchorEn:
       'unnamed early 20th century European male inventor, slicked dark hair, trimmed mustache, dark charcoal wool suit over crisp white high-collar shirt, dimly lit stone laboratory with dark wood workbench, brass copper coils, glass vacuum tubes, warm amber tungsten side lighting and deep emerald shadows',
     coverLine1: 'OS ARQUIVOS',
-    coverLine2: 'QUE SUMIRAM',
-    coverSubtitle: 'O que aconteceu depois de 1943',
+    coverLine2: 'QUE SUMIRAM!',
+    coverSubtitle: 'Tesla parte 2 · Depois de 1943',
     coverBg: 'tesla',
     sceneVisualsEn: [
       'standing beside a shadowed hotel desk piled with leather-bound technical notebooks and brass calipers, subtle dust motes in a single warm desk lamp beam',
@@ -261,9 +261,9 @@ const BLUEPRINTS: ThemeBlueprint[] = [
       'Cientista europeia determinada do início do século XX, cabelos castanhos presos em coque baixo, vestido escuro simples de laboratório com avental de tecido grosso, galpão histórico com vidraria, caderno encadernado e brilho âmbar-esmeralda sutil em um frasco.',
     anchorEn:
       'unnamed early 20th century European female physicist, dark hair pinned in a low bun, simple dark laboratory dress with heavy cloth apron, rustic timber brick workshop with antique glass flasks, leather lab notebook, subtle warm emerald-gold luminescence reflecting dimly on tabletop',
-    coverLine1: 'CADERNOS EM',
-    coverLine2: 'CAIXA DE CHUMBO',
-    coverSubtitle: 'Por que ninguém pode tocar?',
+    coverLine1: 'O CADERNO',
+    coverLine2: 'RADIOATIVO!',
+    coverSubtitle: 'Marie Curie · Caixas de chumbo',
     coverBg: 'tesla',
     sceneVisualsEn: [
       'inspecting a small glass vial resting inside a shadowed wooden rack while faint greenish-gold light glows across old glassware',
@@ -694,15 +694,35 @@ export function generateLocalScenes(
 
 export function generateDefaultCover(theme: string, channel: Channel, format: VideoFormat): CoverData {
   const bp = matchBlueprint(theme, channel);
+  const lower = theme.toLowerCase();
+  let accentLabel = '';
+  let showAccentBadge = false;
+
+  if (lower.includes('parte 2')) {
+    accentLabel = 'PARTE 2';
+    showAccentBadge = true;
+  } else if (lower.includes('marie curie') || lower.includes('curie') || lower.includes('radioativ')) {
+    accentLabel = '☢';
+    showAccentBadge = true;
+  }
+
   return {
     line1White: bp.coverLine1,
     line2Yellow: bp.coverLine2,
     subtitle: bp.coverSubtitle,
-    signature: 'hevert_pereira',
+    signature: '◎ hevert_pereira',
     bgKey: bp.coverBg,
     orientation: format === 'long' ? 'horizontal' : 'vertical',
-    showAccentBadge: false,
-    accentLabel: theme.toLowerCase().includes('parte 2') ? 'PARTE 2' : 'LEGIÃO',
+    showAccentBadge,
+    accentLabel,
+    checklist: {
+      legibleOnMobile: false,
+      noSpellingErrors: false,
+      blueElectricRays: true,
+      profileNoEyeContact: true,
+      signatureVisible: true,
+      firstVideoFrame: false,
+    },
   };
 }
 

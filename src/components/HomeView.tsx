@@ -11,7 +11,8 @@ import {
 } from 'lucide-react';
 import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
 import { formatPtDate, formatPtNumber } from '../lib/storage';
-import type { AppState, IdeaItem, TabId } from '../types';
+import type { AppState, CoverChecklist, IdeaItem, TabId } from '../types';
+import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
 import { MiniBarChart } from './MiniBarChart';
 
 interface HomeViewProps {
@@ -20,6 +21,7 @@ interface HomeViewProps {
   onContinueDraft: () => void;
   onNavigate: (tab: TabId) => void;
   onOpenMuse: () => void;
+  onToggleCoverChecklist: (key: keyof CoverChecklist) => void;
 }
 
 export function HomeView({
@@ -28,6 +30,7 @@ export function HomeView({
   onContinueDraft,
   onNavigate,
   onOpenMuse,
+  onToggleCoverChecklist,
 }: HomeViewProps) {
   const nextIdea =
     [...state.ideas]
@@ -166,79 +169,91 @@ export function HomeView({
                 }}
               />
 
-              {/* Custom SVG Electric Lightning Rays */}
+              {/* Custom SVG Electric BLUE Lightning Rays (never yellow or green!) */}
               <svg
                 viewBox="0 0 320 360"
                 className="absolute inset-0 w-full h-full pointer-events-none electric-arc"
                 aria-hidden="true"
               >
                 <defs>
-                  <filter id="goldArcGlow" x="-40%" y="-40%" width="180%" height="180%">
-                    <feGaussianBlur stdDeviation="3.2" result="blur" />
+                  <filter id="blueArcGlow" x="-45%" y="-45%" width="190%" height="190%">
+                    <feGaussianBlur stdDeviation="3.4" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
-                  <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FEF08A" />
-                    <stop offset="55%" stopColor="#FACC15" />
-                    <stop offset="100%" stopColor="#22C55E" />
+                  <linearGradient id="blueBoltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#E0F2FE" />
+                    <stop offset="52%" stopColor="#38BDF8" />
+                    <stop offset="100%" stopColor="#0284C7" />
                   </linearGradient>
                 </defs>
-                {/* Left high-voltage arc */}
+                {/* Left blue electric arc */}
                 <path
-                  d="M158 92 L124 114 L138 122 L92 152 L110 156 L62 190"
+                  d="M14 218 L58 238 L44 252 L96 270 L78 282 L122 296"
                   fill="none"
-                  stroke="url(#boltGrad)"
-                  strokeWidth="2.4"
+                  stroke="url(#blueBoltGrad)"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  filter="url(#goldArcGlow)"
+                  filter="url(#blueArcGlow)"
                 />
-                {/* Right high-voltage arc */}
+                {/* Right blue electric arc */}
                 <path
-                  d="M164 88 L196 108 L184 118 L234 146 L216 154 L268 186"
+                  d="M306 218 L262 240 L276 254 L224 272 L242 282 L198 298"
                   fill="none"
-                  stroke="url(#boltGrad)"
-                  strokeWidth="2.4"
+                  stroke="url(#blueBoltGrad)"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  filter="url(#goldArcGlow)"
+                  filter="url(#blueArcGlow)"
                 />
-                {/* Secondary subtle green-gold discharge */}
+                {/* Secondary upper blue coil spark */}
                 <path
-                  d="M160 88 L148 56 L164 42 L152 14"
+                  d="M160 88 L142 60 L158 46 L146 18"
                   fill="none"
-                  stroke="#FDE047"
-                  strokeWidth="1.6"
-                  strokeOpacity="0.85"
-                  filter="url(#goldArcGlow)"
+                  stroke="#7DD3FC"
+                  strokeWidth="1.8"
+                  strokeOpacity="0.9"
+                  filter="url(#blueArcGlow)"
                 />
-                {/* Coil center halo */}
-                <circle cx="160" cy="90" r="14" fill="rgba(250,204,21,0.32)" filter="url(#goldArcGlow)" />
-                <circle cx="160" cy="90" r="5" fill="#FEF9C3" />
+                <path
+                  d="M162 88 L188 106 L176 116 L216 140"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeWidth="1.9"
+                  strokeOpacity="0.9"
+                  filter="url(#blueArcGlow)"
+                />
+                {/* Blue coil center halo */}
+                <circle cx="160" cy="90" r="14" fill="rgba(56,189,248,0.34)" filter="url(#blueArcGlow)" />
+                <circle cx="160" cy="90" r="4.5" fill="#E0F2FE" />
               </svg>
 
-              {/* Featured Cover Content */}
+              {/* Featured Cover Content — Official Standard */}
               <div className="relative z-10 h-full flex flex-col justify-between p-5">
-                <div className="flex items-center justify-between text-[11px] font-bold tracking-wide text-[#FEF08A]">
-                  <span style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>DESTAQUE</span>
-                  <span style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>PARTE 2</span>
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-wide">
+                  <span className="text-[#BAE6FD]" style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>
+                    DESTAQUE
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-black/75 border border-[#38BDF8]/70 text-[#FACC15] font-black italic">
+                    PARTE 2
+                  </span>
                 </div>
 
                 <div className="space-y-1">
                   <p
-                    className="text-2xl sm:text-[1.75rem] font-black uppercase leading-[0.98] text-white tesla-stroke"
+                    className="text-2xl sm:text-[1.8rem] font-black italic uppercase leading-[0.95] tracking-tighter silver-3d-text tesla-stroke"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     OS ARQUIVOS
                   </p>
                   <p
-                    className="text-2xl sm:text-[1.85rem] font-black uppercase leading-[0.98] text-[#FACC15] tesla-stroke"
+                    className="text-2xl sm:text-[1.9rem] font-black italic uppercase leading-[0.95] tracking-tighter yellow-3d-text tesla-stroke"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    QUE SUMIRAM
+                    QUE SUMIRAM!
                   </p>
                   <p
                     className="pt-1.5 text-xs font-semibold text-[#E8EFEA]"
@@ -247,17 +262,17 @@ export function HomeView({
                     Tesla parte 2 · Depois de 1943
                   </p>
                   <p
-                    className="pt-2.5 mt-2 border-t border-white/15 font-mono text-xs font-bold text-[#FACC15]"
+                    className="pt-2.5 mt-2 border-t border-white/15 font-mono text-xs font-bold text-[#E0F2FE]"
                     style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
                   >
-                    hevert_pereira
+                    ◎ hevert_pereira
                   </p>
                 </div>
               </div>
 
               <div
                 className="absolute bottom-0 left-0 right-0 h-1.5"
-                style={{ background: 'linear-gradient(90deg, #16A34A, #FACC15)' }}
+                style={{ background: 'linear-gradient(90deg, #0284C7, #38BDF8, #0284C7)' }}
               />
             </button>
           </div>
@@ -288,6 +303,12 @@ export function HomeView({
           </button>
         </section>
       )}
+
+      {/* Permanent Official Cover Standard section */}
+      <CoverStandardSection
+        checklist={state.draft.cover.checklist || DEFAULT_COVER_CHECKLIST}
+        onToggleChecklist={onToggleCoverChecklist}
+      />
 
       {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">

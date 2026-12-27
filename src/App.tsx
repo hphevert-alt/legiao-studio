@@ -10,12 +10,14 @@ import { generateDefaultCover } from './lib/generator';
 import { loadState, resetState, saveState } from './lib/storage';
 import type {
   AppState,
+  CoverChecklist,
   IdeaItem,
   MetricEntry,
   ScheduleSlot,
   TabId,
   WizardDraft,
 } from './types';
+import { DEFAULT_COVER_CHECKLIST } from './components/CoverStandardSection';
 
 const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
   { id: 'inicio', label: 'Início', icon: Home },
@@ -60,6 +62,23 @@ export default function App() {
         updatedAt: new Date().toISOString(),
       },
     }));
+  }
+
+  function handleToggleCoverChecklist(key: keyof CoverChecklist) {
+    setState((prev) => {
+      const current = prev.draft.cover.checklist || DEFAULT_COVER_CHECKLIST;
+      return {
+        ...prev,
+        draft: {
+          ...prev.draft,
+          cover: {
+            ...prev.draft.cover,
+            checklist: { ...current, [key]: !current[key] },
+          },
+          updatedAt: new Date().toISOString(),
+        },
+      };
+    });
   }
 
   function handleStartWizardWithIdea(idea: IdeaItem) {
@@ -278,6 +297,7 @@ export default function App() {
             onContinueDraft={() => navigate('criar')}
             onNavigate={navigate}
             onOpenMuse={() => setMuseOpen(true)}
+            onToggleCoverChecklist={handleToggleCoverChecklist}
           />
         )}
 
