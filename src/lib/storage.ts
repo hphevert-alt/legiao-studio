@@ -50,6 +50,10 @@ export function loadState(): AppState {
             scheduledTime: parsed.draft.scheduledTime || fallback.draft.scheduledTime,
           }
         : fallback.draft,
+      dailyStoriesDone:
+        parsed.dailyStoriesDone && typeof parsed.dailyStoriesDone === 'object'
+          ? parsed.dailyStoriesDone
+          : {},
       lastSavedAt: parsed.lastSavedAt || new Date().toISOString(),
     };
   } catch {

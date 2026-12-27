@@ -213,6 +213,17 @@ export default function App() {
     }));
   }
 
+  function handleToggleDailyStory(isoDate: string) {
+    setState((prev) => {
+      const current = prev.dailyStoriesDone || {};
+      const nextDone = !current[isoDate];
+      return {
+        ...prev,
+        dailyStoriesDone: { ...current, [isoDate]: nextDone },
+      };
+    });
+  }
+
   function handleAddMetric(entry: Omit<MetricEntry, 'id' | 'recordedAt'>) {
     const today = new Date().toISOString().slice(0, 10);
     setState((prev) => ({
@@ -330,6 +341,8 @@ export default function App() {
         {activeTab === 'agenda' && (
           <AgendaView
             schedule={state.schedule}
+            dailyStoriesDone={state.dailyStoriesDone || {}}
+            onToggleDailyStory={handleToggleDailyStory}
             onAddSlot={handleAddSlot}
             onUpdateStatus={handleUpdateSlotStatus}
             onDeleteSlot={handleDeleteSlot}

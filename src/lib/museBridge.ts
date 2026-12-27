@@ -149,7 +149,10 @@ export function buildMuseSummary(state: AppState): string {
     lines.push('(Nenhum horário agendado ainda.)');
   }
   lines.push(
-    '- Regra: Shorts 2–3/dia seg–sex a partir de 29/12/2026. Segunda 28/12 protegida só para estreia Brasil Tem Saída (18h, Instagram). Instagram seg/qua/sex 18h.'
+    '- Regra Instagram fixa: política/bolso/família, Reels seg/qua/sex 18h (Brasil Tem Saída), Stories TODOS OS DIAS inclusive fim de semana (enquete/pergunta, bastidor, recorte do reel, bolso do dia; produto Shopee SÓ dias de post seg/qua/sex).'
+  );
+  lines.push(
+    '- Regra YouTube fixa: tecnologia/mistério/inventores separado; ponte entre canais só assinatura/link. Shorts 2–3/dia seg–sex a partir de 29/12/2026 (segunda 28/12 protegida).'
   );
   lines.push('');
   lines.push('---');

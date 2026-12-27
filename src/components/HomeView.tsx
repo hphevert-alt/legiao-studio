@@ -13,6 +13,7 @@ import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
 import { formatPtDate, formatPtNumber } from '../lib/storage';
 import type { AppState, CoverChecklist, IdeaItem, TabId } from '../types';
 import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
+import { InstagramStrategySection } from './InstagramStrategySection';
 import { MiniBarChart } from './MiniBarChart';
 
 interface HomeViewProps {
@@ -309,6 +310,9 @@ export function HomeView({
         checklist={state.draft.cover.checklist || DEFAULT_COVER_CHECKLIST}
         onToggleChecklist={onToggleCoverChecklist}
       />
+
+      {/* Permanent Instagram & Daily Stories section */}
+      <InstagramStrategySection />
 
       {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">

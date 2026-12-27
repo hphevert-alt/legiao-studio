@@ -159,5 +159,6 @@ export interface AppState {
   instagramFollowers: number;
   flowCredits: FlowCreditState;
   draft: WizardDraft;
+  dailyStoriesDone?: Record<string, boolean>;
   lastSavedAt: string;
 }
