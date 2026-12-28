@@ -1,12 +1,13 @@
-import { AlertTriangle, Cpu, ExternalLink, Film, Star } from 'lucide-react';
-
-interface VideoToolItem {
-  id: string;
-  name: string;
-  limit: string;
-  url: string;
-  featured?: boolean;
-}
+import {
+  AlertTriangle,
+  Ban,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  ExternalLink,
+  Film,
+  Star,
+} from 'lucide-react';
 
 interface OpenSourceToolItem {
   id: string;
@@ -15,48 +16,38 @@ interface OpenSourceToolItem {
   note: string;
 }
 
-const FREE_VIDEO_TOOLS: VideoToolItem[] = [
-  {
-    id: 'google-flow',
-    name: 'Google Flow',
-    limit: '50 créditos/dia, renova diariamente',
-    url: 'https://labs.google/flow',
-    featured: true,
-  },
+const NOT_RECOMMENDED_TOOLS = [
   {
     id: 'dreamina',
     name: 'Dreamina',
-    limit: 'créditos diários variáveis, com marca',
+    reason: 'saldo 0 / paywall no teste',
     url: 'https://dreamina.capcut.com/',
   },
   {
     id: 'kling',
     name: 'Kling',
-    limit: "créditos grátis, com marca d'água",
+    reason: 'créditos insuficientes no teste',
     url: 'https://klingai.com/',
   },
   {
     id: 'luma',
     name: 'Luma',
-    limit: 'créditos diários, com marca',
+    reason: 'erro 504 no teste',
     url: 'https://lumalabs.ai/dream-machine',
   },
-  {
-    id: 'adobe-firefly',
-    name: 'Adobe Firefly',
-    limit: 'gerações diárias limitadas',
-    url: 'https://firefly.adobe.com/',
-  },
+];
+
+const UNTESTED_TOOLS = [
   {
     id: 'runway',
     name: 'Runway',
-    limit: '125 créditos uma vez só (não renova)',
+    note: 'não testado, pulado (referência anterior: 125 créditos uma vez só, não renova)',
     url: 'https://runwayml.com/',
   },
   {
     id: 'hailuo',
     name: 'Hailuo',
-    limit: 'pacote de boas-vindas que expira',
+    note: 'não testado, pulado (referência anterior: pacote de boas-vindas que expira)',
     url: 'https://hailuoai.video/',
   },
 ];
@@ -90,9 +81,6 @@ interface FreeVideoToolsSectionProps {
 }
 
 export function FreeVideoToolsSection({ compact = false }: FreeVideoToolsSectionProps) {
-  const featuredTool = FREE_VIDEO_TOOLS[0];
-  const otherTools = FREE_VIDEO_TOOLS.slice(1);
-
   return (
     <section
       className={`glass-card rounded-3xl border border-[#22C55E]/35 ${
@@ -113,8 +101,8 @@ export function FreeVideoToolsSection({ compact = false }: FreeVideoToolsSection
           </p>
         </div>
 
-        <span className="text-xs font-bold text-[#FACC15] whitespace-nowrap">
-          Regra fixa · custo zero
+        <span className="text-xs font-black text-[#FACC15] border border-[#FACC15]/45 bg-[#1B190C]/80 px-3 py-1.5 rounded-xl whitespace-nowrap">
+          Teste real em 27/12/2026
         </span>
       </div>
 
@@ -127,62 +115,149 @@ export function FreeVideoToolsSection({ compact = false }: FreeVideoToolsSection
         </p>
       </div>
 
-      {/* Featured Principal Tool: Google Flow */}
-      <article className="rounded-2xl border-2 border-[#FACC15]/60 bg-gradient-to-br from-[#17261B] via-[#101912] to-[#17160C] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_14px_32px_-16px_rgba(250,204,21,0.35)]">
-        <div className="space-y-1.5 min-w-0">
-          <div className="inline-flex items-center gap-1.5 text-xs font-black tracking-wide text-[#FACC15] uppercase">
-            <Star className="w-4 h-4 fill-[#FACC15] shrink-0" />
-            <span>Principal / Destaque</span>
-          </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#F5F8F4] leading-tight">
-            {featuredTool.name}
+      {/* RECOMMENDED / TESTED */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 text-[#86EFAC]">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <h3 className="text-sm sm:text-base font-black uppercase tracking-wide text-[#F5F8F4]">
+            Recomendadas / testadas
           </h3>
-          <p className="text-sm sm:text-base font-semibold text-[#86EFAC] leading-snug">
-            {featuredTool.limit}
+        </div>
+
+        {/* 1) Featured Principal Tool: Google Flow */}
+        <article className="rounded-2xl border-2 border-[#FACC15]/60 bg-gradient-to-br from-[#17261B] via-[#101912] to-[#17160C] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_14px_32px_-16px_rgba(250,204,21,0.35)]">
+          <div className="space-y-1.5 min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-xs font-black tracking-wide text-[#FACC15] uppercase">
+              <Star className="w-4 h-4 fill-[#FACC15] shrink-0" />
+              <span>Principal / Destaque</span>
+            </div>
+            <h4 className="text-xl sm:text-2xl font-black text-[#F5F8F4] leading-tight">
+              Google Flow
+            </h4>
+            <p className="text-sm sm:text-base font-semibold text-[#86EFAC] leading-snug">
+              50 créditos/dia, renova diariamente
+            </p>
+          </div>
+
+          <a
+            href="https://labs.google/flow"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-2xl text-base font-black whitespace-nowrap shrink-0"
+          >
+            <span>Abrir ferramenta</span>
+            <ExternalLink className="w-4 h-4 shrink-0" />
+          </a>
+        </article>
+
+        {/* 2) Adobe Firefly — TESTADO E APROVADO */}
+        <article className="rounded-2xl border border-[#22C55E]/55 bg-[#101F15]/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#86EFAC] uppercase tracking-wide">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Testado e aprovado em 27/12</span>
+              </span>
+            </div>
+            <h4 className="text-lg sm:text-xl font-black text-[#F5F8F4] leading-tight">
+              Adobe Firefly
+            </h4>
+            <p className="text-xs sm:text-sm text-[#D7E6DC] leading-relaxed">
+              Gerou e baixou grátis um vídeo de <strong className="text-white">8 segundos em 720p</strong>, sem marca d&apos;água visível.
+            </p>
+            <p className="text-xs sm:text-sm font-semibold text-[#FDE047] bg-[#241E0A]/70 border border-[#FACC15]/35 rounded-xl px-3 py-2 leading-snug">
+              Ressalva importante: o vídeo saiu <strong>HORIZONTAL</strong>, não vertical — confira o formato e recorte se for usar em Reels/Shorts.
+            </p>
+          </div>
+
+          <a
+            href="https://firefly.adobe.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-2xl border border-[#22C55E]/60 bg-[#14301D] hover:bg-[#1A3E26] text-[#F5F8F4] text-sm font-black transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Abrir ferramenta</span>
+            <ExternalLink className="w-4 h-4 text-[#86EFAC] shrink-0" />
+          </a>
+        </article>
+      </div>
+
+      {/* TESTED 27/12 — DO NOT USE */}
+      <div className="pt-5 border-t border-white/[0.1] space-y-3">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-[#FCA5A5]">
+            <Ban className="w-4 h-4 shrink-0" />
+            <h3 className="text-sm sm:text-base font-black text-[#FECACA]">
+              Testado em 27/12 — não usar
+            </h3>
+          </div>
+          <p className="text-xs text-[#B7C7BC] leading-relaxed">
+            Retiradas da lista de recomendadas. NÃO USAR / não recomendado no momento.
           </p>
         </div>
 
-        <a
-          href={featuredTool.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary-glow inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-2xl text-base font-black whitespace-nowrap shrink-0"
-        >
-          <span>Abrir ferramenta</span>
-          <ExternalLink className="w-4 h-4 shrink-0" />
-        </a>
-      </article>
-
-      {/* Other free-tier tools grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {otherTools.map((tool) => (
-          <article
-            key={tool.id}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#22C55E]/40 transition-colors p-4 flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-1">
-              <h3 className="text-base sm:text-lg font-black text-[#F5F8F4] leading-snug">
-                {tool.name}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#C6D4CA] leading-relaxed">
-                {tool.limit}
-              </p>
-            </div>
-
-            <a
-              href={tool.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl border border-[#22C55E]/50 bg-[#122016] hover:bg-[#19301F] text-[#F5F8F4] text-sm font-bold transition-colors whitespace-nowrap"
+        <div className="grid sm:grid-cols-3 gap-3">
+          {NOT_RECOMMENDED_TOOLS.map((tool) => (
+            <article
+              key={tool.id}
+              className="rounded-2xl border border-red-500/35 bg-red-950/20 p-4 flex flex-col justify-between gap-2.5"
             >
-              <span>Abrir ferramenta</span>
-              <ExternalLink className="w-4 h-4 text-[#86EFAC] shrink-0" />
-            </a>
-          </article>
-        ))}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-base font-black text-[#E5ECE7] line-through decoration-red-400/70">
+                    {tool.name}
+                  </h4>
+                  <span className="text-[10px] font-black uppercase tracking-wide text-red-200 border border-red-400/40 bg-red-950/60 px-2 py-0.5 rounded-lg whitespace-nowrap">
+                    Não usar
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm font-medium text-red-200 leading-snug">
+                  {tool.reason}
+                </p>
+              </div>
+              <p className="text-[11px] text-[#A6B8AC]">
+                Não recomendado no momento
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
 
-      {/* Separate Open Source Subsection */}
+      {/* UNTESTED — SKIPPED ON 27/12 */}
+      <div className="pt-5 border-t border-white/[0.1] space-y-3">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-[#CBD5E1]">
+            <Clock className="w-4 h-4 shrink-0" />
+            <h3 className="text-sm sm:text-base font-black text-[#E2E8F0]">
+              Não testado — pulado em 27/12
+            </h3>
+          </div>
+          <p className="text-xs text-[#A6B8AC] leading-relaxed">
+            Não comprovadas nem recomendadas neste momento — ficam apenas para consulta futura.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          {UNTESTED_TOOLS.map((tool) => (
+            <article
+              key={tool.id}
+              className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex flex-col justify-between gap-2"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-base font-bold text-[#DCE6DF]">{tool.name}</h4>
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-[#CBD5E1] border border-white/15 bg-white/[0.04] px-2 py-0.5 rounded-lg whitespace-nowrap">
+                    Não testado
+                  </span>
+                </div>
+                <p className="text-xs text-[#A6B8AC] leading-snug">{tool.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Separate Open Source Subsection — KEPT INTACT */}
       <div className="pt-5 border-t border-white/[0.1] space-y-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-[#86EFAC]">
