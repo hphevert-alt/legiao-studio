@@ -19,6 +19,7 @@ import { InstagramStrategySection } from './InstagramStrategySection';
 import { InstallAppButton } from './InstallAppButton';
 import { MiniBarChart } from './MiniBarChart';
 import { SavedToolsSection } from './SavedToolsSection';
+import { SingleNarratorSection } from './SingleNarratorSection';
 
 interface HomeViewProps {
   state: AppState;
@@ -317,6 +318,9 @@ export function HomeView({
         checklist={state.draft.cover.checklist || DEFAULT_COVER_CHECKLIST}
         onToggleChecklist={onToggleCoverChecklist}
       />
+
+      {/* Permanent Single Narrator rule section */}
+      <SingleNarratorSection />
 
       {/* Permanent Instagram & Daily Stories section */}
       <InstagramStrategySection />

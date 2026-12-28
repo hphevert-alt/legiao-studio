@@ -159,6 +159,12 @@ export function buildMuseSummary(state: AppState): string {
     '- Regra Afiliados fixa (constância > viral): Shopee/Achadinhos constantes; story de produto todo seg/qua/sex após Reel 18h (autorizado sem aprovação prévia, avisar depois); produto bolso/família 2–3x/sem nos stories sem forçar em post político; vitrine bio 32 produtos; girar sem repetir o último; preço/estoque conferido no dia; foto real fiel; aviso afiliado; CTA: TOCA NO LINK; acompanhar cliques/vendas/comissão.'
   );
   lines.push('');
+  lines.push('## Narrador único — regra permanente');
+  lines.push('- Usar SEMPRE a mesma voz masculina pt-BR aprovada no Short Cuba das 16h (referência: https://youtube.com/shorts/fPscxuEjlQQ) em TODOS os vídeos — Instagram, YouTube, stories e afiliados.');
+  lines.push('- NUNCA usar voz feminina e NUNCA trocar de voz/narrador.');
+  lines.push('- Conferir ouvindo o vídeo antes de publicar.');
+  lines.push('- Se a voz estiver diferente da referência, refazer o vídeo e NÃO publicar.');
+  lines.push('');
   lines.push('## Ferramentas de vídeo grátis — Teste real em 27/12/2026');
   lines.push('- **PRINCIPAL / DESTAQUE — Google Flow:** 50 créditos/dia, renova diariamente (https://labs.google/flow)');
   lines.push("- **TESTADO E APROVADO (27/12) — Adobe Firefly:** gerou e baixou grátis 8s em 720p, sem marca d'água visível. Ressalva: saiu HORIZONTAL (não vertical) — conferir formato/recortar para Reels/Shorts (https://firefly.adobe.com/)");
