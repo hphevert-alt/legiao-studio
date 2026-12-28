@@ -1,0 +1,39 @@
+{
+  "id": "/legiao-studio/",
+  "name": "Legião Studio",
+  "short_name": "Legião Studio",
+  "description": "Estúdio mobile-first custo zero de Hevert Pereira (Legião Oficial) para YouTube e Instagram.",
+  "lang": "pt-BR",
+  "start_url": "/legiao-studio/",
+  "scope": "/legiao-studio/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#060907",
+  "background_color": "#060907",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

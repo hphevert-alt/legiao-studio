@@ -16,6 +16,7 @@ import { AffiliatesSection } from './AffiliatesSection';
 import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
 import { FreeVideoToolsSection } from './FreeVideoToolsSection';
 import { InstagramStrategySection } from './InstagramStrategySection';
+import { InstallAppButton } from './InstallAppButton';
 import { MiniBarChart } from './MiniBarChart';
 import { SavedToolsSection } from './SavedToolsSection';
 
@@ -76,15 +77,18 @@ export function HomeView({
           {/* Left Copy Column */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-7">
             <div className="space-y-4">
-              {/* Official Brand Seal inside Hero (keeping Top Bar clean) */}
-              <div className="inline-flex items-center gap-2.5">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#0E5E2B] border border-[#FACC15]/40 text-[#FACC15] shadow-md">
-                  <Zap className="w-4.5 h-4.5 fill-[#FACC15]" />
-                </span>
-                <div className="leading-tight">
-                  <p className="text-sm font-black tracking-wide text-[#FACC15]">Legião Oficial</p>
-                  <p className="text-xs text-[#A6B8AC]">Hevert Pereira · Estúdio custo zero</p>
+              {/* Official Brand Seal inside Hero + discreet PWA Install button */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#0E5E2B] border border-[#FACC15]/40 text-[#FACC15] shadow-md">
+                    <Zap className="w-4.5 h-4.5 fill-[#FACC15]" />
+                  </span>
+                  <div className="leading-tight">
+                    <p className="text-sm font-black tracking-wide text-[#FACC15]">Legião Oficial</p>
+                    <p className="text-xs text-[#A6B8AC]">Hevert Pereira · Estúdio custo zero</p>
+                  </div>
                 </div>
+                <InstallAppButton />
               </div>
 
               <div className="space-y-2.5">
