@@ -10,6 +10,7 @@ import type {
   WizardDraft,
 } from '../types';
 import { CopyButton } from './CopyButton';
+import { FreeVideoToolsSection } from './FreeVideoToolsSection';
 
 const FLOW_RULES = [
   'Personagem nunca olha para a câmera (perfil ou 3/4).',
@@ -592,6 +593,9 @@ export function Step3Scenes({
           })}
         </div>
       )}
+
+      {/* Permanent Free Video Tools section */}
+      <FreeVideoToolsSection compact />
     </div>
   );
 }

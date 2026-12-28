@@ -14,6 +14,7 @@ import { formatPtDate, formatPtNumber } from '../lib/storage';
 import type { AppState, CoverChecklist, IdeaItem, TabId } from '../types';
 import { AffiliatesSection } from './AffiliatesSection';
 import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
+import { FreeVideoToolsSection } from './FreeVideoToolsSection';
 import { InstagramStrategySection } from './InstagramStrategySection';
 import { MiniBarChart } from './MiniBarChart';
 
@@ -317,6 +318,9 @@ export function HomeView({
 
       {/* Permanent Affiliates: constant sales section */}
       <AffiliatesSection stats={state.affiliateStats} />
+
+      {/* Permanent Free Video Tools section */}
+      <FreeVideoToolsSection />
 
       {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">

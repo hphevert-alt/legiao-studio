@@ -158,6 +158,17 @@ export function buildMuseSummary(state: AppState): string {
     '- Regra Afiliados fixa (constância > viral): Shopee/Achadinhos constantes; story de produto todo seg/qua/sex após Reel 18h (autorizado sem aprovação prévia, avisar depois); produto bolso/família 2–3x/sem nos stories sem forçar em post político; vitrine bio 32 produtos; girar sem repetir o último; preço/estoque conferido no dia; foto real fiel; aviso afiliado; CTA: TOCA NO LINK; acompanhar cliques/vendas/comissão.'
   );
   lines.push('');
+  lines.push('## Ferramentas de vídeo grátis (resumo honesto)');
+  lines.push('- **PRINCIPAL — Google Flow:** 50 créditos/dia, renova diariamente (https://labs.google/flow)');
+  lines.push('- **Dreamina:** créditos diários variáveis, com marca (https://dreamina.capcut.com/)');
+  lines.push("- **Kling:** créditos grátis, com marca d'água (https://klingai.com/)");
+  lines.push('- **Luma:** créditos diários, com marca (https://lumalabs.ai/dream-machine)');
+  lines.push('- **Adobe Firefly:** gerações diárias limitadas (https://firefly.adobe.com/)');
+  lines.push('- **Runway:** 125 créditos uma vez só, não renova (https://runwayml.com/)');
+  lines.push('- **Hailuo:** pacote de boas-vindas que expira (https://hailuoai.video/)');
+  lines.push('- **GitHub / open source (ilimitado só com GPU própria — NÃO roda no celular nem no site estático):** Wan 2.2, HunyuanVideo 1.5 e LTX-2 via ComfyUI.');
+  lines.push("- *Aviso:* Confira o limite no dia, a marca d'água e se o uso comercial é permitido antes de publicar — planos grátis mudam sem aviso.");
+  lines.push('');
   lines.push('---');
   lines.push('Enviado do Legião Studio (Hevert Pereira · Legião Oficial).');
 
