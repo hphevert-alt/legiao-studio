@@ -160,10 +160,10 @@ export function buildMuseSummary(state: AppState): string {
   );
   lines.push('');
   lines.push('## Narrador único — regra permanente');
-  lines.push('- Usar SEMPRE a mesma voz masculina pt-BR aprovada no Short Cuba das 16h (referência: https://youtube.com/shorts/fPscxuEjlQQ) em TODOS os vídeos — Instagram, YouTube, stories e afiliados.');
-  lines.push('- NUNCA usar voz feminina e NUNCA trocar de voz/narrador.');
-  lines.push('- Conferir ouvindo o vídeo antes de publicar.');
-  lines.push('- Se a voz estiver diferente da referência, refazer o vídeo e NÃO publicar.');
+  lines.push('- Usar SEMPRE exatamente essa mesma voz masculina pt-BR do Short da dobra espaço-tempo (https://youtube.com/shorts/HTLfc2aVrtY) em TODOS os vídeos — Instagram, YouTube, stories e afiliados.');
+  lines.push('- NUNCA usar voz feminina e NUNCA trocar de narrador/voz entre vídeos.');
+  lines.push('- Antes de publicar, conferir OUVINDO a referência oficial pelo link: https://youtube.com/shorts/HTLfc2aVrtY');
+  lines.push('- Se a voz gerada estiver diferente da referência, NÃO publicar e REFAZER até ficar igual.');
   lines.push('');
   lines.push('## Ferramentas de vídeo grátis — Teste real em 27/12/2026');
   lines.push('- **PRINCIPAL / DESTAQUE — Google Flow:** 50 créditos/dia, renova diariamente (https://labs.google/flow)');

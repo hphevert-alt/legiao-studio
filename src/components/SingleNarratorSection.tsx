@@ -1,12 +1,12 @@
 import { AlertOctagon, CheckCircle2, ExternalLink, Headphones, Mic } from 'lucide-react';
 
-const REFERENCE_SHORT_URL = 'https://youtube.com/shorts/fPscxuEjlQQ';
+const REFERENCE_SHORT_URL = 'https://youtube.com/shorts/HTLfc2aVrtY';
 
 const NARRATOR_RULES = [
-  'Usar SEMPRE a mesma voz masculina pt-BR aprovada no Short Cuba das 16h em TODOS os vídeos — Instagram, YouTube, stories e afiliados.',
-  'NUNCA usar voz feminina e NUNCA trocar de voz/narrador.',
-  'Conferir ouvindo o vídeo antes de publicar.',
-  'Se a voz estiver diferente da referência, refazer o vídeo e NÃO publicar.',
+  'Usar SEMPRE exatamente essa mesma voz masculina pt-BR do Short da dobra espaço-tempo em TODOS os vídeos — Instagram, YouTube, stories e afiliados.',
+  'NUNCA usar voz feminina e NUNCA trocar de narrador/voz entre vídeos.',
+  'Antes de publicar, conferir OUVINDO a referência oficial pelo link abaixo.',
+  'Se a voz gerada estiver diferente da referência, NÃO publicar e REFAZER até ficar igual.',
 ];
 
 export function SingleNarratorSection() {
@@ -40,8 +40,8 @@ export function SingleNarratorSection() {
       <div className="rounded-2xl border border-red-500/40 bg-red-950/25 p-4 flex items-start gap-3">
         <AlertOctagon className="w-5 h-5 text-[#FCA5A5] shrink-0 mt-0.5" />
         <p className="text-sm sm:text-base font-bold text-[#FECACA] leading-snug">
-          NUNCA usar voz feminina e NUNCA trocar de voz/narrador. Se estiver diferente da
-          referência, refazer o vídeo e NÃO publicar.
+          NUNCA usar voz feminina e NUNCA trocar de narrador/voz entre vídeos. Se a voz gerada
+          estiver diferente da referência, NÃO publicar e REFAZER até ficar igual.
         </p>
       </div>
 
@@ -55,13 +55,24 @@ export function SingleNarratorSection() {
         ))}
       </ul>
 
-      {/* Clickable approved reference */}
-      <div className="pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-[#C6D4CA] min-w-0">
-          <Headphones className="w-4 h-4 text-[#86EFAC] shrink-0" />
-          <span className="leading-snug">
-            Referência oficial aprovada: <strong className="text-[#F5F8F4]">Short Cuba das 16h</strong>
-          </span>
+      {/* Official approved reference: full clickable URL + prominent action button */}
+      <div className="pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#C6D4CA] min-w-0">
+          <Headphones className="w-4 h-4 text-[#86EFAC] shrink-0 mt-0.5" />
+          <div className="space-y-1 min-w-0">
+            <p className="leading-snug">
+              Nova voz oficial de referência:{' '}
+              <strong className="text-[#F5F8F4]">Short da dobra espaço-tempo</strong>
+            </p>
+            <a
+              href={REFERENCE_SHORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block font-mono text-xs sm:text-sm font-semibold text-[#86EFAC] hover:text-[#FACC15] underline underline-offset-2 break-all transition-colors"
+            >
+              {REFERENCE_SHORT_URL}
+            </a>
+          </div>
         </div>
 
         <a
@@ -70,7 +81,7 @@ export function SingleNarratorSection() {
           rel="noopener noreferrer"
           className="btn-green-glow inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-2xl text-sm font-black whitespace-nowrap shrink-0"
         >
-          <span>Ouvir referência (Short Cuba 16h)</span>
+          <span>Ouvir referência oficial</span>
           <ExternalLink className="w-4 h-4 shrink-0" />
         </a>
       </div>
