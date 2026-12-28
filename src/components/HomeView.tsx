@@ -17,6 +17,7 @@ import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSe
 import { FreeVideoToolsSection } from './FreeVideoToolsSection';
 import { InstagramStrategySection } from './InstagramStrategySection';
 import { MiniBarChart } from './MiniBarChart';
+import { SavedToolsSection } from './SavedToolsSection';
 
 interface HomeViewProps {
   state: AppState;
@@ -321,6 +322,9 @@ export function HomeView({
 
       {/* Permanent Free Video Tools section */}
       <FreeVideoToolsSection />
+
+      {/* Permanent Editable Saved Tools section (localStorage) */}
+      <SavedToolsSection />
 
       {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">

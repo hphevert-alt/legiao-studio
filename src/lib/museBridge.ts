@@ -1,4 +1,5 @@
 import { PROTECTED_DATE } from '../data/seed';
+import { loadSavedTools } from './savedTools';
 import { formatPtDate } from './storage';
 import type { AppState, ScheduleSlot } from '../types';
 
@@ -168,6 +169,19 @@ export function buildMuseSummary(state: AppState): string {
   lines.push('- **NÃO TESTADO — pulado em 27/12:** Runway (pulado) e Hailuo (pulado) — não comprovadas nem recomendadas.');
   lines.push('- **GitHub / open source (ilimitado só com GPU própria — NÃO roda no celular nem no site estático):** Wan 2.2, HunyuanVideo 1.5 e LTX-2 via ComfyUI.');
   lines.push("- *Aviso:* Confira o limite no dia, a marca d'água e se o uso comercial é permitido antes de publicar — planos grátis mudam sem aviso.");
+  lines.push('');
+
+  const savedTools = loadSavedTools();
+  lines.push('## Ferramentas salvas (localStorage deste aparelho)');
+  if (savedTools.length > 0) {
+    for (const tool of savedTools) {
+      lines.push(
+        `- **${tool.nome}** [${tool.status}] — ${tool.url} | Categoria: ${tool.categoria || '—'} | Limite: ${tool.limite || '—'} | Obs.: ${tool.observacao || '—'}`
+      );
+    }
+  } else {
+    lines.push('(Nenhuma ferramenta salva no aparelho.)');
+  }
   lines.push('');
   lines.push('---');
   lines.push('Enviado do Legião Studio (Hevert Pereira · Legião Oficial).');
