@@ -27,6 +27,8 @@ export function RadarView({
 
   const sorted = [...ideas].sort((a, b) => a.rank - b.rank);
   const visible = sorted.filter((i) => (filter === 'todos' ? true : i.channel === filter));
+  const activeIdeas = visible.filter((i) => i.status !== 'postado');
+  const publishedIdeas = visible.filter((i) => i.status === 'postado');
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -184,9 +186,9 @@ export function RadarView({
         ))}
       </div>
 
-      {/* Ranked list */}
+      {/* Active ranked future queue */}
       <div className="glass-card rounded-3xl divide-y divide-white/[0.08] overflow-hidden">
-        {visible.map((idea) => (
+        {activeIdeas.map((idea) => (
           <article
             key={idea.id}
             className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.025] transition-colors"
@@ -196,7 +198,14 @@ export function RadarView({
                 {String(idea.rank).padStart(2, '0')}
               </span>
               <div className="min-w-0 space-y-1">
-                <h3 className="text-lg font-bold text-[#F5F8F4] leading-snug">{idea.title}</h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-lg font-bold text-[#F5F8F4] leading-snug">{idea.title}</h3>
+                  {idea.status === 'em_producao' && (
+                    <span className="text-[11px] font-bold text-[#38BDF8] border border-[#38BDF8]/35 bg-[#0C202C]/70 px-2 py-0.5 rounded-lg">
+                      Em produção
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs sm:text-sm text-[#95A89B]">
                   {idea.channel === 'youtube' ? 'YouTube' : 'Instagram'} · {idea.category} ·{' '}
                   {idea.defaultFormat === 'long'
@@ -248,7 +257,7 @@ export function RadarView({
           </article>
         ))}
 
-        {visible.length === 0 && (
+        {activeIdeas.length === 0 && (
           <div className="p-10 sm:p-14 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-[#16A34A]/15 border border-[#22C55E]/30 flex items-center justify-center text-[#86EFAC]">
               <Compass className="w-7 h-7" />
@@ -270,6 +279,41 @@ export function RadarView({
           </div>
         )}
       </div>
+
+      {/* Already published topics (kept with real metrics, not future ideas) */}
+      {publishedIdeas.length > 0 && (
+        <section className="glass-card rounded-3xl overflow-hidden">
+          <header className="px-5 sm:px-6 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
+            <h2 className="text-base sm:text-lg font-bold text-[#86EFAC]">
+              Publicados (com métricas)
+            </h2>
+            <span className="text-xs text-[#A6B8AC] tabular-nums">
+              {publishedIdeas.length} {publishedIdeas.length === 1 ? 'publicado' : 'publicados'}
+            </span>
+          </header>
+          <div className="divide-y divide-white/[0.08]">
+            {publishedIdeas.map((idea) => (
+              <article
+                key={idea.id}
+                className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base sm:text-lg font-bold text-[#F5F8F4]">{idea.title}</h3>
+                    <span className="text-[11px] font-bold text-[#86EFAC] border border-[#22C55E]/35 bg-[#102416] px-2 py-0.5 rounded-lg">
+                      Publicado
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#A6B8AC]">
+                    {idea.channel === 'youtube' ? 'YouTube' : 'Instagram'} · {idea.category}
+                  </p>
+                  <p className="text-sm text-[#C6D4CA] leading-relaxed">{idea.angle}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

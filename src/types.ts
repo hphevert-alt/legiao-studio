@@ -123,7 +123,7 @@ export interface ScheduleSlot {
   channel: Channel;
   format: VideoFormat;
   title: string;
-  status: 'planejado' | 'em_edicao_muse' | 'aprovado' | 'postado';
+  status: 'planejado' | 'agendado' | 'em_edicao_muse' | 'aprovado' | 'postado';
   protectedNote?: string;
   notes?: string;
 }
@@ -160,11 +160,20 @@ export interface AffiliateStats {
   lastProduct: string;
 }
 
+export interface YoutubeChannelStats {
+  subscribers: number;
+  videosCount: number;
+  updatedAt: string;
+}
+
 export interface AppState {
+  seedVersion?: number;
   ideas: IdeaItem[];
   schedule: ScheduleSlot[];
   metrics: MetricEntry[];
   instagramFollowers: number;
+  instagramPostsCount?: number;
+  youtubeChannelStats?: YoutubeChannelStats;
   flowCredits: FlowCreditState;
   draft: WizardDraft;
   dailyStoriesDone?: Record<string, boolean>;

@@ -172,8 +172,8 @@ export function SavedToolsSection() {
           </p>
         </div>
 
-        <span className="text-xs font-bold text-[#86EFAC] border border-[#22C55E]/35 bg-[#102015]/80 px-3 py-1.5 rounded-xl whitespace-nowrap tabular-nums">
-          {tools.length} {tools.length === 1 ? 'salva' : 'salvas'}
+        <span className="text-xs font-bold text-[#86EFAC] border border-[#22C55E]/35 bg-[#102015]/80 px-3 py-1.5 rounded-xl whitespace-nowrap tabular-nums tracking-normal">
+          {tools.length}{' '}{tools.length === 1 ? 'salva' : 'salvas'}
         </span>
       </div>
 

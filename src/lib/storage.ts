@@ -1,4 +1,4 @@
-import { createInitialState, getTodayISO } from '../data/seed';
+import { createInitialState, CURRENT_SEED_VERSION, getTodayISO } from '../data/seed';
 import type { AppState } from '../types';
 
 const STORAGE_KEY = 'legiao_studio_state_v1';
@@ -20,36 +20,72 @@ export function loadState(): AppState {
             usedToday: 0,
           };
 
-    return {
-      ideas: Array.isArray(parsed.ideas) && parsed.ideas.length > 0 ? parsed.ideas : fallback.ideas,
-      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : fallback.schedule,
-      metrics: Array.isArray(parsed.metrics) ? parsed.metrics : fallback.metrics,
-      instagramFollowers:
-        typeof parsed.instagramFollowers === 'number' ? parsed.instagramFollowers : fallback.instagramFollowers,
-      flowCredits,
-      draft: parsed.draft
-        ? {
-            ...fallback.draft,
-            ...parsed.draft,
-            cover: {
-              ...fallback.draft.cover,
-              ...(parsed.draft.cover || {}),
-              checklist: {
-                ...(fallback.draft.cover.checklist || {
-                  legibleOnMobile: false,
-                  noSpellingErrors: false,
-                  blueElectricRays: true,
-                  profileNoEyeContact: true,
-                  signatureVisible: true,
-                  firstVideoFrame: false,
-                }),
-                ...(parsed.draft.cover?.checklist || {}),
-              },
+    const needsSeedMigration = (parsed.seedVersion ?? 1) < CURRENT_SEED_VERSION;
+
+    const mergedDraft = parsed.draft
+      ? {
+          ...fallback.draft,
+          ...parsed.draft,
+          cover: {
+            ...fallback.draft.cover,
+            ...(parsed.draft.cover || {}),
+            checklist: {
+              ...(fallback.draft.cover.checklist || {
+                legibleOnMobile: false,
+                noSpellingErrors: false,
+                blueElectricRays: true,
+                profileNoEyeContact: true,
+                signatureVisible: true,
+                firstVideoFrame: false,
+              }),
+              ...(parsed.draft.cover?.checklist || {}),
             },
-            scheduledDate: parsed.draft.scheduledDate || fallback.draft.scheduledDate,
-            scheduledTime: parsed.draft.scheduledTime || fallback.draft.scheduledTime,
-          }
-        : fallback.draft,
+          },
+          scheduledDate:
+            needsSeedMigration && parsed.draft.theme?.toLowerCase().includes('tesla')
+              ? '2026-12-29'
+              : parsed.draft.scheduledDate || fallback.draft.scheduledDate,
+          scheduledTime:
+            needsSeedMigration &&
+            parsed.draft.theme?.toLowerCase().includes('tesla') &&
+            (!parsed.draft.scheduledTime || parsed.draft.scheduledTime === '11:30')
+              ? '12:30'
+              : parsed.draft.scheduledTime || fallback.draft.scheduledTime,
+        }
+      : fallback.draft;
+
+    const migratedState: AppState = {
+      seedVersion: CURRENT_SEED_VERSION,
+      ideas: needsSeedMigration
+        ? fallback.ideas
+        : Array.isArray(parsed.ideas) && parsed.ideas.length > 0
+          ? parsed.ideas
+          : fallback.ideas,
+      schedule: needsSeedMigration
+        ? fallback.schedule
+        : Array.isArray(parsed.schedule)
+          ? parsed.schedule
+          : fallback.schedule,
+      metrics: needsSeedMigration
+        ? fallback.metrics
+        : Array.isArray(parsed.metrics)
+          ? parsed.metrics
+          : fallback.metrics,
+      instagramFollowers: needsSeedMigration
+        ? fallback.instagramFollowers
+        : typeof parsed.instagramFollowers === 'number'
+          ? parsed.instagramFollowers
+          : fallback.instagramFollowers,
+      instagramPostsCount: needsSeedMigration
+        ? fallback.instagramPostsCount
+        : typeof parsed.instagramPostsCount === 'number'
+          ? parsed.instagramPostsCount
+          : fallback.instagramPostsCount,
+      youtubeChannelStats: needsSeedMigration
+        ? fallback.youtubeChannelStats
+        : parsed.youtubeChannelStats || fallback.youtubeChannelStats,
+      flowCredits,
+      draft: mergedDraft,
       dailyStoriesDone:
         parsed.dailyStoriesDone && typeof parsed.dailyStoriesDone === 'object'
           ? parsed.dailyStoriesDone
@@ -77,8 +113,14 @@ export function loadState(): AppState {
               commission: 0,
               lastProduct: '',
             },
-      lastSavedAt: parsed.lastSavedAt || new Date().toISOString(),
+      lastSavedAt: new Date().toISOString(),
     };
+
+    if (needsSeedMigration) {
+      saveState(migratedState);
+    }
+
+    return migratedState;
   } catch {
     return createInitialState();
   }

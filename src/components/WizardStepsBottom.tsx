@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CalendarCheck2, CheckSquare, Download, Sparkles, Square, Wand2 } from 'lucide-react';
-import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
+import { COVER_ASSETS } from '../data/seed';
 import { exportCoverAsPng } from '../lib/coverExport';
 import { checkYoutubeForbiddenSegue } from '../lib/generator';
 import type {
@@ -497,7 +497,7 @@ export function Step6ScheduleAndMetrics({
   onGoToMetrics,
 }: Step6Props) {
   const defaultDate = draft.channel === 'instagram' ? '2026-12-30' : '2026-12-29';
-  const defaultTime = draft.channel === 'instagram' ? '18:00' : '11:30';
+  const defaultTime = draft.channel === 'instagram' ? '18:00' : '12:30';
   const date = draft.scheduledDate || defaultDate;
   const time = draft.scheduledTime || defaultTime;
   const [savedMsg, setSavedMsg] = useState('');
@@ -511,13 +511,6 @@ export function Step6ScheduleAndMetrics({
     e.preventDefault();
     setErrorMsg('');
     setSavedMsg('');
-
-    if (date === PROTECTED_DATE && draft.channel === 'youtube') {
-      setErrorMsg(
-        'Segunda 28/12/2026 está protegida somente para a estreia "Brasil Tem Saída" às 18h no Instagram. Escolha terça 29/12/2026 ou depois.'
-      );
-      return;
-    }
 
     onUpdateDraft({ scheduledDate: date, scheduledTime: time });
     onScheduleFromWizard({
@@ -580,10 +573,12 @@ export function Step6ScheduleAndMetrics({
           </div>
 
           <p className="text-sm text-[#A6B4AA] leading-relaxed">
-            Cadência oficial: <strong className="text-white">Shorts 2–3/dia</strong> (seg–sex, a partir de{' '}
-            <strong className="text-white">terça 29/12/2026</strong>).{' '}
-            <strong className="text-[#FACC15]">Segunda 28/12</strong> protegida só para estreia{' '}
-            <strong className="text-white">Brasil Tem Saída 18h</strong> no Instagram. Instagram fixo seg/qua/sex 18h.
+            Agenda atual: <strong className="text-[#38BDF8]">Tesla parte 2</strong> · ter 29/12 às{' '}
+            <strong className="text-white">12:30 (Agendado)</strong> ·{' '}
+            <strong className="text-[#38BDF8]">Grebennikov parte 2</strong> · ter 29/12 às{' '}
+            <strong className="text-white">17:30 (Agendado)</strong> ·{' '}
+            <strong className="text-white">Santos Dumont</strong> · qua 30/12 às{' '}
+            <strong className="text-white">12:30 (Planejado)</strong>. Instagram fixo seg/qua/sex 18:00.
           </p>
 
           {errorMsg && <p className="text-sm font-semibold text-red-400">{errorMsg}</p>}

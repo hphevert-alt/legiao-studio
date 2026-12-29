@@ -18,13 +18,15 @@ interface AgendaViewProps {
 
 const STATUS_LABELS: Record<ScheduleSlot['status'], string> = {
   planejado: 'Planejado',
+  agendado: 'Agendado',
   em_edicao_muse: 'No Muse (fora)',
   aprovado: 'Aprovado',
   postado: 'Postado',
 };
 
-// Always ensure the full opening week including Saturday (02/01) and Sunday (03/01) shows daily Stories
+// Always ensure the full week from Sun 27/12 (published) through Sun 03/01 shows daily Stories
 const CORE_WEEK_DATES = [
+  '2026-12-27',
   '2026-12-28',
   '2026-12-29',
   '2026-12-30',
@@ -72,7 +74,7 @@ export function AgendaView({
 }: AgendaViewProps) {
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState('2026-12-29');
-  const [time, setTime] = useState('11:30');
+  const [time, setTime] = useState('12:30');
   const [channel, setChannel] = useState<Channel>('youtube');
   const [format, setFormat] = useState<VideoFormat>('short');
   const [title, setTitle] = useState('');
@@ -106,12 +108,6 @@ export function AgendaView({
     setErrorMsg('');
     if (!title.trim()) {
       setErrorMsg('Digite o título do vídeo.');
-      return;
-    }
-    if (date === PROTECTED_DATE && channel === 'youtube') {
-      setErrorMsg(
-        'Segunda 28/12/2026 está protegida somente para a estreia "Brasil Tem Saída" às 18h no Instagram. Agende Shorts a partir de terça 29/12/2026.'
-      );
       return;
     }
     // Never duplicate an Instagram Reel on the same date
@@ -151,7 +147,7 @@ export function AgendaView({
             Agenda de publicação
           </h1>
           <p className="text-base text-[#A6B8AC]">
-            Shorts 2–3/dia (seg–sex, a partir de 29/12) · Reels seg/qua/sex 18h · Stories todo dia.
+            Shorts diários no YouTube · Reels seg/qua/sex às 18:00 · Stories todo dia.
           </p>
         </div>
         <button
@@ -177,10 +173,12 @@ export function AgendaView({
           <span>Regras de cadência</span>
         </div>
         <p className="text-sm sm:text-base text-[#E6ECE4] leading-relaxed">
-          Segunda <strong className="text-white">28/12/2026</strong> é exclusiva da estreia{' '}
-          <strong className="text-white">Brasil Tem Saída (18h, Instagram)</strong>. YouTube Shorts entram de terça{' '}
-          <strong className="text-white">29/12</strong> em diante (segunda a sexta). Stories do Instagram entram{' '}
-          <strong className="text-white">todos os dias, inclusive sábado e domingo</strong>, sem duplicar Reel.
+          Domingo <strong className="text-white">27/12</strong>: Dobra espaço-tempo e Marie Curie publicados.
+          Segunda <strong className="text-white">28/12</strong>: 3 Shorts de <strong className="text-white">Cuba</strong> publicados no YouTube + estreia{' '}
+          <strong className="text-white">Brasil Tem Saída (18:00, Instagram)</strong>. Terça{' '}
+          <strong className="text-white">29/12</strong>: Tesla parte 2{' '}
+          <strong className="text-white">12:30 (Agendado)</strong> e Grebennikov parte 2{' '}
+          <strong className="text-white">17:30 (Agendado)</strong>. Stories entram todos os dias, inclusive fim de semana, sem duplicar Reel.
         </p>
       </div>
 
@@ -322,15 +320,17 @@ export function AgendaView({
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 className="text-lg font-bold text-[#F5F8F4] tabular-nums">{formatPtDate(iso)}</h2>
                   {isProtected && (
-                    <span className="text-xs font-bold text-[#FACC15]">Data protegida · Estreia Instagram</span>
+                    <span className="text-xs font-bold text-[#FACC15]">Estreia Instagram + 3 Shorts Cuba</span>
                   )}
                   {isWeekend && (
-                    <span className="text-xs font-semibold text-[#86EFAC]">Fim de semana · Só Stories</span>
+                    <span className="text-xs font-semibold text-[#86EFAC]">
+                      {items.length > 0 ? 'Fim de semana · Publicados + Story' : 'Fim de semana · Só Stories'}
+                    </span>
                   )}
                 </div>
                 <p className="text-xs sm:text-sm text-[#A6B8AC] tabular-nums">
                   {items.length} {items.length === 1 ? 'vídeo' : 'vídeos'} + 1 Story diário
-                  {!isProtected && ytCount > 0 ? ` · ${ytCount} Short(s) YT` : ''}
+                  {ytCount > 0 ? ` · ${ytCount} Short(s) YT` : ''}
                 </p>
               </header>
 

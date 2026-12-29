@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { BarChart3, Lock, Plus, TrendingUp } from 'lucide-react';
 import { formatPtNumber } from '../lib/storage';
-import type { AffiliateStats, Channel, MetricEntry, VideoFormat } from '../types';
+import type { AffiliateStats, Channel, MetricEntry, VideoFormat, YoutubeChannelStats } from '../types';
 import { AffiliatesSection } from './AffiliatesSection';
 import { MiniBarChart } from './MiniBarChart';
 
 interface MetricsViewProps {
   metrics: MetricEntry[];
   instagramFollowers: number;
+  instagramPostsCount?: number;
+  youtubeChannelStats?: YoutubeChannelStats;
   affiliateStats: AffiliateStats;
   onAddMetric: (entry: Omit<MetricEntry, 'id' | 'recordedAt'>) => void;
   onUpdateInstagramFollowers: (count: number) => void;
@@ -18,6 +20,12 @@ interface MetricsViewProps {
 export function MetricsView({
   metrics,
   instagramFollowers,
+  instagramPostsCount = 352,
+  youtubeChannelStats = {
+    subscribers: 31,
+    videosCount: 9,
+    updatedAt: '29/12/2026 ~09:45',
+  },
   affiliateStats,
   onAddMetric,
   onUpdateInstagramFollowers,
@@ -43,7 +51,6 @@ export function MetricsView({
   const [affSavedMsg, setAffSavedMsg] = useState('');
 
   const visible = metrics.filter((m) => (filter === 'todos' ? true : m.channel === filter));
-  const totalSubs = metrics.reduce((sum, m) => sum + (m.subscribersGained || 0), 0);
   const totalViews = metrics.reduce((sum, m) => sum + (m.viewsTotal ?? m.views24h ?? m.views1h ?? 0), 0);
   const maxViews = Math.max(
     1,
@@ -89,7 +96,7 @@ export function MetricsView({
             Métricas reais
           </h1>
           <p className="text-base text-[#A6B8AC]">
-            Acompanhamento de 1h e 24h após publicar. Nunca edite um vídeo em crescimento.
+            Data-base: <strong className="text-[#F5F8F4]">{youtubeChannelStats.updatedAt}</strong> · Nunca edite vídeo em crescimento.
           </p>
         </div>
 
@@ -176,30 +183,41 @@ export function MetricsView({
         </form>
       </div>
 
-      {/* Top KPI summary with mini bar charts */}
+      {/* Top KPI summary with real 29/12/2026 channel stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div>
             <p className="text-sm text-[#A6B8AC]">Views registradas</p>
             <p className="text-3xl font-black text-[#FACC15] tabular-nums mt-1">
-              {formatPtNumber(totalViews)}
+              {totalViews.toLocaleString('pt-BR')}
+            </p>
+            <p className="text-xs text-[#A6B8AC] mt-1 tabular-nums">
+              {metrics.length} leituras reais (YT + IG)
             </p>
           </div>
-          <MiniBarChart values={[12, 42, 71, 110, 120]} tone="yellow" height={28} />
+          <MiniBarChart values={[24, 49, 79, 122, 643, 1283, 1292]} tone="yellow" height={28} />
         </div>
 
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div>
-            <p className="text-sm text-[#A6B8AC]">Inscritos somados (YT)</p>
-            <p className="text-3xl font-black text-[#86EFAC] tabular-nums mt-1">+{totalSubs}</p>
+            <p className="text-sm text-[#A6B8AC]">YouTube · Legião Oficial</p>
+            <p className="text-3xl font-black text-[#86EFAC] tabular-nums mt-1">
+              {youtubeChannelStats.subscribers} inscritos
+            </p>
+            <p className="text-xs text-[#A6B8AC] mt-1 tabular-nums">
+              {youtubeChannelStats.videosCount} vídeos publicados
+            </p>
           </div>
-          <MiniBarChart values={[2, 4, 7, 8, Math.max(8, totalSubs)]} tone="green" height={28} />
+          <MiniBarChart values={[12, 16, 20, 24, 28, youtubeChannelStats.subscribers]} tone="green" height={28} />
         </div>
 
         <div className="glass-card rounded-2xl p-5 space-y-2">
-          <p className="text-sm text-[#A6B8AC]">Seguidores Instagram</p>
+          <p className="text-sm text-[#A6B8AC]">Instagram @hevert_pereira</p>
           <p className="text-3xl font-black text-[#F5F8F4] tabular-nums">
             {instagramFollowers.toLocaleString('pt-BR')}
+          </p>
+          <p className="text-xs text-[#A6B8AC] tabular-nums">
+            seguidores · {instagramPostsCount} posts
           </p>
           <form
             onSubmit={(e) => {
@@ -403,9 +421,10 @@ export function MetricsView({
                     <span className="text-sm sm:text-base font-bold text-[#F5F8F4] truncate">
                       {m.title}
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#FACC15] tabular-nums shrink-0">
-                      {formatPtNumber(val)} views
-                      {m.subscribersGained !== null ? ` · +${m.subscribersGained}` : ''}
+                    <span className="font-mono text-sm font-bold text-[#FACC15] tabular-nums tracking-normal shrink-0">
+                      {formatPtNumber(val)}{' '}views
+                      {m.likes !== null ? ` · ${m.likes} curt.` : ''}
+                      {m.comments !== null ? ` · ${m.comments} com.` : ''}
                     </span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-white/[0.06] overflow-hidden">
@@ -475,24 +494,24 @@ export function MetricsView({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                <div className="grid grid-cols-3 gap-3 pt-1">
                   <div>
                     <p className="text-xs text-[#95A89B]">Views</p>
-                    <p className="text-xl font-black text-[#FACC15] tabular-nums">{formatPtNumber(viewsDisplay)}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#95A89B]">Inscritos</p>
-                    <p className="text-xl font-black text-[#86EFAC] tabular-nums">
-                      {m.subscribersGained !== null ? `+${m.subscribersGained}` : '—'}
+                    <p className="text-xl font-black text-[#FACC15] tabular-nums">
+                      {viewsDisplay !== null ? viewsDisplay.toLocaleString('pt-BR') : '—'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[#95A89B]">Likes</p>
-                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">{formatPtNumber(m.likes)}</p>
+                    <p className="text-xs text-[#95A89B]">Curtidas</p>
+                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">
+                      {m.likes !== null ? m.likes.toLocaleString('pt-BR') : '—'}
+                    </p>
                   </div>
                   <div>
                     <p className="text-xs text-[#95A89B]">Comentários</p>
-                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">{formatPtNumber(m.comments)}</p>
+                    <p className="text-xl font-bold text-[#F5F8F4] tabular-nums">
+                      {m.comments !== null ? m.comments.toLocaleString('pt-BR') : '—'}
+                    </p>
                   </div>
                 </div>
 

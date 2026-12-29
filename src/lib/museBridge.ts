@@ -153,7 +153,10 @@ export function buildMuseSummary(state: AppState): string {
     '- Regra Instagram fixa: política/bolso/família, Reels seg/qua/sex 18h (Brasil Tem Saída), Stories TODOS OS DIAS inclusive fim de semana (enquete/pergunta, bastidor, recorte do reel, bolso do dia; produto Shopee SÓ dias de post seg/qua/sex).'
   );
   lines.push(
-    '- Regra YouTube fixa: tecnologia/mistério/inventores separado; ponte entre canais só assinatura/link. Shorts 2–3/dia seg–sex a partir de 29/12/2026 (segunda 28/12 protegida).'
+    '- Regra YouTube fixa: tecnologia/mistério/inventores separado; ponte entre canais só assinatura/link. 28/12: 3 Shorts Cuba publicados. 29/12: Tesla parte 2 12:30 (Agendado), Grebennikov parte 2 17:30 (Agendado), Cuba atualização 09:30 e 20:30. 30/12: Santos Dumont 12:30 (Planejado) + Cuba 09:30/15:30/20:30.'
+  );
+  lines.push(
+    `- Métricas reais (29/12/2026 ~09:45): YouTube Legião Oficial ${state.youtubeChannelStats?.subscribers ?? 31} inscritos / ${state.youtubeChannelStats?.videosCount ?? 9} vídeos · Instagram @hevert_pereira ${state.instagramFollowers.toLocaleString('pt-BR')} seguidores / ${state.instagramPostsCount ?? 352} posts.`
   );
   lines.push(
     '- Regra Afiliados fixa (constância > viral): Shopee/Achadinhos constantes; story de produto todo seg/qua/sex após Reel 18h (autorizado sem aprovação prévia, avisar depois); produto bolso/família 2–3x/sem nos stories sem forçar em post político; vitrine bio 32 produtos; girar sem repetir o último; preço/estoque conferido no dia; foto real fiel; aviso afiliado; CTA: TOCA NO LINK; acompanhar cliques/vendas/comissão.'

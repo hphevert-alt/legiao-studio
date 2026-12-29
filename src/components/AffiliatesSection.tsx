@@ -52,7 +52,9 @@ export function AffiliatesSection({ stats, compact = false }: AffiliatesSectionP
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="rounded-2xl border border-[#FACC15]/25 bg-[#15150D]/80 p-3.5 space-y-0.5">
           <p className="text-[11px] font-medium text-[#A6B8AC]">Vitrine na bio</p>
-          <p className="text-xl font-black text-[#FACC15] tabular-nums">{showcaseCount} produtos</p>
+          <p className="text-xl font-black text-[#FACC15] tabular-nums tracking-normal">
+            {showcaseCount}{' '}produtos
+          </p>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-3.5 space-y-0.5">

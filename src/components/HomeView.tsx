@@ -10,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
-import { formatPtDate, formatPtNumber } from '../lib/storage';
+import { formatPtDate } from '../lib/storage';
 import type { AppState, CoverChecklist, IdeaItem, TabId } from '../types';
 import { AffiliatesSection } from './AffiliatesSection';
 import { CoverStandardSection, DEFAULT_COVER_CHECKLIST } from './CoverStandardSection';
@@ -100,9 +100,11 @@ export function HomeView({
                   {state.draft.theme || featuredTesla?.title || 'Tesla parte 2'}
                 </h1>
                 <p className="text-base sm:text-lg text-[#C6D4CA] leading-relaxed max-w-[56ch]">
-                  Produção em andamento no passo{' '}
-                  <span className="font-bold text-[#FACC15] tabular-nums">{state.draft.currentStep} de 6</span> ·{' '}
-                  {state.draft.channel === 'youtube' ? 'YouTube' : 'Instagram'} ·{' '}
+                  Produção em andamento no{' '}
+                  <span className="font-bold text-[#FACC15] tabular-nums">
+                    passo {state.draft.currentStep} de 6
+                  </span>{' '}
+                  · {state.draft.channel === 'youtube' ? 'YouTube' : 'Instagram'} ·{' '}
                   {state.draft.format === 'long'
                     ? 'Vídeo Longo 16:9 (8–10 min)'
                     : state.draft.format === 'reel'
@@ -288,18 +290,21 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Protected premiere banner */}
+      {/* Monday 28/12 published recap banner */}
       {protectedSlot && (
         <section className="glass-card rounded-2xl border border-[#FACC15]/35 bg-[#16190E]/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[#FACC15] font-bold text-base">
               <ShieldAlert className="w-5 h-5 shrink-0" />
-              <span>Segunda 28/12/2026 protegida</span>
+              <span>Segunda 28/12/2026 · Publicado</span>
             </div>
             <p className="text-sm sm:text-base text-[#E6ECE4] leading-relaxed">
-              Reservada só para a estreia de <strong className="text-white">Brasil Tem Saída</strong> às{' '}
-              <span className="font-mono font-bold text-[#FACC15] tabular-nums">18:00</span> no Instagram. Shorts do YouTube
-              começam na <strong className="text-white">terça 29/12/2026</strong> (2–3 por dia, seg–sex).
+              3 Shorts de <strong className="text-white">Cuba</strong> publicados no YouTube + estreia{' '}
+              <strong className="text-white">Brasil Tem Saída</strong> às{' '}
+              <span className="font-mono font-bold text-[#FACC15] tabular-nums">18:00</span> no Instagram.
+              Na terça <strong className="text-white">29/12</strong>: Tesla parte 2{' '}
+              <span className="font-mono font-bold text-[#86EFAC]">12:30</span> e Grebennikov parte 2{' '}
+              <span className="font-mono font-bold text-[#86EFAC]">17:30</span> agendados.
             </p>
           </div>
           <button
@@ -334,79 +339,101 @@ export function HomeView({
       {/* Permanent Editable Saved Tools section (localStorage) */}
       <SavedToolsSection />
 
-      {/* 4-column Glass KPI Cards with Prominent Numbers & Mini Bar Charts */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <button
-          type="button"
-          onClick={() => onNavigate('metricas')}
-          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FACC15]/40 transition-colors cursor-pointer"
-        >
-          <div className="space-y-1">
-            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Tesla (YT Short)</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums leading-none">
-              {formatPtNumber(teslaMetric?.viewsTotal ?? 1200)}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <MiniBarChart values={[28, 44, 62, 78, 96, 100]} tone="yellow" />
-            <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
-              +{teslaMetric?.subscribersGained ?? 8} inscritos · crescendo
-            </p>
-          </div>
-        </button>
+      {/* 4-column Glass KPI Cards with real 29/12/2026 ~09:45 metrics */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A6B8AC]">
+          <span>
+            YouTube Legião Oficial:{' '}
+            <strong className="text-[#F5F8F4] tabular-nums">
+              {state.youtubeChannelStats?.subscribers ?? 31} inscritos
+            </strong>{' '}
+            ·{' '}
+            <strong className="text-[#F5F8F4] tabular-nums">
+              {state.youtubeChannelStats?.videosCount ?? 9} vídeos
+            </strong>
+          </span>
+          <span className="tabular-nums">
+            Data-base: {state.youtubeChannelStats?.updatedAt ?? '29/12/2026 ~09:45'}
+          </span>
+        </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('metricas')}
-          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
-        >
-          <div className="space-y-1">
-            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Grebennikov (YT)</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
-              {formatPtNumber(grebMetric?.viewsTotal ?? 1100)}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <MiniBarChart values={[22, 39, 55, 70, 88, 92]} tone="green" />
-            <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
-              +{grebMetric?.subscribersGained ?? 7} inscritos · crescendo
-            </p>
-          </div>
-        </button>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('metricas')}
+            className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FACC15]/40 transition-colors cursor-pointer"
+          >
+            <div className="space-y-1">
+              <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Tesla (Parte 1)</p>
+              <p className="text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums leading-none">
+                {(teslaMetric?.viewsTotal ?? 1283).toLocaleString('pt-BR')}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <MiniBarChart values={[28, 44, 62, 78, 94, 100]} tone="yellow" />
+              <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
+                {teslaMetric?.likes ?? 57} curtidas · {teslaMetric?.comments ?? 4} comentários
+              </p>
+            </div>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('metricas')}
-          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
-        >
-          <div className="space-y-1">
-            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Dobra (1h)</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
-              {formatPtNumber(dobraMetric?.views1h ?? 71)}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <MiniBarChart values={[14, 24, 38, 52, 64, 71]} tone="yellow" />
-            <p className="text-xs text-[#A6B8AC]">views na 1ª hora</p>
-          </div>
-        </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('metricas')}
+            className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+          >
+            <div className="space-y-1">
+              <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Grebennikov (Parte 1)</p>
+              <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
+                {(grebMetric?.viewsTotal ?? 1292).toLocaleString('pt-BR')}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <MiniBarChart values={[24, 42, 60, 74, 90, 100]} tone="green" />
+              <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
+                {grebMetric?.likes ?? 39} curtidas · {grebMetric?.comments ?? 1} comentário
+              </p>
+            </div>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('metricas')}
-          className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
-        >
-          <div className="space-y-1">
-            <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Instagram</p>
-            <p className="text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums leading-none">
-              {state.instagramFollowers.toLocaleString('pt-BR')}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <MiniBarChart values={[68, 74, 80, 86, 94, 100]} tone="green" />
-            <p className="text-xs text-[#A6B8AC]">seguidores reais</p>
-          </div>
-        </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('metricas')}
+            className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+          >
+            <div className="space-y-1">
+              <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Dobra (27/12)</p>
+              <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
+                {(dobraMetric?.viewsTotal ?? 643).toLocaleString('pt-BR')}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <MiniBarChart values={[14, 24, 38, 52, 64, 72]} tone="yellow" />
+              <p className="text-xs font-medium text-[#86EFAC] tabular-nums">
+                {dobraMetric?.likes ?? 36} curtidas · {dobraMetric?.comments ?? 4} comentários
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('metricas')}
+            className="glass-card text-left rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#22C55E]/40 transition-colors cursor-pointer"
+          >
+            <div className="space-y-1">
+              <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Instagram @hevert_pereira</p>
+              <p className="text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums leading-none">
+                {state.instagramFollowers.toLocaleString('pt-BR')}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <MiniBarChart values={[68, 74, 80, 86, 94, 100]} tone="green" />
+              <p className="text-xs text-[#A6B8AC] tabular-nums">
+                seguidores · {state.instagramPostsCount ?? 352} posts
+              </p>
+            </div>
+          </button>
+        </div>
       </section>
 
       {/* Studio Operations + Flow Credits Ring + Upcoming Agenda */}
@@ -507,18 +534,22 @@ export function HomeView({
                 </div>
                 <span
                   className={`text-xs font-bold whitespace-nowrap shrink-0 ${
-                    slot.date === PROTECTED_DATE
-                      ? 'text-[#FACC15]'
+                    slot.status === 'agendado'
+                      ? 'text-[#38BDF8]'
                       : slot.status === 'aprovado'
                         ? 'text-[#86EFAC]'
-                        : 'text-[#A6B8AC]'
+                        : slot.date === PROTECTED_DATE
+                          ? 'text-[#FACC15]'
+                          : 'text-[#A6B8AC]'
                   }`}
                 >
-                  {slot.date === PROTECTED_DATE
-                    ? 'Protegida'
+                  {slot.status === 'agendado'
+                    ? 'Agendado'
                     : slot.status === 'aprovado'
                       ? 'Aprovado'
-                      : 'Planejado'}
+                      : slot.status === 'em_edicao_muse'
+                        ? 'No Muse'
+                        : 'Planejado'}
                 </span>
               </div>
             ))}
