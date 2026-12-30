@@ -8,6 +8,7 @@ import { MiniBarChart } from './MiniBarChart';
 interface MetricsViewProps {
   metrics: MetricEntry[];
   instagramFollowers: number;
+  instagramFollowing?: number;
   instagramPostsCount?: number;
   youtubeChannelStats?: YoutubeChannelStats;
   affiliateStats: AffiliateStats;
@@ -20,11 +21,12 @@ interface MetricsViewProps {
 export function MetricsView({
   metrics,
   instagramFollowers,
-  instagramPostsCount = 352,
+  instagramFollowing = 1039,
+  instagramPostsCount = 354,
   youtubeChannelStats = {
     subscribers: 31,
-    videosCount: 9,
-    updatedAt: '29/12/2026 ~09:45',
+    videosCount: 14,
+    updatedAt: 'Base de 30/12/2026 ~09:46',
   },
   affiliateStats,
   onAddMetric,
@@ -96,7 +98,7 @@ export function MetricsView({
             Métricas reais
           </h1>
           <p className="text-base text-[#A6B8AC]">
-            Data-base: <strong className="text-[#F5F8F4]">{youtubeChannelStats.updatedAt}</strong> · Nunca edite vídeo em crescimento.
+            <strong className="text-[#F5F8F4]">{youtubeChannelStats.updatedAt}</strong> · Nunca edite vídeo em crescimento.
           </p>
         </div>
 
@@ -183,7 +185,7 @@ export function MetricsView({
         </form>
       </div>
 
-      {/* Top KPI summary with real 29/12/2026 channel stats */}
+      {/* Top KPI summary with real 30/12/2026 ~09:46 channel stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div>
@@ -195,12 +197,12 @@ export function MetricsView({
               {metrics.length} leituras reais (YT + IG)
             </p>
           </div>
-          <MiniBarChart values={[24, 49, 79, 122, 643, 1283, 1292]} tone="yellow" height={28} />
+          <MiniBarChart values={[17, 51, 82, 124, 293, 644, 1285, 1293]} tone="yellow" height={28} />
         </div>
 
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div>
-            <p className="text-sm text-[#A6B8AC]">YouTube · Legião Oficial</p>
+            <p className="text-sm text-[#A6B8AC]">YouTube · @LegiãoOficial_Hevert</p>
             <p className="text-3xl font-black text-[#86EFAC] tabular-nums mt-1">
               {youtubeChannelStats.subscribers} inscritos
             </p>
@@ -217,7 +219,7 @@ export function MetricsView({
             {instagramFollowers.toLocaleString('pt-BR')}
           </p>
           <p className="text-xs text-[#A6B8AC] tabular-nums">
-            seguidores · {instagramPostsCount} posts
+            seguidores · {instagramFollowing.toLocaleString('pt-BR')} seguindo · {instagramPostsCount} posts
           </p>
           <form
             onSubmit={(e) => {
@@ -246,10 +248,10 @@ export function MetricsView({
         <div className="glass-card rounded-2xl border border-[#22C55E]/35 p-5 space-y-2">
           <div className="flex items-center gap-2 text-[#86EFAC] text-sm font-bold">
             <Lock className="w-4 h-4 shrink-0" />
-            <span>Regra de ouro</span>
+            <span>Leitura estratégica</span>
           </div>
           <p className="text-sm text-[#E2ECE5] leading-relaxed">
-            Não editar título, capa ou descrição de vídeo que esteja crescendo. Aguarde estabilizar.
+            <strong className="text-[#FACC15]">Cuba rende no Instagram (293)</strong> e quase nada no YouTube (1–6); conversão segue gargalo. Não editar vídeo em crescimento.
           </p>
         </div>
       </div>
@@ -269,7 +271,7 @@ export function MetricsView({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Tesla parte 2"
+                placeholder="Ex.: Santos Dumont"
                 className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>

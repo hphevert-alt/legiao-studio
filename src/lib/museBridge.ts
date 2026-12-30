@@ -153,10 +153,13 @@ export function buildMuseSummary(state: AppState): string {
     '- Regra Instagram fixa: política/bolso/família, Reels seg/qua/sex 18h (Brasil Tem Saída), Stories TODOS OS DIAS inclusive fim de semana (enquete/pergunta, bastidor, recorte do reel, bolso do dia; produto Shopee SÓ dias de post seg/qua/sex).'
   );
   lines.push(
-    '- Regra YouTube fixa: tecnologia/mistério/inventores separado; ponte entre canais só assinatura/link. 28/12: 3 Shorts Cuba publicados. 29/12: Tesla parte 2 12:30 (Agendado), Grebennikov parte 2 17:30 (Agendado), Cuba atualização 09:30 e 20:30. 30/12: Santos Dumont 12:30 (Planejado) + Cuba 09:30/15:30/20:30.'
+    '- Regra YouTube fixa: tecnologia/mistério/inventores separado (Cuba vai para Instagram). 29/12 tudo POSTADO: YT Cuba/ONU 09:30 (6), IG Cuba/ONU 10:10 (293), YT Tesla 2 12:30 (4), YT Grebennikov 2 17:30 (17), YT casa-barco ~19:44 (5), IG "ONU terminou sem nada" ~21:03 (9), YT "ONU terminou sem nada" ~21:03 (1).'
   );
   lines.push(
-    `- Métricas reais (29/12/2026 ~09:45): YouTube Legião Oficial ${state.youtubeChannelStats?.subscribers ?? 31} inscritos / ${state.youtubeChannelStats?.videosCount ?? 9} vídeos · Instagram @hevert_pereira ${state.instagramFollowers.toLocaleString('pt-BR')} seguidores / ${state.instagramPostsCount ?? 352} posts.`
+    '- Agenda de hoje (qua 30/12/2026): 09:30 IG Reel+story Cuba (aguardando aprovação) · 12:30 YT Short (decidir entre teste do deserto pronto e Santos Dumont aguardando aprovação/geração) · 15:30 IG Cuba (a confirmar) · 18:00 IG Reel Brasil Tem Saída (cidadania pacífica) + story Shopee · 19:30 YT vídeo LONGO horizontal 16:9 John Hutchison 9:42 (Agendado) · 20:30 IG Cuba (a confirmar).'
+  );
+  lines.push(
+    `- Métricas reais (Base de 30/12/2026 ~09:46): YouTube @LegiãoOficial_Hevert ${state.youtubeChannelStats?.subscribers ?? 31} inscritos / ${state.youtubeChannelStats?.videosCount ?? 14} vídeos · Instagram @hevert_pereira ${state.instagramFollowers.toLocaleString('pt-BR')} seguidores / ${(state.instagramFollowing ?? 1039).toLocaleString('pt-BR')} seguindo / ${state.instagramPostsCount ?? 354} posts. Leitura: Cuba rende no Instagram (293) e quase nada no YouTube (1–6); conversão segue gargalo.`
   );
   lines.push(
     '- Regra Afiliados fixa (constância > viral): Shopee/Achadinhos constantes; story de produto todo seg/qua/sex após Reel 18h (autorizado sem aprovação prévia, avisar depois); produto bolso/família 2–3x/sem nos stories sem forçar em post político; vitrine bio 32 produtos; girar sem repetir o último; preço/estoque conferido no dia; foto real fiel; aviso afiliado; CTA: TOCA NO LINK; acompanhar cliques/vendas/comissão.'

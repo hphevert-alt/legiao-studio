@@ -172,6 +172,7 @@ export interface AppState {
   schedule: ScheduleSlot[];
   metrics: MetricEntry[];
   instagramFollowers: number;
+  instagramFollowing?: number;
   instagramPostsCount?: number;
   youtubeChannelStats?: YoutubeChannelStats;
   flowCredits: FlowCreditState;

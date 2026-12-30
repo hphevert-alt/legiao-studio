@@ -22,37 +22,39 @@ export function loadState(): AppState {
 
     const needsSeedMigration = (parsed.seedVersion ?? 1) < CURRENT_SEED_VERSION;
 
-    const mergedDraft = parsed.draft
+    const mergedChecklist = {
+      ...(fallback.draft.cover.checklist || {
+        legibleOnMobile: false,
+        noSpellingErrors: false,
+        blueElectricRays: true,
+        profileNoEyeContact: true,
+        signatureVisible: true,
+        firstVideoFrame: false,
+      }),
+      ...(parsed.draft?.cover?.checklist || {}),
+    };
+
+    const mergedDraft = needsSeedMigration
       ? {
           ...fallback.draft,
-          ...parsed.draft,
           cover: {
             ...fallback.draft.cover,
-            ...(parsed.draft.cover || {}),
-            checklist: {
-              ...(fallback.draft.cover.checklist || {
-                legibleOnMobile: false,
-                noSpellingErrors: false,
-                blueElectricRays: true,
-                profileNoEyeContact: true,
-                signatureVisible: true,
-                firstVideoFrame: false,
-              }),
-              ...(parsed.draft.cover?.checklist || {}),
-            },
+            checklist: mergedChecklist,
           },
-          scheduledDate:
-            needsSeedMigration && parsed.draft.theme?.toLowerCase().includes('tesla')
-              ? '2026-12-29'
-              : parsed.draft.scheduledDate || fallback.draft.scheduledDate,
-          scheduledTime:
-            needsSeedMigration &&
-            parsed.draft.theme?.toLowerCase().includes('tesla') &&
-            (!parsed.draft.scheduledTime || parsed.draft.scheduledTime === '11:30')
-              ? '12:30'
-              : parsed.draft.scheduledTime || fallback.draft.scheduledTime,
         }
-      : fallback.draft;
+      : parsed.draft
+        ? {
+            ...fallback.draft,
+            ...parsed.draft,
+            cover: {
+              ...fallback.draft.cover,
+              ...(parsed.draft.cover || {}),
+              checklist: mergedChecklist,
+            },
+            scheduledDate: parsed.draft.scheduledDate || fallback.draft.scheduledDate,
+            scheduledTime: parsed.draft.scheduledTime || fallback.draft.scheduledTime,
+          }
+        : fallback.draft;
 
     const migratedState: AppState = {
       seedVersion: CURRENT_SEED_VERSION,
@@ -76,6 +78,11 @@ export function loadState(): AppState {
         : typeof parsed.instagramFollowers === 'number'
           ? parsed.instagramFollowers
           : fallback.instagramFollowers,
+      instagramFollowing: needsSeedMigration
+        ? fallback.instagramFollowing
+        : typeof parsed.instagramFollowing === 'number'
+          ? parsed.instagramFollowing
+          : fallback.instagramFollowing,
       instagramPostsCount: needsSeedMigration
         ? fallback.instagramPostsCount
         : typeof parsed.instagramPostsCount === 'number'

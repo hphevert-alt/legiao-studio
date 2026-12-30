@@ -370,12 +370,13 @@ export default function App() {
           <MetricsView
             metrics={state.metrics}
             instagramFollowers={state.instagramFollowers}
-            instagramPostsCount={state.instagramPostsCount ?? 352}
+            instagramFollowing={state.instagramFollowing ?? 1039}
+            instagramPostsCount={state.instagramPostsCount ?? 354}
             youtubeChannelStats={
               state.youtubeChannelStats || {
                 subscribers: 31,
-                videosCount: 9,
-                updatedAt: '29/12/2026 ~09:45',
+                videosCount: 14,
+                updatedAt: 'Base de 30/12/2026 ~09:46',
               }
             }
             affiliateStats={

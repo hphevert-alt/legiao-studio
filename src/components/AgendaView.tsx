@@ -73,7 +73,7 @@ export function AgendaView({
   onDeleteSlot,
 }: AgendaViewProps) {
   const [showForm, setShowForm] = useState(false);
-  const [date, setDate] = useState('2026-12-29');
+  const [date, setDate] = useState('2026-12-30');
   const [time, setTime] = useState('12:30');
   const [channel, setChannel] = useState<Channel>('youtube');
   const [format, setFormat] = useState<VideoFormat>('short');
@@ -176,9 +176,10 @@ export function AgendaView({
           Domingo <strong className="text-white">27/12</strong>: Dobra espaço-tempo e Marie Curie publicados.
           Segunda <strong className="text-white">28/12</strong>: 3 Shorts de <strong className="text-white">Cuba</strong> publicados no YouTube + estreia{' '}
           <strong className="text-white">Brasil Tem Saída (18:00, Instagram)</strong>. Terça{' '}
-          <strong className="text-white">29/12</strong>: Tesla parte 2{' '}
-          <strong className="text-white">12:30 (Agendado)</strong> e Grebennikov parte 2{' '}
-          <strong className="text-white">17:30 (Agendado)</strong>. Stories entram todos os dias, inclusive fim de semana, sem duplicar Reel.
+          <strong className="text-white">29/12</strong>: <strong className="text-[#86EFAC]">tudo postado</strong> (7 publicações, incl. IG Cuba/ONU 293 views, Tesla 2, Grebennikov 2, casa-barco e ONU terminou).
+          Quarta <strong className="text-white">30/12</strong>: Cuba fica no Instagram (<strong className="text-white">09:30 / 15:30 / 20:30</strong>); YouTube recebe{' '}
+          <strong className="text-white">12:30</strong> (deserto ou Santos Dumont) e longo{' '}
+          <strong className="text-white">John Hutchison 9:42 às 19:30 (Agendado)</strong>.
         </p>
       </div>
 
@@ -256,7 +257,7 @@ export function AgendaView({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Tesla parte 2"
+                placeholder="Ex.: Santos Dumont"
                 className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>

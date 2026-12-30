@@ -496,7 +496,7 @@ export function Step6ScheduleAndMetrics({
   onScheduleFromWizard,
   onGoToMetrics,
 }: Step6Props) {
-  const defaultDate = draft.channel === 'instagram' ? '2026-12-30' : '2026-12-29';
+  const defaultDate = '2026-12-30';
   const defaultTime = draft.channel === 'instagram' ? '18:00' : '12:30';
   const date = draft.scheduledDate || defaultDate;
   const time = draft.scheduledTime || defaultTime;
@@ -573,12 +573,13 @@ export function Step6ScheduleAndMetrics({
           </div>
 
           <p className="text-sm text-[#A6B4AA] leading-relaxed">
-            Agenda atual: <strong className="text-[#38BDF8]">Tesla parte 2</strong> · ter 29/12 às{' '}
-            <strong className="text-white">12:30 (Agendado)</strong> ·{' '}
-            <strong className="text-[#38BDF8]">Grebennikov parte 2</strong> · ter 29/12 às{' '}
-            <strong className="text-white">17:30 (Agendado)</strong> ·{' '}
-            <strong className="text-white">Santos Dumont</strong> · qua 30/12 às{' '}
-            <strong className="text-white">12:30 (Planejado)</strong>. Instagram fixo seg/qua/sex 18:00.
+            Agenda de hoje (qua <strong className="text-white">30/12</strong>):{' '}
+            <strong className="text-white">09:30</strong> IG Reel+story Cuba (aguardando aprovação) ·{' '}
+            <strong className="text-white">12:30</strong> YT Short (deserto pronto ou Santos Dumont) ·{' '}
+            <strong className="text-white">15:30</strong> IG Cuba (a confirmar) ·{' '}
+            <strong className="text-white">18:00</strong> IG Reel Brasil Tem Saída + story Shopee ·{' '}
+            <strong className="text-[#38BDF8]">19:30</strong> YT Longo 16:9 John Hutchison 9:42 (<strong className="text-[#38BDF8]">Agendado</strong>) ·{' '}
+            <strong className="text-white">20:30</strong> IG Cuba (a confirmar).
           </p>
 
           {errorMsg && <p className="text-sm font-semibold text-red-400">{errorMsg}</p>}
