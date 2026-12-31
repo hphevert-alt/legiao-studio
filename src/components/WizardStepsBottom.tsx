@@ -496,7 +496,7 @@ export function Step6ScheduleAndMetrics({
   onScheduleFromWizard,
   onGoToMetrics,
 }: Step6Props) {
-  const defaultDate = '2026-12-30';
+  const defaultDate = '2027-01-04';
   const defaultTime = draft.channel === 'instagram' ? '18:00' : '12:30';
   const date = draft.scheduledDate || defaultDate;
   const time = draft.scheduledTime || defaultTime;
@@ -573,13 +573,12 @@ export function Step6ScheduleAndMetrics({
           </div>
 
           <p className="text-sm text-[#A6B4AA] leading-relaxed">
-            Agenda de hoje (qua <strong className="text-white">30/12</strong>):{' '}
-            <strong className="text-white">09:30</strong> IG Reel+story Cuba (aguardando aprovação) ·{' '}
-            <strong className="text-white">12:30</strong> YT Short (deserto pronto ou Santos Dumont) ·{' '}
-            <strong className="text-white">15:30</strong> IG Cuba (a confirmar) ·{' '}
-            <strong className="text-white">18:00</strong> IG Reel Brasil Tem Saída + story Shopee ·{' '}
-            <strong className="text-[#38BDF8]">19:30</strong> YT Longo 16:9 John Hutchison 9:42 (<strong className="text-[#38BDF8]">Agendado</strong>) ·{' '}
-            <strong className="text-white">20:30</strong> IG Cuba (a confirmar).
+            Agenda atual (qui <strong className="text-white">31/12</strong>):{' '}
+            <strong className="text-[#38BDF8]">12h30</strong> YT Short deserto ·{' '}
+            <strong className="text-[#38BDF8]">17h45</strong> IG story apoio ·{' '}
+            <strong className="text-[#38BDF8]">18h00</strong> IG reel ministros.{' '}
+            Sex <strong className="text-white">01/01</strong> feriado e sáb/dom <strong className="text-white">02–03/01</strong> sem publicação de rotina.{' '}
+            Seg <strong className="text-white">04/01</strong>: Shopee teste marcação 12h30 + longo Muse no celular 19h30. (Leonardo da Vinci e o voo = candidato, não agendado.)
           </p>
 
           {errorMsg && <p className="text-sm font-semibold text-red-400">{errorMsg}</p>}

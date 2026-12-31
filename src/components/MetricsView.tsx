@@ -22,11 +22,11 @@ export function MetricsView({
   metrics,
   instagramFollowers,
   instagramFollowing = 1039,
-  instagramPostsCount = 354,
+  instagramPostsCount = 356,
   youtubeChannelStats = {
     subscribers: 31,
-    videosCount: 14,
-    updatedAt: 'Base de 30/12/2026 ~09:46',
+    videosCount: 16,
+    updatedAt: 'Base de 31/12/2026 manhã',
   },
   affiliateStats,
   onAddMetric,
@@ -185,19 +185,19 @@ export function MetricsView({
         </form>
       </div>
 
-      {/* Top KPI summary with real 30/12/2026 ~09:46 channel stats */}
+      {/* Top KPI summary with real 31/12/2026 manhã channel stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div>
-            <p className="text-sm text-[#A6B8AC]">Views registradas</p>
+            <p className="text-sm text-[#A6B8AC]">Soma visível pública (YT)</p>
             <p className="text-3xl font-black text-[#FACC15] tabular-nums mt-1">
-              {totalViews.toLocaleString('pt-BR')}
+              ~3,7 mil
             </p>
             <p className="text-xs text-[#A6B8AC] mt-1 tabular-nums">
-              {metrics.length} leituras reais (YT + IG)
+              {metrics.length} leituras listadas ({totalViews.toLocaleString('pt-BR')} YT+IG) · sem retenção/CTR novos
             </p>
           </div>
-          <MiniBarChart values={[17, 51, 82, 124, 293, 644, 1285, 1293]} tone="yellow" height={28} />
+          <MiniBarChart values={[24, 51, 82, 118, 311, 686, 1300, 1400]} tone="yellow" height={28} />
         </div>
 
         <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
@@ -251,7 +251,7 @@ export function MetricsView({
             <span>Leitura estratégica</span>
           </div>
           <p className="text-sm text-[#E2ECE5] leading-relaxed">
-            <strong className="text-[#FACC15]">Cuba rende no Instagram (293)</strong> e quase nada no YouTube (1–6); conversão segue gargalo. Não editar vídeo em crescimento.
+            <strong className="text-[#FACC15]">Cuba rende no Instagram (118–311 views)</strong> e quase nada no YouTube (1–7). Grebennikov 1,4 mil, Tesla 1,3 mil, dobra 686 e Santos Dumont 24 subindo.
           </p>
         </div>
       </div>
@@ -271,7 +271,7 @@ export function MetricsView({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Santos Dumont"
+                placeholder="Ex.: Leonardo da Vinci e o voo"
                 className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>

@@ -72,6 +72,24 @@ export function RadarView({
         </button>
       </div>
 
+      {/* Signals data-base 31/12/2026 */}
+      <section className="glass-card rounded-2xl border border-[#22C55E]/30 p-4 sm:p-5 space-y-1.5">
+        <p className="text-xs sm:text-sm font-bold text-[#FACC15]">
+          Sinais (data-base 31/12/2026 manhã)
+        </p>
+        <p className="text-sm text-[#E6ECE4] leading-relaxed">
+          Grebennikov <strong className="text-white">1,4 mil</strong> · Tesla{' '}
+          <strong className="text-white">1,3 mil</strong> · Dobra{' '}
+          <strong className="text-white">686</strong> · Santos Dumont{' '}
+          <strong className="text-[#86EFAC]">24 (subindo)</strong> · Cuba Instagram{' '}
+          <strong className="text-[#FACC15]">118</strong> (rende no Instagram, não no YouTube).
+        </p>
+        <p className="text-xs sm:text-sm text-[#B7C7BC] leading-relaxed">
+          Sugestão: hoje (qui 31/12) <strong className="text-white">deserto 12h30 + ministros 18h</strong> já programados; próximo Short{' '}
+          <strong className="text-white">Leonardo da Vinci e o voo (seg 04/01)</strong> aguardando escolha de Hevert.
+        </p>
+      </section>
+
       {/* Add new idea inline panel */}
       {showForm && (
         <form

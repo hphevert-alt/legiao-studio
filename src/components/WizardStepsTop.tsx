@@ -129,12 +129,17 @@ export function Step1Theme({ draft, ideas, onUpdate, onSelectIdea }: Step1Props)
       {/* Custom theme input */}
       <div className="grid sm:grid-cols-12 gap-4">
         <label className="sm:col-span-8 block space-y-1.5">
-          <span className="text-sm font-semibold text-[#C5D1C8]">Tema atual (ou digite um novo)</span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-[#C5D1C8]">Tema atual (ou digite um novo)</span>
+            <span className="text-xs font-mono text-[#8FA195] tabular-nums">
+              {draft.theme.length} caracteres
+            </span>
+          </div>
           <input
             type="text"
             value={draft.theme}
             onChange={(e) => onUpdate({ theme: e.target.value, selectedIdeaId: null })}
-            placeholder="Ex.: Tesla parte 2, Grebennikov parte 2 ou novo tema..."
+            placeholder="Ex.: Leonardo da Vinci e o voo ou novo tema..."
             className="w-full min-h-[52px] px-4 rounded-xl bg-[#0D130F] border border-[#26332A] text-base sm:text-lg font-semibold text-[#F3F6F1] placeholder:text-[#66756A] focus:outline-none focus:border-[#FACC15]"
           />
         </label>

@@ -371,12 +371,12 @@ export default function App() {
             metrics={state.metrics}
             instagramFollowers={state.instagramFollowers}
             instagramFollowing={state.instagramFollowing ?? 1039}
-            instagramPostsCount={state.instagramPostsCount ?? 354}
+            instagramPostsCount={state.instagramPostsCount ?? 356}
             youtubeChannelStats={
               state.youtubeChannelStats || {
                 subscribers: 31,
-                videosCount: 14,
-                updatedAt: 'Base de 30/12/2026 ~09:46',
+                videosCount: 16,
+                updatedAt: 'Base de 31/12/2026 manhã',
               }
             }
             affiliateStats={

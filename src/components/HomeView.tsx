@@ -9,7 +9,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
-import { COVER_ASSETS, PROTECTED_DATE } from '../data/seed';
+import { COVER_ASSETS, PROTECTED_DATE, STUDIO_VERSION_BADGE } from '../data/seed';
 import { formatPtDate } from '../lib/storage';
 import type { AppState, CoverChecklist, IdeaItem, TabId } from '../types';
 import { AffiliatesSection } from './AffiliatesSection';
@@ -43,8 +43,8 @@ export function HomeView({
       .sort((a, b) => a.rank - b.rank)
       .find((item) => item.status !== 'postado' && item.channel === 'youtube') || state.ideas[0];
 
-  const featuredSantos =
-    state.ideas.find((i) => i.id === 'idea-santos-dumont') || nextIdea;
+  const featuredNext =
+    state.ideas.find((i) => i.id === 'idea-leonardo-voo') || nextIdea;
 
   const protectedSlot = state.schedule.find((s) => s.date === PROTECTED_DATE);
   const creditsRemaining = Math.max(0, state.flowCredits.dailyLimit - state.flowCredits.usedToday);
@@ -58,7 +58,7 @@ export function HomeView({
   const grebMetric = state.metrics.find((m) => m.id === 'metric-grebennikov');
   const dobraMetric = state.metrics.find((m) => m.id === 'metric-dobra');
   const todayUpcoming = state.schedule
-    .filter((s) => s.date === '2026-12-30')
+    .filter((s) => s.date === '2026-12-31')
     .sort((a, b) => a.time.localeCompare(b.time));
   const topUpcoming =
     todayUpcoming.length > 0
@@ -66,7 +66,7 @@ export function HomeView({
       : state.schedule
           .filter((s) => s.status !== 'postado')
           .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
-          .slice(0, 6);
+          .slice(0, 5);
 
   return (
     <div className="space-y-8 animate-fade-up">
@@ -91,23 +91,31 @@ export function HomeView({
                     <Zap className="w-4.5 h-4.5 fill-[#FACC15]" />
                   </span>
                   <div className="leading-tight">
-                    <p className="text-sm font-black tracking-wide text-[#FACC15]">Legião Oficial</p>
-                    <p className="text-xs text-[#A6B8AC]">Quarta, 30/12/2026 · Estúdio custo zero</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-black tracking-wide text-[#FACC15]">Legião Oficial</p>
+                      <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/12 text-[11px] font-mono font-bold text-[#BAE6FD]">
+                        {STUDIO_VERSION_BADGE}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#A6B8AC]">Quinta, 31 de dezembro de 2026 · Estúdio custo zero</p>
                   </div>
                 </div>
                 <InstallAppButton />
               </div>
 
               <div className="space-y-2.5">
+                <p className="text-xs sm:text-sm font-bold text-[#86EFAC]">
+                  Foco do dia: teste do deserto 12h30 + reel ministros 18h
+                </p>
                 <h1
                   className="text-2xl sm:text-3xl lg:text-[2.35rem] font-black leading-[1.12] text-[#F5F8F4]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  {state.draft.theme || featuredSantos?.title || 'Santos Dumont — decolou sozinho'}
+                  {state.draft.theme || featuredNext?.title || 'Leonardo da Vinci e o voo'}
                 </h1>
                 <p className="text-base sm:text-lg text-[#C6D4CA] leading-relaxed max-w-[58ch]">
-                  <strong className="text-[#F5F8F4]">Produção atual:</strong>{' '}
-                  Santos Dumont — decolou sozinho (Short) + teste de continuidade do deserto prontos para decisão do horário 12:30.{' '}
+                  <strong className="text-[#F5F8F4]">Próximo Short candidato (seg 04/01):</strong>{' '}
+                  horário a confirmar por Hevert (não agendado na agenda). Hutchison e Santos Dumont já publicados em 30/12.{' '}
                   <span className="text-[#A6B8AC]">
                     Passo{' '}
                     <span className="font-bold text-[#FACC15] tabular-nums">
@@ -130,13 +138,13 @@ export function HomeView({
                   <span>Continuar passo a passo</span>
                 </button>
 
-                {featuredSantos && (
+                {featuredNext && (
                   <button
                     type="button"
-                    onClick={() => onStartWizardWithIdea(featuredSantos)}
+                    onClick={() => onStartWizardWithIdea(featuredNext)}
                     className="inline-flex items-center justify-center gap-2 min-h-[52px] px-5 py-3 rounded-2xl border border-[#344A3C] bg-[#131D16]/80 hover:border-[#FACC15]/60 hover:bg-[#19261D] text-[#F5F8F4] text-base font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Abrir Santos Dumont</span>
+                    <span>Abrir Leonardo da Vinci</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 )}
@@ -157,11 +165,11 @@ export function HomeView({
             </div>
           </div>
 
-          {/* Right Dramatic Featured Cover: Santos Dumont with CSS Gradients + Electric Blue Rays */}
+          {/* Right Dramatic Featured Cover: Leonardo da Vinci e o voo with Electric Blue Rays */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <button
               type="button"
-              onClick={() => featuredSantos && onStartWizardWithIdea(featuredSantos)}
+              onClick={() => featuredNext && onStartWizardWithIdea(featuredNext)}
               className="group relative w-full max-w-[340px] aspect-[4/5] sm:aspect-[9/12] lg:aspect-[4/4.6] rounded-3xl overflow-hidden border border-[#FACC15]/35 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.95)] text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] transition-transform duration-200 hover:-translate-y-0.5"
               style={{
                 background:
@@ -171,7 +179,7 @@ export function HomeView({
               {/* Generated cinema photograph blended underneath */}
               <img
                 src={COVER_ASSETS.studio.src}
-                alt="Capa de destaque Santos Dumont — decolou sozinho"
+                alt="Capa de destaque Leonardo da Vinci e o voo"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-luminosity group-hover:scale-[1.03] transition-transform duration-500"
               />
@@ -254,7 +262,7 @@ export function HomeView({
                     DESTAQUE
                   </span>
                   <span className="px-2 py-0.5 rounded bg-black/75 border border-[#38BDF8]/70 text-[#FACC15] font-black italic">
-                    1906
+                    VOO
                   </span>
                 </div>
 
@@ -263,19 +271,19 @@ export function HomeView({
                     className="text-2xl sm:text-[1.75rem] font-black italic uppercase leading-[0.95] tracking-tighter silver-3d-text tesla-stroke"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    SANTOS DUMONT
+                    400 ANOS ANTES
                   </p>
                   <p
                     className="text-2xl sm:text-[1.85rem] font-black italic uppercase leading-[0.95] tracking-tighter yellow-3d-text tesla-stroke"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    DECOLOU SOZINHO!
+                    DO AVIÃO!
                   </p>
                   <p
                     className="pt-1.5 text-xs font-semibold text-[#E8EFEA]"
                     style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
                   >
-                    Paris 1906 · sem catapulta
+                    Asas e parafuso aéreo · faltava motor
                   </p>
                   <p
                     className="pt-2.5 mt-2 border-t border-white/15 font-mono text-xs font-bold text-[#E0F2FE]"
@@ -301,15 +309,15 @@ export function HomeView({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-[#FACC15] font-bold text-base">
               <ShieldAlert className="w-5 h-5 shrink-0" />
-              <span>Terça 29/12 tudo postado · Quarta 30/12 em andamento</span>
+              <span>Quarta 30/12 tudo postado · Quinta 31/12 programado</span>
             </div>
             <p className="text-sm sm:text-base text-[#E6ECE4] leading-relaxed">
-              Ontem (<strong className="text-white">29/12</strong>): 7 posts publicados (IG Cuba/ONU{' '}
-              <span className="font-mono font-bold text-[#FACC15]">293 views</span>, YT Grebennikov 2{' '}
-              <span className="font-mono font-bold text-[#86EFAC]">17</span>, YT Cuba/ONU 6, casa-barco 5, Tesla 2 4, ONU terminou 9 IG / 1 YT).
-              Hoje (<strong className="text-white">30/12</strong>): Cuba fica no Instagram; YouTube recebe{' '}
-              <strong className="text-white">12:30</strong> (deserto ou Santos Dumont) e longo{' '}
-              <strong className="text-white">John Hutchison 9:42 às 19:30</strong> (agendado).
+              Ontem (<strong className="text-white">30/12</strong>): publicados Santos Dumont (12h30 YT,{' '}
+              <span className="font-mono font-bold text-[#86EFAC]">24 views</span>), Cuba manhã (IG{' '}
+              <span className="font-mono font-bold text-[#FACC15]">118 views</span>), biometria Bolsa/BPC (18h IG, 5 views) e longo Hutchison (19h30 YT, 2 views).
+              Hoje (<strong className="text-white">31/12</strong>): <strong className="text-white">12h30</strong> deserto YT,{' '}
+              <strong className="text-white">17h45</strong> story apoio IG e <strong className="text-white">18h00</strong> reel ministros IG.
+              01–03/01 sem publicação de rotina.
             </p>
           </div>
           <button
@@ -344,7 +352,7 @@ export function HomeView({
       {/* Permanent Editable Saved Tools section (localStorage) */}
       <SavedToolsSection />
 
-      {/* 4-column Glass KPI Cards with real 30/12/2026 ~09:46 metrics */}
+      {/* 4-column Glass KPI Cards with real 31/12/2026 manhã metrics */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A6B8AC]">
           <span>
@@ -354,11 +362,12 @@ export function HomeView({
             </strong>{' '}
             ·{' '}
             <strong className="text-[#F5F8F4] tabular-nums">
-              {state.youtubeChannelStats?.videosCount ?? 14} vídeos
-            </strong>
+              {state.youtubeChannelStats?.videosCount ?? 16} vídeos
+            </strong>{' '}
+            · <strong className="text-[#F5F8F4]">~3,7 mil views públicas</strong>
           </span>
           <span className="tabular-nums">
-            {state.youtubeChannelStats?.updatedAt ?? 'Base de 30/12/2026 ~09:46'}
+            {state.youtubeChannelStats?.updatedAt ?? 'Base de 31/12/2026 manhã'}
           </span>
         </div>
 
@@ -371,7 +380,7 @@ export function HomeView({
             <div className="space-y-1">
               <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Tesla 1</p>
               <p className="text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums leading-none">
-                {(teslaMetric?.viewsTotal ?? 1285).toLocaleString('pt-BR')}
+                {(teslaMetric?.viewsTotal ?? 1300) >= 1300 ? '1,3 mil' : (teslaMetric?.viewsTotal ?? 1300).toLocaleString('pt-BR')}
               </p>
             </div>
             <div className="space-y-1.5">
@@ -390,7 +399,7 @@ export function HomeView({
             <div className="space-y-1">
               <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Grebennikov 1</p>
               <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
-                {(grebMetric?.viewsTotal ?? 1293).toLocaleString('pt-BR')}
+                {(grebMetric?.viewsTotal ?? 1400) >= 1400 ? '1,4 mil' : (grebMetric?.viewsTotal ?? 1400).toLocaleString('pt-BR')}
               </p>
             </div>
             <div className="space-y-1.5">
@@ -409,7 +418,7 @@ export function HomeView({
             <div className="space-y-1">
               <p className="text-xs sm:text-sm font-medium text-[#A6B8AC]">Dobra (27/12)</p>
               <p className="text-2xl sm:text-3xl font-black text-[#F5F8F4] tabular-nums leading-none">
-                {(dobraMetric?.viewsTotal ?? 644).toLocaleString('pt-BR')}
+                {(dobraMetric?.viewsTotal ?? 686).toLocaleString('pt-BR')}
               </p>
             </div>
             <div className="space-y-1.5">
@@ -434,7 +443,7 @@ export function HomeView({
             <div className="space-y-1.5">
               <MiniBarChart values={[68, 74, 80, 86, 94, 100]} tone="green" />
               <p className="text-xs text-[#A6B8AC] tabular-nums">
-                seguidores · {(state.instagramFollowing ?? 1039).toLocaleString('pt-BR')} seguindo · {state.instagramPostsCount ?? 354} posts
+                seguidores · {(state.instagramFollowing ?? 1039).toLocaleString('pt-BR')} seguindo · {state.instagramPostsCount ?? 356} posts
               </p>
             </div>
           </button>

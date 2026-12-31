@@ -34,6 +34,7 @@ const CORE_WEEK_DATES = [
   '2027-01-01',
   '2027-01-02',
   '2027-01-03',
+  '2027-01-04',
 ];
 
 function getDayOfWeek(iso: string): number {
@@ -73,7 +74,7 @@ export function AgendaView({
   onDeleteSlot,
 }: AgendaViewProps) {
   const [showForm, setShowForm] = useState(false);
-  const [date, setDate] = useState('2026-12-30');
+  const [date, setDate] = useState('2027-01-04');
   const [time, setTime] = useState('12:30');
   const [channel, setChannel] = useState<Channel>('youtube');
   const [format, setFormat] = useState<VideoFormat>('short');
@@ -173,13 +174,10 @@ export function AgendaView({
           <span>Regras de cadência</span>
         </div>
         <p className="text-sm sm:text-base text-[#E6ECE4] leading-relaxed">
-          Domingo <strong className="text-white">27/12</strong>: Dobra espaço-tempo e Marie Curie publicados.
-          Segunda <strong className="text-white">28/12</strong>: 3 Shorts de <strong className="text-white">Cuba</strong> publicados no YouTube + estreia{' '}
-          <strong className="text-white">Brasil Tem Saída (18:00, Instagram)</strong>. Terça{' '}
-          <strong className="text-white">29/12</strong>: <strong className="text-[#86EFAC]">tudo postado</strong> (7 publicações, incl. IG Cuba/ONU 293 views, Tesla 2, Grebennikov 2, casa-barco e ONU terminou).
-          Quarta <strong className="text-white">30/12</strong>: Cuba fica no Instagram (<strong className="text-white">09:30 / 15:30 / 20:30</strong>); YouTube recebe{' '}
-          <strong className="text-white">12:30</strong> (deserto ou Santos Dumont) e longo{' '}
-          <strong className="text-white">John Hutchison 9:42 às 19:30 (Agendado)</strong>.
+          Quarta <strong className="text-white">30/12</strong>: <strong className="text-[#86EFAC]">tudo postado</strong> (Santos Dumont 12h30 YT, Cuba manhã IG, biometria Bolsa/BPC 18h IG, longo Hutchison 19h30 YT).
+          Quinta <strong className="text-white">31/12</strong>: <strong className="text-white">12h30</strong> Short deserto YT, <strong className="text-white">17h45</strong> story apoio IG, <strong className="text-white">18h00</strong> reel ministros IG.
+          Sex <strong className="text-white">01/01</strong> feriado e sáb/dom <strong className="text-white">02–03/01</strong>: rotina encerrada em silêncio / sem publicação de rotina.
+          Seg <strong className="text-white">04/01</strong>: Shopee teste de marcação <strong className="text-white">12h30</strong> + longo Muse no celular <strong className="text-white">19h30</strong>.
         </p>
       </div>
 
@@ -257,7 +255,7 @@ export function AgendaView({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex.: Santos Dumont"
+                placeholder="Ex.: Leonardo da Vinci e o voo"
                 className="w-full min-h-[48px] px-4 rounded-xl bg-[#0A100C]/90 border border-white/12 text-base text-[#F5F8F4] focus:outline-none focus:border-[#FACC15]"
               />
             </label>
@@ -310,6 +308,10 @@ export function AgendaView({
           const dayNum = getDayOfWeek(iso);
           const isWeekend = dayNum === 6 || dayNum === 0;
 
+          const isHoliday = iso === '2027-01-01';
+          const isQuietWeekend = iso === '2027-01-02' || iso === '2027-01-03';
+          const hideGenericStory = iso === '2026-12-31' || isHoliday || isQuietWeekend;
+
           return (
             <section
               key={iso}
@@ -323,15 +325,26 @@ export function AgendaView({
                   {isProtected && (
                     <span className="text-xs font-bold text-[#FACC15]">Estreia Instagram + 3 Shorts Cuba</span>
                   )}
-                  {isWeekend && (
+                  {isHoliday && (
+                    <span className="text-xs font-semibold text-[#A6B8AC]">
+                      Feriado · rotina encerrada em silêncio / sem pacote novo
+                    </span>
+                  )}
+                  {isQuietWeekend && (
+                    <span className="text-xs font-semibold text-[#A6B8AC]">
+                      Sem publicação de rotina
+                    </span>
+                  )}
+                  {isWeekend && !isQuietWeekend && (
                     <span className="text-xs font-semibold text-[#86EFAC]">
                       {items.length > 0 ? 'Fim de semana · Publicados + Story' : 'Fim de semana · Só Stories'}
                     </span>
                   )}
                 </div>
                 <p className="text-xs sm:text-sm text-[#A6B8AC] tabular-nums">
-                  {items.length} {items.length === 1 ? 'vídeo' : 'vídeos'} + 1 Story diário
-                  {ytCount > 0 ? ` · ${ytCount} Short(s) YT` : ''}
+                  {items.length} {items.length === 1 ? 'item' : 'itens'}
+                  {hideGenericStory ? '' : ' + 1 Story diário'}
+                  {ytCount > 0 ? ` · ${ytCount} vídeo(s) YT` : ''}
                 </p>
               </header>
 
@@ -384,39 +397,50 @@ export function AgendaView({
                   </div>
                 ))}
 
-                {/* Permanent Daily Instagram Story row — shown EVERY DAY incl. weekend, zero Reel duplication */}
-                <div className="p-4 sm:px-6 bg-[#0B1510]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start gap-4 min-w-0">
-                    <span className="font-mono text-xs font-bold text-[#86EFAC] w-14 shrink-0 pt-1">
-                      STORY
-                    </span>
-                    <div className="min-w-0 space-y-0.5">
-                      <p className="text-sm sm:text-base font-bold text-[#E6F4EB]">
-                        Story diário · Instagram (engajamento)
-                      </p>
-                      <p className="text-xs sm:text-sm text-[#A6B8AC] leading-snug">
-                        {storySpec.text}
-                      </p>
-                    </div>
+                {/* Quiet holiday / weekend message when no generic story applies */}
+                {hideGenericStory && items.length === 0 && (
+                  <div className="p-4 sm:px-6 bg-[#0B1510]/40 text-xs sm:text-sm text-[#95A89B]">
+                    {isHoliday
+                      ? 'Feriado (01/01/2027): rotina encerrada em silêncio — nenhum pacote novo agendado.'
+                      : 'Sem publicação de rotina neste dia.'}
                   </div>
+                )}
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleDailyStory(iso)}
-                    className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 self-end sm:self-center transition-colors cursor-pointer ${
-                      storyDone
-                        ? 'border-[#22C55E] bg-[#16A34A]/25 text-[#86EFAC]'
-                        : 'border-white/14 bg-white/[0.04] text-[#C6D4CA] hover:border-[#22C55E]/60'
-                    }`}
-                  >
-                    {storyDone ? (
-                      <CheckSquare className="w-4 h-4 shrink-0" />
-                    ) : (
-                      <Square className="w-4 h-4 shrink-0" />
-                    )}
-                    <span>{storyDone ? 'Story postado' : 'Marcar Story feito'}</span>
-                  </button>
-                </div>
+                {/* Permanent Daily Instagram Story row — suppressed on 31/12 (explicit 17h45 slot) and 01–03/01 */}
+                {!hideGenericStory && (
+                  <div className="p-4 sm:px-6 bg-[#0B1510]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-4 min-w-0">
+                      <span className="font-mono text-xs font-bold text-[#86EFAC] w-14 shrink-0 pt-1">
+                        STORY
+                      </span>
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-sm sm:text-base font-bold text-[#E6F4EB]">
+                          Story diário · Instagram (engajamento)
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#A6B8AC] leading-snug">
+                          {storySpec.text}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleDailyStory(iso)}
+                      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 self-end sm:self-center transition-colors cursor-pointer ${
+                        storyDone
+                          ? 'border-[#22C55E] bg-[#16A34A]/25 text-[#86EFAC]'
+                          : 'border-white/14 bg-white/[0.04] text-[#C6D4CA] hover:border-[#22C55E]/60'
+                      }`}
+                    >
+                      {storyDone ? (
+                        <CheckSquare className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <Square className="w-4 h-4 shrink-0" />
+                      )}
+                      <span>{storyDone ? 'Story postado' : 'Marcar Story feito'}</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </section>
           );
